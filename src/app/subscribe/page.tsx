@@ -24,7 +24,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { OFFICIAL_PLANS, PlanTier } from "@/types/plans";
-import { DietaryType } from "@/types/subscription";
+import { DIETARY_TYPE_LABELS, type DietaryType } from "@/types/subscription";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -910,18 +910,18 @@ function SubscribeFormContent() {
                     {[
                       {
                         id: "standard" as DietaryType,
-                        name: "Regular Menu",
+                        name: DIETARY_TYPE_LABELS.standard,
                         desc: "The regular Humming Drops breakfast menu.",
                       },
                       {
                         id: "vegan" as DietaryType,
-                        name: "100% Vegan",
+                        name: DIETARY_TYPE_LABELS.vegan,
                         desc: "Preference only — our team confirms availability on WhatsApp.",
                       },
                       {
                         id: "pure_fruit" as DietaryType,
                         // DB enum value kept as "pure_fruit" for existing leads; shown as "Other".
-                        name: "Other Preference",
+                        name: DIETARY_TYPE_LABELS.pure_fruit,
                         desc: "Describe it in the notes below — our team confirms on WhatsApp.",
                       },
                     ].map((style, index, all) => (
@@ -1122,8 +1122,8 @@ function SubscribeFormContent() {
                         Edit<span className="sr-only"> diet preferences</span>
                       </button>
                     </div>
-                    <p className="font-bold text-stone-900 capitalize">
-                      {dietaryPreferences.dietaryType.replace("_", " ")}
+                    <p className="font-bold text-stone-900">
+                      {DIETARY_TYPE_LABELS[dietaryPreferences.dietaryType]}
                     </p>
                     <p className="text-stone-600 line-clamp-2">
                       Allergies: {dietaryPreferences.allergies.length ? dietaryPreferences.allergies.join(", ") : "None reported"}
@@ -1136,7 +1136,7 @@ function SubscribeFormContent() {
                   <div className="space-y-0.5">
                     <span className="font-bold block">Registration with team confirmation</span>
                     <p className="text-amber-800 leading-relaxed">
-                      No card charge today. Upon submission, you will receive a reference tracking code and a one-click WhatsApp link to coordinate delivery start date with our team at Berrybeats cafe.
+                      No card charge today. Upon submission, you will receive a reference tracking code and a one-click WhatsApp link to coordinate delivery start date with our team at Berrybeats Cafe.
                     </p>
                   </div>
                 </div>

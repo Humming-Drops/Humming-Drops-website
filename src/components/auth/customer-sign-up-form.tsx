@@ -284,7 +284,11 @@ export function CustomerSignUpForm() {
           <label htmlFor="agreeTerms" className="text-sm text-stone-600 leading-relaxed cursor-pointer">
             I agree to the{" "}
             <Link href="/terms" target="_blank" rel="noopener" className={cn(authLinkClass, "underline")}>
-              Terms of Service
+              Terms &amp; Conditions
+            </Link>
+            ,{" "}
+            <Link href="/refund-policy" target="_blank" rel="noopener" className={cn(authLinkClass, "underline")}>
+              Refund &amp; Pause Policy
             </Link>
             ,{" "}
             <Link href="/privacy" target="_blank" rel="noopener" className={cn(authLinkClass, "underline")}>

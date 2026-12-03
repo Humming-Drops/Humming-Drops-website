@@ -151,5 +151,7 @@ Branch `feat/nutrition-wellness-repositioning` (not pushed). Owner decisions: bu
 - [x] Removed repetitive/outdated sections (why-humming-drops, feature-strip, two-pillars, box-anatomy) and unused fruit-box images/videos
 - [x] About rewritten; MedCity Smiles page: mental-wellness focus areas + photos; plans, subscribe, login, register, contact, dashboard, footer, nav (+Menu, +About), metadata, WhatsApp text updated
 - [x] Checks: typecheck, lint, 129 tests, production build; Chrome (desktop) visual pass of all homepage sections, /about, /medcity-smiles, /plans; headless sweep 375/768/1440 public routes: 0 axe violations, no horizontal overflow (fixed one contrast issue on the Recommended badge)
-- [ ] Not tested: logged-in pages (dashboard, /subscribe flow) because no local database was running this session
+- [x] Legal pages: Refund & Pause Policy (/refund-policy) and Subscription Terms & Conditions (/terms) from client text
+- [x] Full Chrome-extension check with local Docker Postgres (2026-12-03): all public links (18) OK; menu anchor, FAQ, brand switch; register → 5-step subscribe (Premium) → pending lead → admin lead details → admin confirm → active customer dashboard (all 5 pages). Fixed: review step showed "Pure Fruit" (shared DIETARY_TYPE_LABELS), admin lead details never showed the customer's dietary notes, sign-up agreement named "Terms of Service"
+- [x] Headless sweep with test accounts: 81/81 route × viewport combos (public, customer, admin) — 0 axe violations, no overflow
 - [ ] Waiting on client: menu items/ingredients/calories, own photos, MedCity Smiles session details (see BUGS.md OPEN #10)
