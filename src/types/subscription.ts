@@ -18,6 +18,16 @@ export type FulfillmentMode = "online_gateway" | "assisted_lead";
 
 export type DietaryType = "standard" | "vegan" | "pure_fruit";
 
+/**
+ * Customer-facing labels. "pure_fruit" is a legacy DB enum value from the retired
+ * fruit-box model; it is kept for existing records and now means "Other preference".
+ */
+export const DIETARY_TYPE_LABELS: Record<DietaryType, string> = {
+  standard: "Regular Menu",
+  vegan: "100% Vegan",
+  pure_fruit: "Other Preference",
+};
+
 export interface DeliveryAddressInput {
   flatNo: string;
   buildingName: string;

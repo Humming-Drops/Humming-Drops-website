@@ -39,6 +39,7 @@ export default async function AdminLeadsPage() {
     deliveryNotes: lead.deliveryAddress?.deliveryNotes ?? "",
     dietaryType: lead.dietaryPreferences?.dietaryType ?? "",
     allergies: lead.dietaryPreferences?.allergies ?? [],
+    dietNotes: lead.dietaryPreferences?.notes ?? "",
   }));
 
   return (
