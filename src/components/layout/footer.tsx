@@ -175,6 +175,12 @@ export function Footer() {
                 Terms
               </Link>
               <Link
+                href="/refund-policy"
+                className="hover:text-brand-primary hover:underline transition-colors min-h-[44px] inline-flex items-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              >
+                Refund Policy
+              </Link>
+              <Link
                 href="/privacy"
                 className="hover:text-brand-primary hover:underline transition-colors min-h-[44px] inline-flex items-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               >

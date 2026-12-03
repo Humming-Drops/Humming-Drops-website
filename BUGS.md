@@ -131,6 +131,8 @@ Review: four Claude-in-Chrome agents covered all 30 routes (public, sign-up/subs
 
 10. **Repositioning content (2026-12-03) still needs the client:** real breakfast-bowl and oats dish names, ingredients and *verified* calories (edit `src/types/menu.ts`; placeholders currently say "coming soon" / "Calories: being verified"); own food and MedCity Smiles photos to replace the representative Unsplash images in `public/images/stock/` (keep file names); what MedCity Smiles sessions actually look like (format, schedule, whether one-to-one/therapy sessions are offered). Copy says "guided practices" and "a safe, caring space to talk" and does not promise therapy.
 
+11. **Refund & Pause Policy (2026-12-03)** added at `/refund-policy` from the client's text. Still needed: the two numbers left open in the text (minimum consecutive pause days "[X days]", minimum active days between pauses "[Y days]"); set them at the top of `src/app/refund-policy/page.tsx`. **Conflict:** the subscriber dashboard (`/dashboard/delivery`) still lets customers pause *tomorrow only* with one tap and save vacation dates instantly, which the policy forbids (no single-day skips, pauses need approval). Waiting on the owner's decision.
+
 ---
 
 # Original QA report (2026-11-17), for reference
