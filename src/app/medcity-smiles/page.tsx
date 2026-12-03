@@ -172,6 +172,11 @@ export default function MedCitySmilesPage() {
               );
             })}
           </div>
+
+          <p className="mt-8 text-sm text-stone-600 text-center max-w-2xl mx-auto">
+            MedCity Smiles wellness activities and resources are not a substitute for professional mental healthcare.
+            If you need medical or mental health support, please consult a qualified professional.
+          </p>
         </div>
       </section>
 
