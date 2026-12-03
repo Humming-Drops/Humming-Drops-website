@@ -80,9 +80,9 @@ const COMMON_ALLERGIES = [
   "Peanuts & Tree Nuts",
   "Dairy / Lactose",
   "Gluten / Wheat",
-  "Citrus Fruits",
+  "Eggs",
   "Soy",
-  "Raw Papaya",
+  "Sesame",
 ];
 
 function SubscribeFormContent() {
@@ -366,7 +366,7 @@ function SubscribeFormContent() {
                 Welcome to Humming Drops!
               </h1>
               <p className="text-stone-600 text-sm max-w-md mx-auto">
-                Thank you, <strong className="text-stone-800">{confirmationData.customer.fullName}</strong>. Your breakfast box registration has been received by the Humming Drops team.
+                Thank you, <strong className="text-stone-800">{confirmationData.customer.fullName}</strong>. Your breakfast plan registration has been received by the Humming Drops team.
               </p>
             </div>
 
@@ -464,14 +464,14 @@ function SubscribeFormContent() {
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-800 bg-forest-50 px-3.5 py-1 rounded-full border border-forest-900/10">
             <Sparkles className="w-3.5 h-3.5 text-forest-600" />
-            <span>Breakfast Box Registration</span>
+            <span>Breakfast Plan Registration</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-forest-900 font-display tracking-tight">
             Begin Your Morning Habit
           </h1>
           <p className="text-sm text-stone-600 max-w-lg mx-auto">
-            Fresh fruits, vegetables, salad and sprouts in your daily breakfast box, delivered every morning
-            from Berrybeats cafe, Bangalore (closed Sundays).
+            A freshly prepared breakfast bowl or oats meal, delivered every morning from Berrybeats Cafe,
+            Bangalore (closed Sundays), with MedCity Smiles and a free monthly health checkup.
           </p>
         </div>
 
@@ -573,7 +573,7 @@ function SubscribeFormContent() {
                     </div>
 
                     <ul className="space-y-1.5 text-xs text-stone-700 border-t border-stone-100 pt-3">
-                      {OFFICIAL_PLANS.standard.boxInclusions.map((inc, i) => (
+                      {OFFICIAL_PLANS.standard.mealInclusions.map((inc, i) => (
                         <li key={i} className="flex items-center gap-2">
                           <Check className="w-3.5 h-3.5 text-forest-700 shrink-0" />
                           <span>{inc.title} ({inc.frequency})</span>
@@ -618,17 +618,13 @@ function SubscribeFormContent() {
                     </div>
 
                     <ul className="space-y-1.5 text-xs text-stone-700 border-t border-stone-100 pt-3">
-                      {OFFICIAL_PLANS.premium.boxInclusions.map((inc, i) => (
-                        <li key={i} className="flex items-center gap-2">
-                          <Check className="w-3.5 h-3.5 text-forest-700 shrink-0" />
-                          <span className={inc.isPremiumOnly ? "font-bold text-forest-900" : ""}>
-                            {inc.title} ({inc.frequency})
-                          </span>
-                        </li>
-                      ))}
+                      <li className="flex items-center gap-2">
+                        <Check className="w-3.5 h-3.5 text-forest-700 shrink-0" />
+                        <span>Everything in Standard</span>
+                      </li>
                       <li className="flex items-center gap-2 text-forest-900 font-semibold">
                         <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                        <span>Special Curated Juice Drops by CARE by Berrybeats</span>
+                        <span>Special Healthy Juice Drops by CARE by Berrybeats</span>
                       </li>
                       <li className="flex items-center gap-2 text-forest-900 font-semibold">
                         <ShieldCheck className="w-3.5 h-3.5 text-teal-700 shrink-0" />
@@ -914,8 +910,8 @@ function SubscribeFormContent() {
                     {[
                       {
                         id: "standard" as DietaryType,
-                        name: "Standard Mix",
-                        desc: "The standard Humming Drops breakfast box.",
+                        name: "Regular Menu",
+                        desc: "The regular Humming Drops breakfast menu.",
                       },
                       {
                         id: "vegan" as DietaryType,
@@ -924,8 +920,9 @@ function SubscribeFormContent() {
                       },
                       {
                         id: "pure_fruit" as DietaryType,
-                        name: "Fruit Focused",
-                        desc: "Preference only — our team confirms availability on WhatsApp.",
+                        // DB enum value kept as "pure_fruit" for existing leads; shown as "Other".
+                        name: "Other Preference",
+                        desc: "Describe it in the notes below — our team confirms on WhatsApp.",
                       },
                     ].map((style, index, all) => (
                       <button
@@ -1004,7 +1001,7 @@ function SubscribeFormContent() {
                     rows={3}
                     value={dietaryPreferences.notes}
                     onChange={(e) => setDietaryPreferences({ ...dietaryPreferences, notes: e.target.value })}
-                    placeholder="e.g. Please no spicy dressings, low sodium salad, prefer soft fruits"
+                    placeholder="e.g. Less spicy please, no nuts, low salt"
                     className={cn(authInputClass, "h-auto py-3 leading-relaxed")}
                   />
                 </div>
@@ -1031,7 +1028,7 @@ function SubscribeFormContent() {
                         {activePlan.name} Plan (Monthly)
                       </span>
                       <span className="text-xs text-stone-500 block">
-                        Monthly breakfast box subscription
+                        Monthly breakfast plan subscription
                       </span>
                     </div>
                     <span className="text-xl font-extrabold text-forest-900 tabular-nums">

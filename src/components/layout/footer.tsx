@@ -43,7 +43,7 @@ export function Footer() {
             </div>
 
             <p className="text-sm text-content-secondary max-w-sm leading-relaxed font-sans">
-              Doorstep morning breakfast boxes in Bangalore — a fresh box of fruits, vegetables, salad and sprouts every day.
+              Your daily nutrition and wellness partner in Bangalore: freshly prepared breakfasts, MedCity Smiles mental wellness and free monthly health checkups.
             </p>
 
             <div className="pt-2.5 text-xs border-t border-line-subtle max-w-sm">
@@ -62,6 +62,12 @@ export function Footer() {
                 className="text-content-secondary hover:text-brand-primary transition-colors min-h-[44px] inline-flex items-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               >
                 Subscription Plans
+              </Link>
+              <Link
+                href="/#menu"
+                className="text-content-secondary hover:text-brand-primary transition-colors min-h-[44px] inline-flex items-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              >
+                Breakfast Menu
               </Link>
               <Link
                 href="/#journey"

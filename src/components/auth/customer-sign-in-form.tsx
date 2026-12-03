@@ -90,7 +90,7 @@ export function CustomerSignInForm() {
     <div className="w-full">
       <AuthHeader
         title="Welcome back"
-        description="Sign in to manage your morning breakfast box and MedCity Smiles vitals."
+        description="Sign in to manage your breakfast plan and MedCity Smiles benefits."
       />
 
       {error && (

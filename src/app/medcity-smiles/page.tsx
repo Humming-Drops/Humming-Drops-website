@@ -12,27 +12,36 @@ import {
   Users,
   Sparkles,
   PhoneCall,
+  Wind,
+  Flower2,
+  HeartHandshake,
 } from "lucide-react";
 import { CONFIRMED_VITALS_BENEFITS } from "@/types/health";
 
 export const metadata: Metadata = {
   title: "MedCity Smiles | Mind & Community Wellness",
   description:
-    "Supportive, community-first wellness in partnership with MedCity Health Labs. Free monthly health checkups and access to a community of doctors and clinical nutritionists, included with every Humming Drops plan.",
+    "The mental wellness side of Humming Drops: mindfulness, meditation and emotional wellbeing, plus free monthly health checkups with MedCity Health Labs. Included with every plan.",
 };
 
 const WHY_MEDCITY = [
   {
-    id: "membership",
-    icon: Heart,
-    title: "Free With Every Plan",
-    copy: "MedCity Smiles membership is included free with both the Standard and Premium Humming Drops subscriptions.",
+    id: "mindfulness",
+    icon: Wind,
+    title: "Mindfulness",
+    copy: "Simple, practical ways to slow down, notice how you feel and stay present through a busy day.",
   },
   {
-    id: "checkups",
-    icon: Stethoscope,
-    title: "Preventative, Not Reactive",
-    copy: "A free monthly checkup — blood sugar, cholesterol, blood pressure — monitored by our community of doctors and clinical nutritionists.",
+    id: "meditation",
+    icon: Flower2,
+    title: "Meditation",
+    copy: "Guided practices that help you build a calmer, steadier daily routine.",
+  },
+  {
+    id: "emotional",
+    icon: HeartHandshake,
+    title: "Emotional Wellbeing",
+    copy: "A safe, caring space to talk, reflect and look after your emotional health.",
   },
   {
     id: "doctors",
@@ -77,8 +86,9 @@ export default function MedCitySmilesPage() {
             </h1>
 
             <p className="text-base sm:text-lg text-stone-600 max-w-2xl mx-auto leading-relaxed">
-              MedCity Smiles is the community side of Humming Drops — free preventative health monitoring and
-              access to doctors and clinical nutritionists, included with your daily breakfast box subscription.
+              MedCity Smiles is the mental wellness side of Humming Drops. It brings mindfulness, meditation and
+              emotional wellbeing into your routine, alongside free preventive health checkups and a community of
+              doctors and clinical nutritionists. It is included with every breakfast plan.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-2 justify-center">
@@ -86,7 +96,7 @@ export default function MedCitySmilesPage() {
                 href="/subscribe"
                 className="inline-flex items-center justify-center gap-2 px-6 min-h-[48px] rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold shadow-md transition-all active:scale-[0.98] w-full sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2"
               >
-                <span>Get Started with Breakfast Box</span>
+                <span>Choose a Breakfast Plan</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <a
@@ -111,17 +121,38 @@ export default function MedCitySmilesPage() {
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-12 sm:mb-14">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-teal-800 text-xs font-bold">
               <Activity className="w-3.5 h-3.5 text-teal-700" aria-hidden="true" />
-              <span>Mind and Body Health</span>
+              <span>Mental Wellness</span>
             </div>
             <h2 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold text-teal-950 tracking-tight leading-[1.15]">
-              Why MedCity Smiles
+              Care for Your Mind
             </h2>
             <p className="text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto">
-              Real wellness is both physical and mental. Here is exactly what membership gives you.
+              Real wellness is both physical and mental. MedCity Smiles focuses on four things.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch max-w-xl lg:max-w-none mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-10 max-w-xl sm:max-w-none mx-auto">
+            <div className="relative aspect-[16/10] rounded-3xl overflow-hidden bg-teal-900">
+              <Image
+                src="/images/stock/wellness-meditation.jpg"
+                alt="A person meditating cross-legged on a mat outdoors (representative photo)"
+                fill
+                sizes="(max-width: 640px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative aspect-[16/10] rounded-3xl overflow-hidden bg-teal-900">
+              <Image
+                src="/images/stock/wellness-session.jpg"
+                alt="Two people in a calm one-to-one wellbeing conversation (representative photo)"
+                fill
+                sizes="(max-width: 640px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch max-w-xl sm:max-w-none mx-auto">
             {WHY_MEDCITY.map((item, i) => {
               const Icon = item.icon;
               return (
@@ -204,8 +235,9 @@ export default function MedCitySmilesPage() {
             Join MedCity Smiles — Free With Your Subscription
           </h2>
           <p className="text-sm sm:text-base text-teal-50/90 max-w-2xl mx-auto leading-relaxed">
-            Subscribe to a Humming Drops breakfast box and your MedCity Smiles membership — free monthly checkups
-            and access to our community of doctors and nutritionists — comes included.
+            Subscribe to a Humming Drops breakfast plan and your MedCity Smiles membership comes included: mindfulness,
+            meditation and emotional wellbeing support, free monthly checkups and our community of doctors and
+            nutritionists.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
             <Link
