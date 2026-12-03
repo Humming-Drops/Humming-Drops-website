@@ -120,14 +120,20 @@ Review: four Claude-in-Chrome agents covered all 30 routes (public, sign-up/subs
 ## OPEN — not fixed (needs a decision or client content)
 
 1. **Real password reset** (PUB-03): needs an email / SMS provider and your go-ahead. Until then the page shows contact details.
-2. **Real legal text** for `/terms` and `/privacy` (PUB-04): client / legal wording required, especially for health data.
+2. **Real legal text** for `/privacy` (PUB-04): client / legal wording required, especially for health data. `/terms` now has the client's Subscription Terms & Conditions (2026-12-03).
 3. **Contact street address / Maps location** (PUB-12): not in the brochure.
 4. **Delivery window, pause cutoff, community sessions, serviceability by pincode**: shown as `PLACEHOLDER — CLIENT CONTENT REQUIRED`.
 5. **Unconfirmed marketing claims** kept by your decision (PUB-02). Note CLAUDE.md says to tag unconfirmed claims; you chose to keep them.
 6. **Database seed text** in `lead-storage.ts` (the plan rows) was rewritten to brochure wording and dropped "Doctor-approved" and two invented feature lines — say if you want them back.
 7. **No screen-reader testing** was done; keyboard focus indicators were checked on login, home, plans, register, contact, dashboard delivery / settings, subscribe and admin leads.
-8. **Test data** left in the local dev database (accounts `ui.*`, `live.test.*`, `e2e.*`, `journey.tester.*`, `nosub.*`, leads and a draft CMS page) plus the earlier QA data. Safe to delete; not deleted because audit records reference them.
+8. **Test data** left in the local dev database (2026-12-03 adds `qa.customer.1203@example.test` / lead `HD-REG-2026-93549`, now active, and admin `qa.admin.1203@example.test`; credentials only in the git-ignored `.env.local`) (accounts `ui.*`, `live.test.*`, `e2e.*`, `journey.tester.*`, `nosub.*`, leads and a draft CMS page) plus the earlier QA data. Safe to delete; not deleted because audit records reference them.
 9. **Stale docs**: `docs/tracker.md` still describes the old oats plan in an older entry (superseded note added).
+
+10. **Repositioning content (2026-12-03) still needs the client:** real breakfast-bowl and oats dish names, ingredients and *verified* calories (edit `src/types/menu.ts`; placeholders currently say "coming soon" / "Calories: being verified"); own food and MedCity Smiles photos to replace the representative Unsplash images in `public/images/stock/` (keep file names); what MedCity Smiles sessions actually look like (format, schedule, whether one-to-one/therapy sessions are offered). Copy says "guided practices" and "a safe, caring space to talk" and does not promise therapy.
+
+11. **Refund & Pause Policy (2026-12-03)** added at `/refund-policy` from the client's text. Still needed: the two numbers left open in the text (minimum consecutive pause days "[X days]", minimum active days between pauses "[Y days]"); set them at the top of `src/app/refund-policy/page.tsx`. **Conflict:** the subscriber dashboard (`/dashboard/delivery`) still lets customers pause *tomorrow only* with one tap and save vacation dates instantly, which the policy forbids (no single-day skips, pauses need approval). Waiting on the owner's decision.
+
+12. **Terms & Conditions (2026-12-03) vs the current site, needs the owner:** (a) the terms say "a single primary subscription model" but the site sells two plans, Standard and Premium; (b) they mention optional paid add-ons, but the site has no add-ons; (c) "taxes and additional charges will be displayed during checkout", but checkout shows the plan price only; (d) "active after successful payment confirmation" fits Razorpay mode; in the current WhatsApp (assisted) mode, activation happens when the team confirms.
 
 ---
 

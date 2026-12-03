@@ -11,24 +11,44 @@ interface FAQItem {
 
 const FAQS: FAQItem[] = [
   {
-    question: "How does morning doorstep delivery work?",
+    question: "What is on the breakfast menu?",
     answer:
-      "We prepare your whole foods fresh at dawn at Berrybeats Cafe, pack them into sealed, temperature-maintained boxes, and deliver them directly to your doorstep across Bangalore every morning before breakfast. You receive fresh nutrition with zero kitchen prep.",
+      "A rotating menu of freshly prepared breakfast bowls and oats meals, cooked with olive oil, natural ingredients and mild spices. Both the Standard and Premium plans get the same daily breakfast. Ingredients are listed for each dish as the final menu is published, and calorie values are shown only once verified.",
   },
   {
-    question: "Can I customise my box or dietary preferences?",
+    question: "How does delivery work?",
     answer:
-      "Yes! Both our Standard (₹3,500/mo) and Premium (₹4,000/mo) plans can be customized based on personal allergies, fruit preferences, or diabetic-friendly choices. Simply contact us after subscribing, or call our team directly at 8618902810.",
+      "Your breakfast is prepared fresh each morning at Berrybeats Cafe, Bangalore, and delivered to your doorstep before 7:30 AM. We are closed on Sundays. Our team confirms your delivery address and schedule when you register.",
   },
   {
-    question: "What is included in the free monthly health check?",
+    question: "Can you cater to allergies or dietary preferences?",
     answer:
-      "Every subscriber receives a complimentary monthly vital checkup in partnership with MedCity Health Labs, covering Blood Sugar, Cholesterol, and Blood Pressure. This allows you to track your body's wellness progress over time alongside wholesome nutrition.",
+      "Tell us about any allergies or dietary preferences when you register, or call us on 8618902810, and our team will discuss what is possible for you.",
   },
   {
-    question: "How do I pause or cancel my subscription?",
+    question: "What is MedCity Smiles?",
     answer:
-      "You have complete flexibility. If you are traveling or need a break, you can pause or resume deliveries anytime with a 24-hour notice via WhatsApp (8618902810) or through your subscriber account. Paused days are carried forward so you never lose value.",
+      "MedCity Smiles is the mental wellness side of Humming Drops, run with MedCity Health Labs. It focuses on mindfulness, meditation and emotional wellbeing, with a supportive community of members, doctors and clinical nutritionists. Membership is free with every plan.",
+  },
+  {
+    question: "What is included in the free monthly health checkup?",
+    answer:
+      "Every subscriber gets a free monthly checkup with MedCity Health Labs covering blood sugar, cholesterol and blood pressure, so you can keep track of your health alongside better eating. Premium members also get discounts on selected MedCity Labs health packages.",
+  },
+  {
+    question: "Who are the meals suitable for?",
+    answer:
+      "Anyone who wants a dependable, balanced breakfast: adults above 40, people managing lifestyle-related health concerns, busy professionals, students and fitness enthusiasts. Our meals support healthy habits but are not a medical treatment, so please keep following your doctor's advice.",
+  },
+  {
+    question: "Can I pause my subscription?",
+    answer:
+      "Yes. Send a pause request in advance through our customer support channel (WhatsApp 8618902810) with the reason, such as travel or medical needs. Pauses must cover consecutive days (single days cannot be skipped) and are confirmed by our team before they take effect. See our Refund & Pause Policy for the full conditions.",
+  },
+  {
+    question: "Do you offer refunds?",
+    answer:
+      "Meals are planned, procured and prepared based on active subscriptions, so confirmed subscription payments are non-refundable. If there is a verified quality issue, incorrect or missing delivery, or a service failure on our side, contact us and we will arrange a replacement, delivery adjustment or subscription credit. Details are in our Refund & Pause Policy.",
   },
 ];
 
@@ -59,7 +79,7 @@ export function FAQSection() {
           </h2>
 
           <p className="text-base sm:text-lg text-body font-sans leading-relaxed">
-            Everything you need to know about our morning box deliveries, health checks, and plans.
+            Everything you need to know about our breakfast menu, delivery, MedCity Smiles and plans.
           </p>
         </div>
 

@@ -28,7 +28,7 @@ export const HOLISTIC_PILLARS: HolisticPillar[] = [
     pillarNumber: 1,
     label: "MIND",
     title: "Fuel Your Brain",
-    shortCopy: "A balanced whole-food diet supports brain health and stable mood — powered by your daily Humming Drops morning box.",
+    shortCopy: "A balanced whole-food diet supports brain health and stable mood — powered by your daily Humming Drops breakfast.",
     brochureSource: "Brochure Page 6, Item 1",
     status: "authoritative",
     badgeBg: "bg-teal-100",

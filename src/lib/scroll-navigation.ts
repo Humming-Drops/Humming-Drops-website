@@ -14,7 +14,8 @@ const HIDDEN_NAVBAR_TARGET_TOP = 45;
 
 const SECTION_ALIAS_MAP: Record<string, string> = {
   pillars: "why-medcity",
-  "box-anatomy": "box-experience",
+  "box-anatomy": "menu",
+  "box-experience": "menu",
 };
 
 function normalizePath(path: string): string {

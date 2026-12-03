@@ -3,15 +3,14 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Apple,
   ArrowRight,
-  Carrot,
   Clock,
+  Droplet,
+  GlassWater,
   MessageCircle,
-  Nut,
-  Salad,
-  Sprout,
+  Soup,
   Stethoscope,
+  Wheat,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OFFICIAL_CONTACT } from "@/lib/checkout-config";
@@ -34,7 +33,7 @@ function NoSubscriptionCard() {
     <DashboardCard className="space-y-4">
       <DashboardCardTitle>You don&apos;t have a subscription yet</DashboardCardTitle>
       <p className="text-sm text-content-secondary max-w-xl">
-        Choose a plan to start your daily breakfast box. Your delivery details and member benefits appear here once your
+        Choose a plan to start your daily breakfast. Your delivery details and member benefits appear here once your
         subscription is confirmed.
       </p>
       <Button asChild brand="humming" variant="primary" size="md" className="rounded-full">
@@ -99,26 +98,27 @@ function InactiveCard({ account }: { account: SubscriberAccount }) {
   );
 }
 
-function ActiveBoxContents({ planId }: { planId: string | null }) {
+function ActiveBreakfast({ planId }: { planId: string | null }) {
   const premium = planId === "premium";
   const items = [
-    { icon: Apple, title: "4 varieties of fruits", note: "Every day", tone: "text-rose-700 bg-rose-50" },
-    { icon: Carrot, title: "2 varieties of vegetables", note: "Every day", tone: "text-amber-700 bg-amber-50" },
-    { icon: Salad, title: "Fresh mix salad", note: "Every day", tone: "text-emerald-700 bg-emerald-50" },
-    { icon: Sprout, title: "Fresh sprouts", note: "Every day", tone: "text-teal-700 bg-teal-50" },
+    { icon: Soup, title: "Freshly prepared breakfast", note: "Every delivery day", tone: "text-emerald-700 bg-emerald-50" },
+    { icon: Wheat, title: "Breakfast bowls & oats meals", note: "Rotating menu", tone: "text-amber-700 bg-amber-50" },
     {
-      icon: Nut,
-      title: "Dry fruits",
-      note: premium ? "Every day (Premium)" : "3 days a week (Standard)",
-      tone: "text-stone-700 bg-stone-100",
+      icon: Droplet,
+      title: "Cooked with olive oil",
+      note: "Natural ingredients, mild spices",
+      tone: "text-teal-700 bg-teal-50",
     },
+    ...(premium
+      ? [{ icon: GlassWater, title: "Healthy Juice Drops", note: "Premium · on selected dates", tone: "text-stone-700 bg-stone-100" }]
+      : []),
   ];
 
   return (
-    <section className="space-y-4" aria-labelledby="box-contents-heading">
+    <section className="space-y-4" aria-labelledby="breakfast-heading">
       <div className="space-y-1">
-        <DashboardCardTitle id="box-contents-heading">What&apos;s in your breakfast box</DashboardCardTitle>
-        <p className="text-xs text-content-secondary">As listed in the Humming Drops brochure.</p>
+        <DashboardCardTitle id="breakfast-heading">Your daily breakfast</DashboardCardTitle>
+        <p className="text-xs text-content-secondary">Final dish details are on the menu on our homepage.</p>
       </div>
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4">
         {items.map(({ icon: Icon, title, note, tone }) => (
@@ -208,7 +208,7 @@ export default function DashboardOverviewPage() {
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </DashboardCard>
-          <ActiveBoxContents planId={account.planId} />
+          <ActiveBreakfast planId={account.planId} />
         </>
       )}
     </DashboardPage>
