@@ -41,7 +41,7 @@ export function PricingSection() {
                 )}
               >
                 {premium && (
-                  <span className="absolute -top-3.5 right-6 bg-amber-600 text-white font-extrabold text-xs px-4 py-1 rounded-full inline-flex items-center gap-1.5">
+                  <span className="absolute -top-3.5 right-6 bg-amber-700 text-white font-extrabold text-xs px-4 py-1 rounded-full inline-flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                     Recommended
                   </span>
