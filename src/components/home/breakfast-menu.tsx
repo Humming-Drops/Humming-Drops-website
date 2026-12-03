@@ -129,7 +129,7 @@ export function BreakfastMenu() {
             {hasPlaceholders
               ? "Our full revised menu, with ingredients for every dish, is being finalised. "
               : ""}
-            Calorie and nutrition values are shown only once verified. Photos are representative. Have an allergy
+            Calorie and nutrition values are approximate and shown only once verified. Photos are representative. Have an allergy
             or dietary need? Tell us when you register.
           </span>
         </p>

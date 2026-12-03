@@ -1020,7 +1020,15 @@ function SubscribeFormContent() {
                     Confirm your details. Once submitted, our coordinator will connect via WhatsApp to schedule your deliveries.
                   </p>
                   <p className="text-xs sm:text-sm text-stone-600">
-                    Confirmed subscription payments are non-refundable; pauses can be requested instead. See our{" "}
+                    By submitting, you agree to our{" "}
+                    <Link
+                      href="/terms"
+                      target="_blank"
+                      className="font-semibold text-forest-800 underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                    >
+                      Terms &amp; Conditions
+                    </Link>{" "}
+                    and{" "}
                     <Link
                       href="/refund-policy"
                       target="_blank"
@@ -1028,7 +1036,7 @@ function SubscribeFormContent() {
                     >
                       Refund &amp; Pause Policy
                     </Link>
-                    .
+                    . Confirmed subscription payments are non-refundable; pauses can be requested instead.
                   </p>
                 </div>
 
