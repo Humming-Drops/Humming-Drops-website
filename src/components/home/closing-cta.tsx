@@ -34,7 +34,7 @@ export function ClosingCTA() {
 
             {/* Main Headline */}
             <h2 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold text-white tracking-tight leading-[1.15]">
-              Start Your Mornings with Fresh, Effortless Nutrition
+              Start Eating Better, Every Morning
             </h2>
 
             {/* Subtitle */}
