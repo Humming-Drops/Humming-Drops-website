@@ -41,9 +41,14 @@ const FAQS: FAQItem[] = [
       "Anyone who wants a dependable, balanced breakfast: adults above 40, people managing lifestyle-related health concerns, busy professionals, students and fitness enthusiasts. Our meals support healthy habits but are not a medical treatment, so please keep following your doctor's advice.",
   },
   {
-    question: "How do I pause or cancel my subscription?",
+    question: "Can I pause my subscription?",
     answer:
-      "Message us on WhatsApp (8618902810) or use your subscriber account, and our team will help you pause or cancel.",
+      "Yes. Send a pause request in advance through our customer support channel (WhatsApp 8618902810) with the reason, such as travel or medical needs. Pauses must cover consecutive days (single days cannot be skipped) and are confirmed by our team before they take effect. See our Refund & Pause Policy for the full conditions.",
+  },
+  {
+    question: "Do you offer refunds?",
+    answer:
+      "Meals are planned, procured and prepared based on active subscriptions, so confirmed subscription payments are non-refundable. If there is a verified quality issue, incorrect or missing delivery, or a service failure on our side, contact us and we will arrange a replacement, delivery adjustment or subscription credit. Details are in our Refund & Pause Policy.",
   },
 ];
 

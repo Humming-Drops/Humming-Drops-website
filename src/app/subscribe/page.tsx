@@ -1019,6 +1019,17 @@ function SubscribeFormContent() {
                   <p className="text-xs sm:text-sm text-stone-600">
                     Confirm your details. Once submitted, our coordinator will connect via WhatsApp to schedule your deliveries.
                   </p>
+                  <p className="text-xs sm:text-sm text-stone-600">
+                    Confirmed subscription payments are non-refundable; pauses can be requested instead. See our{" "}
+                    <Link
+                      href="/refund-policy"
+                      target="_blank"
+                      className="font-semibold text-forest-800 underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                    >
+                      Refund &amp; Pause Policy
+                    </Link>
+                    .
+                  </p>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-forest-50/50 border border-forest-900/20 space-y-4">

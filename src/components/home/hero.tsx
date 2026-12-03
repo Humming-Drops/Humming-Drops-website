@@ -128,7 +128,7 @@ export function Hero() {
               </a>
             </div>
             <p className="text-sm font-semibold text-[#405347]">
-              Plans from <span className="text-emerald-800">₹3,500/month</span> · Pause or cancel anytime
+              Plans from <span className="text-emerald-800">₹3,500/month</span> · Pause on request
             </p>
           </motion.div>
 

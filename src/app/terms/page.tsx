@@ -12,7 +12,7 @@ export default function TermsPage() {
       title="Terms of Service"
       topics={[
         "Subscription plans, pricing and billing",
-        "Delivery, pausing and cancellation (CLIENT INPUT REQUIRED)",
+        "Delivery and cancellation (CLIENT INPUT REQUIRED). Refunds and pauses are covered by the Refund & Pause Policy (/refund-policy)",
         "Subscription confirmation process",
         "MedCity Smiles community membership and health program participation",
         "Limitation of liability",
