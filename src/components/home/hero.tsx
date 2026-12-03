@@ -54,7 +54,7 @@ export function Hero() {
       className="relative overflow-hidden bg-[#FCFDF9] lg:min-h-[min(780px,calc(100svh-4.25rem))] flex flex-col lg:flex-row items-stretch"
     >
       {/* Photo: right on desktop, top on mobile */}
-      <div className="relative w-full lg:absolute lg:right-0 lg:top-0 lg:bottom-0 lg:w-[52%] h-[38svh] min-h-[260px] sm:h-[46svh] lg:h-full overflow-hidden bg-mint rounded-b-[28px] lg:rounded-none">
+      <div className="relative w-full lg:absolute lg:right-0 lg:top-0 lg:bottom-0 lg:w-[52%] h-[38svh] min-h-[260px] max-h-[460px] sm:h-[46svh] lg:h-full lg:max-h-none overflow-hidden bg-mint rounded-b-[28px] lg:rounded-none">
         <Image
           src="/images/stock/hero-breakfast.jpg"
           alt="Bowls of oats topped with fresh berries and kiwi on a breakfast table"

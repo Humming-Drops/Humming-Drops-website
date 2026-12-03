@@ -129,6 +129,8 @@ Review: four Claude-in-Chrome agents covered all 30 routes (public, sign-up/subs
 8. **Test data** left in the local dev database (accounts `ui.*`, `live.test.*`, `e2e.*`, `journey.tester.*`, `nosub.*`, leads and a draft CMS page) plus the earlier QA data. Safe to delete; not deleted because audit records reference them.
 9. **Stale docs**: `docs/tracker.md` still describes the old oats plan in an older entry (superseded note added).
 
+10. **Repositioning content (2026-12-03) still needs the client:** real breakfast-bowl and oats dish names, ingredients and *verified* calories (edit `src/types/menu.ts`; placeholders currently say "coming soon" / "Calories: being verified"); own food and MedCity Smiles photos to replace the representative Unsplash images in `public/images/stock/` (keep file names); what MedCity Smiles sessions actually look like (format, schedule, whether one-to-one/therapy sessions are offered). Copy says "guided practices" and "a safe, caring space to talk" and does not promise therapy.
+
 ---
 
 # Original QA report (2026-11-17), for reference

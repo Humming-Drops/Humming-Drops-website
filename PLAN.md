@@ -141,3 +141,15 @@ Per-bug detail: `BUGS.md` → "Second QA pass (2026-11-24)" (Q2-01 … Q2-22).
 - [x] Independent browser verification: customer 10/10 PASS, admin/CMS 6/8 PASS + 2 partial; follow-up findings fixed as Q2-23 … Q2-30 (BUGS.md).
 - [x] Final viewport + axe sweep after all fixes (2026-11-26): 81/81 clean (375 / 768 / 1440 px, public + customer + admin).
 - Test data created this pass (local DB only): accounts `qa-fix-*`, `verify-*`, `dup-phone-*` @hummingdrops.test; leads HD-REG-2026-31249; confirmed HD-REG-2026-74974 and HD-REG-2026-96087; CMS pages `qa-test-page-delete-me`, `verify-page-delete-me`, `verify-page2-delete-me` (plus earlier `qa-test-banner`, `browser-test-banner`).
+
+
+## Repositioning (2026-12-03): fruit box → daily nutrition & wellness partner
+Branch `feat/nutrition-wellness-repositioning` (not pushed). Owner decisions: build menu with placeholders; keep ₹3,500/₹4,000 with the same daily breakfast on both plans (Premium = juice drops + MedCity Labs discounts); free stock photos to swap later; keep 7:30 AM / closed Sundays.
+- [x] Plan data: `boxInclusions` → `mealInclusions`, fruit/veg/salad/sprouts/dry-fruit lines removed everywhere (`src/types/plans.ts`, `lead-storage.ts`, tests)
+- [x] Menu data file `src/types/menu.ts` (placeholders; calories render only when verified)
+- [x] Homepage: new hero (photo, three pillars), Three Pillars, Breakfast Menu + How we cook, prominent MedCity Smiles, Who it's for, 3-step How it works, plans from shared data, FAQ rewritten and shown
+- [x] Removed repetitive/outdated sections (why-humming-drops, feature-strip, two-pillars, box-anatomy) and unused fruit-box images/videos
+- [x] About rewritten; MedCity Smiles page: mental-wellness focus areas + photos; plans, subscribe, login, register, contact, dashboard, footer, nav (+Menu, +About), metadata, WhatsApp text updated
+- [x] Checks: typecheck, lint, 129 tests, production build; Chrome (desktop) visual pass of all homepage sections, /about, /medcity-smiles, /plans; headless sweep 375/768/1440 public routes: 0 axe violations, no horizontal overflow (fixed one contrast issue on the Recommended badge)
+- [ ] Not tested: logged-in pages (dashboard, /subscribe flow) because no local database was running this session
+- [ ] Waiting on client: menu items/ingredients/calories, own photos, MedCity Smiles session details (see BUGS.md OPEN #10)
