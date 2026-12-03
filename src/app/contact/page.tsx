@@ -23,7 +23,7 @@ export default function ContactPage() {
             Get in Touch
           </h1>
           <p className="text-base sm:text-lg text-[#405347] leading-relaxed">
-            Have questions about your morning breakfast box, delivery area, or the MedCity Smiles community? We are here to help.
+            Have questions about our breakfast menu, delivery area, or the MedCity Smiles community? We are here to help.
           </p>
         </div>
 
@@ -142,7 +142,7 @@ export default function ContactPage() {
         {/* Delivery Timings Footer Note */}
         <div className="p-4 rounded-2xl bg-white border border-[#E3EFE5] text-center text-xs text-[#4F6458] flex items-center justify-center gap-2">
           <Clock className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
-          <span>Fresh morning doorstep arrival before 7:30 AM daily across Bangalore</span>
+          <span>Fresh morning doorstep delivery before 7:30 AM across Bangalore (closed Sundays)</span>
         </div>
       </div>
     </div>

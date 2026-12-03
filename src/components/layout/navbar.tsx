@@ -35,7 +35,7 @@ const MANUAL_SCROLL_KEYS = new Set([
 const TRACKED_SECTIONS = [
   "pricing",
   "journey",
-  "box-experience",
+  "menu",
   "medcity-smiles",
   "why-medcity",
   "vitals",
@@ -244,7 +244,8 @@ export function Navbar() {
     const isHomeHashMatch =
       pathname === "/" &&
       (((href === "/#pricing" || href === "/plans") && activeSection === "pricing") ||
-        (href === "/#journey" && activeSection === "journey"));
+        (href === "/#journey" && activeSection === "journey") ||
+        (href === "/#menu" && activeSection === "menu"));
     const isMedcityHashMatch =
       pathname === "/medcity-smiles" &&
       ((href === "/medcity-smiles#why-medcity" && activeSection === "why-medcity") ||

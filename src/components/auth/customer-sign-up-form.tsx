@@ -119,7 +119,7 @@ export function CustomerSignUpForm() {
     <div className="w-full">
       <AuthHeader
         title="Create Your Account"
-        description="Subscribe for fresh breakfast boxes delivered right to your doorstep in Bangalore."
+        description="Create your account for freshly prepared breakfasts delivered to your doorstep in Bangalore."
       />
 
       {error && (

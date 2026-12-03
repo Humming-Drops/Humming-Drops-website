@@ -186,7 +186,7 @@ export function LeadsClient({ rows }: { rows: LeadRow[] }) {
                           </div>
                           <div>
                             <dt className="text-xs font-semibold text-content-secondary">Diet</dt>
-                            <dd className="capitalize">{r.dietaryType ? r.dietaryType.replace(/_/g, " ") : "—"}</dd>
+                            <dd className="capitalize">{r.dietaryType === "pure_fruit" ? "Other (see notes)" : r.dietaryType ? r.dietaryType.replace(/_/g, " ") : "—"}</dd>
                           </div>
                           <div>
                             <dt className="text-xs font-semibold text-content-secondary">Allergies</dt>
@@ -208,7 +208,7 @@ export function LeadsClient({ rows }: { rows: LeadRow[] }) {
         {rows.length === 0 ? (
           <EmptyTableState
             title="No registrations yet"
-            description="New breakfast box registrations from the subscribe page appear here."
+            description="New breakfast plan registrations from the subscribe page appear here."
           />
         ) : filtered.length === 0 ? (
           <EmptyTableState title="No leads match" description="Try a different search or status." />
