@@ -109,7 +109,7 @@ export function ForgotPasswordForm() {
 
       <AuthFooterRow>
         Remembered it?{" "}
-        <Link href="/login" className={authLinkClass}>
+        <Link href="/login" className={`${authLinkClass} inline-flex min-h-[44px] items-center`}>
           Back to sign in
         </Link>
       </AuthFooterRow>

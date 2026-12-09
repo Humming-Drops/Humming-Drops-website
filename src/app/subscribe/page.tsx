@@ -1023,7 +1023,6 @@ function SubscribeFormContent() {
                     By submitting, you agree to our{" "}
                     <Link
                       href="/terms"
-                      target="_blank"
                       className="font-semibold text-forest-800 underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
                     >
                       Terms &amp; Conditions
@@ -1031,7 +1030,6 @@ function SubscribeFormContent() {
                     and{" "}
                     <Link
                       href="/refund-policy"
-                      target="_blank"
                       className="font-semibold text-forest-800 underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
                     >
                       Refund &amp; Pause Policy

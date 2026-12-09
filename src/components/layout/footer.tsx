@@ -187,6 +187,12 @@ export function Footer() {
                 Privacy
               </Link>
               <Link
+                href="/cookies"
+                className="hover:text-brand-primary hover:underline transition-colors min-h-[44px] inline-flex items-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              >
+                Cookies
+              </Link>
+              <Link
                 href="/subscribe?plan=standard"
                 className="hover:text-brand-primary hover:underline transition-colors min-h-[44px] inline-flex items-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               >

@@ -157,7 +157,7 @@ export function CustomerSignInForm() {
             </button>
           </div>
           <div className="mt-2 flex justify-end">
-            <Link href="/forgot-password" className={cn(authLinkClass, "text-sm py-1")}>
+            <Link href="/forgot-password" className={cn(authLinkClass, "text-sm inline-flex min-h-[44px] items-center")}>
               Forgot password?
             </Link>
           </div>
@@ -182,7 +182,7 @@ export function CustomerSignInForm() {
         New to Humming Drops?{" "}
         <Link
           href={`/register${redirectParam ? `?redirect_url=${encodeURIComponent(redirectParam)}` : ""}`}
-          className={authLinkClass}
+          className={cn(authLinkClass, "inline-flex min-h-[44px] items-center")}
         >
           Create an account
         </Link>
