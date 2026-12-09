@@ -13,7 +13,7 @@ const AXE = fs.readFileSync(new URL('../../node_modules/axe-core/axe.min.js', im
 const PORT = 9333;
 const VIEWPORTS = [{ n: '375', w: 375, h: 812, mobile: true }, { n: '768', w: 768, h: 1024, mobile: false }, { n: '1440', w: 1440, h: 900, mobile: false }];
 const SETS = {
-  public: { creds: null, routes: ['/', '/plans', '/contact', '/about', '/medcity-smiles', '/login', '/register', '/forgot-password', '/terms', '/privacy', '/admin/login'] },
+  public: { creds: null, routes: ['/', '/plans', '/contact', '/about', '/medcity-smiles', '/login', '/register', '/forgot-password', '/terms', '/refund-policy', '/privacy', '/admin/login'] },
   customer: { creds: CUSTOMER, routes: ['/dashboard/overview', '/dashboard/delivery', '/dashboard/community', '/dashboard/health', '/dashboard/settings', '/subscribe?plan=standard'] },
   admin: { creds: { email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD }, routes: ['/admin', '/admin/leads', '/admin/subscriptions', '/admin/payments', '/admin/content', '/admin/content/new', '/admin/staff', '/admin/audit-log', '/admin/audit-log?kind=content&page=1', '/admin/content?q=banner&status=draft'] },
 };

@@ -242,7 +242,7 @@ export async function POST(request: Request) {
     });
 
     // 8. Construct Verified WhatsApp Handoff
-    const prefilledWhatsAppText = `Hi Humming Drops Bangalore team! I just submitted a breakfast box subscription request (${leadReferenceCode}) for the ${canonicalPlan.name} Plan (₹${canonicalPlan.monthlyPriceINR}/mo). My name is ${fullName} (${normalizedPhone}). Delivery location: ${buildingName}, ${area}. Please confirm my morning schedule.`;
+    const prefilledWhatsAppText = `Hi Humming Drops Bangalore team! I just submitted a breakfast plan subscription request (${leadReferenceCode}) for the ${canonicalPlan.name} Plan (₹${canonicalPlan.monthlyPriceINR}/mo). My name is ${fullName} (${normalizedPhone}). Delivery location: ${buildingName}, ${area}. Please confirm my morning schedule.`;
 
     const whatsappRedirectUrl = OFFICIAL_CONTACT.whatsappUrl(prefilledWhatsAppText);
 

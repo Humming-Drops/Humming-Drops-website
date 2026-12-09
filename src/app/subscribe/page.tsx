@@ -24,7 +24,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { OFFICIAL_PLANS, PlanTier } from "@/types/plans";
-import { DietaryType } from "@/types/subscription";
+import { DIETARY_TYPE_LABELS, type DietaryType } from "@/types/subscription";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -80,9 +80,9 @@ const COMMON_ALLERGIES = [
   "Peanuts & Tree Nuts",
   "Dairy / Lactose",
   "Gluten / Wheat",
-  "Citrus Fruits",
+  "Eggs",
   "Soy",
-  "Raw Papaya",
+  "Sesame",
 ];
 
 function SubscribeFormContent() {
@@ -366,7 +366,7 @@ function SubscribeFormContent() {
                 Welcome to Humming Drops!
               </h1>
               <p className="text-stone-600 text-sm max-w-md mx-auto">
-                Thank you, <strong className="text-stone-800">{confirmationData.customer.fullName}</strong>. Your breakfast box registration has been received by the Humming Drops team.
+                Thank you, <strong className="text-stone-800">{confirmationData.customer.fullName}</strong>. Your breakfast plan registration has been received by the Humming Drops team.
               </p>
             </div>
 
@@ -464,14 +464,14 @@ function SubscribeFormContent() {
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-800 bg-forest-50 px-3.5 py-1 rounded-full border border-forest-900/10">
             <Sparkles className="w-3.5 h-3.5 text-forest-600" />
-            <span>Breakfast Box Registration</span>
+            <span>Breakfast Plan Registration</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-forest-900 font-display tracking-tight">
             Begin Your Morning Habit
           </h1>
           <p className="text-sm text-stone-600 max-w-lg mx-auto">
-            Fresh fruits, vegetables, salad and sprouts in your daily breakfast box, delivered every morning
-            from Berrybeats cafe, Bangalore (closed Sundays).
+            A freshly prepared breakfast bowl or oats meal, delivered every morning from Berrybeats Cafe,
+            Bangalore (closed Sundays), with MedCity Smiles and a free monthly health checkup.
           </p>
         </div>
 
@@ -573,7 +573,7 @@ function SubscribeFormContent() {
                     </div>
 
                     <ul className="space-y-1.5 text-xs text-stone-700 border-t border-stone-100 pt-3">
-                      {OFFICIAL_PLANS.standard.boxInclusions.map((inc, i) => (
+                      {OFFICIAL_PLANS.standard.mealInclusions.map((inc, i) => (
                         <li key={i} className="flex items-center gap-2">
                           <Check className="w-3.5 h-3.5 text-forest-700 shrink-0" />
                           <span>{inc.title} ({inc.frequency})</span>
@@ -618,17 +618,13 @@ function SubscribeFormContent() {
                     </div>
 
                     <ul className="space-y-1.5 text-xs text-stone-700 border-t border-stone-100 pt-3">
-                      {OFFICIAL_PLANS.premium.boxInclusions.map((inc, i) => (
-                        <li key={i} className="flex items-center gap-2">
-                          <Check className="w-3.5 h-3.5 text-forest-700 shrink-0" />
-                          <span className={inc.isPremiumOnly ? "font-bold text-forest-900" : ""}>
-                            {inc.title} ({inc.frequency})
-                          </span>
-                        </li>
-                      ))}
+                      <li className="flex items-center gap-2">
+                        <Check className="w-3.5 h-3.5 text-forest-700 shrink-0" />
+                        <span>Everything in Standard</span>
+                      </li>
                       <li className="flex items-center gap-2 text-forest-900 font-semibold">
                         <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                        <span>Special Curated Juice Drops by CARE by Berrybeats</span>
+                        <span>Special Healthy Juice Drops by CARE by Berrybeats</span>
                       </li>
                       <li className="flex items-center gap-2 text-forest-900 font-semibold">
                         <ShieldCheck className="w-3.5 h-3.5 text-teal-700 shrink-0" />
@@ -914,18 +910,19 @@ function SubscribeFormContent() {
                     {[
                       {
                         id: "standard" as DietaryType,
-                        name: "Standard Mix",
-                        desc: "The standard Humming Drops breakfast box.",
+                        name: DIETARY_TYPE_LABELS.standard,
+                        desc: "The regular Humming Drops breakfast menu.",
                       },
                       {
                         id: "vegan" as DietaryType,
-                        name: "100% Vegan",
+                        name: DIETARY_TYPE_LABELS.vegan,
                         desc: "Preference only — our team confirms availability on WhatsApp.",
                       },
                       {
                         id: "pure_fruit" as DietaryType,
-                        name: "Fruit Focused",
-                        desc: "Preference only — our team confirms availability on WhatsApp.",
+                        // DB enum value kept as "pure_fruit" for existing leads; shown as "Other".
+                        name: DIETARY_TYPE_LABELS.pure_fruit,
+                        desc: "Describe it in the notes below — our team confirms on WhatsApp.",
                       },
                     ].map((style, index, all) => (
                       <button
@@ -1004,7 +1001,7 @@ function SubscribeFormContent() {
                     rows={3}
                     value={dietaryPreferences.notes}
                     onChange={(e) => setDietaryPreferences({ ...dietaryPreferences, notes: e.target.value })}
-                    placeholder="e.g. Please no spicy dressings, low sodium salad, prefer soft fruits"
+                    placeholder="e.g. Less spicy please, no nuts, low salt"
                     className={cn(authInputClass, "h-auto py-3 leading-relaxed")}
                   />
                 </div>
@@ -1022,6 +1019,25 @@ function SubscribeFormContent() {
                   <p className="text-xs sm:text-sm text-stone-600">
                     Confirm your details. Once submitted, our coordinator will connect via WhatsApp to schedule your deliveries.
                   </p>
+                  <p className="text-xs sm:text-sm text-stone-600">
+                    By submitting, you agree to our{" "}
+                    <Link
+                      href="/terms"
+                      target="_blank"
+                      className="font-semibold text-forest-800 underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                    >
+                      Terms &amp; Conditions
+                    </Link>{" "}
+                    and{" "}
+                    <Link
+                      href="/refund-policy"
+                      target="_blank"
+                      className="font-semibold text-forest-800 underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                    >
+                      Refund &amp; Pause Policy
+                    </Link>
+                    . Confirmed subscription payments are non-refundable; pauses can be requested instead.
+                  </p>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-forest-50/50 border border-forest-900/20 space-y-4">
@@ -1031,7 +1047,7 @@ function SubscribeFormContent() {
                         {activePlan.name} Plan (Monthly)
                       </span>
                       <span className="text-xs text-stone-500 block">
-                        Monthly breakfast box subscription
+                        Monthly breakfast plan subscription
                       </span>
                     </div>
                     <span className="text-xl font-extrabold text-forest-900 tabular-nums">
@@ -1106,8 +1122,8 @@ function SubscribeFormContent() {
                         Edit<span className="sr-only"> diet preferences</span>
                       </button>
                     </div>
-                    <p className="font-bold text-stone-900 capitalize">
-                      {dietaryPreferences.dietaryType.replace("_", " ")}
+                    <p className="font-bold text-stone-900">
+                      {DIETARY_TYPE_LABELS[dietaryPreferences.dietaryType]}
                     </p>
                     <p className="text-stone-600 line-clamp-2">
                       Allergies: {dietaryPreferences.allergies.length ? dietaryPreferences.allergies.join(", ") : "None reported"}
@@ -1120,7 +1136,7 @@ function SubscribeFormContent() {
                   <div className="space-y-0.5">
                     <span className="font-bold block">Registration with team confirmation</span>
                     <p className="text-amber-800 leading-relaxed">
-                      No card charge today. Upon submission, you will receive a reference tracking code and a one-click WhatsApp link to coordinate delivery start date with our team at Berrybeats cafe.
+                      No card charge today. Upon submission, you will receive a reference tracking code and a one-click WhatsApp link to coordinate delivery start date with our team at Berrybeats Cafe.
                     </p>
                   </div>
                 </div>

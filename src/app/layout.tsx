@@ -30,11 +30,13 @@ export const metadata: Metadata = {
     default: "Humming Drops | Healthy Drops, Healthier you",
   },
   description:
-    "Healthy, fresh breakfast boxes delivered to your doorstep. Supporting daily nutrition and mental wellbeing in partnership with Berrybeats Cafe and MedCity Health Labs.",
+    "Your daily nutrition and wellness partner in Bangalore: freshly prepared breakfast meals at your door, MedCity Smiles mental wellness and free monthly health checkups, with Berrybeats Cafe and MedCity Health Labs.",
   keywords: [
     "Humming Drops",
     "Breakfast Subscription Bangalore",
-    "Fresh Fruit Box",
+    "Healthy Breakfast Delivery",
+    "Oats Breakfast Bangalore",
+    "Preventive Health",
     "MedCity Smiles",
     "Healthy Morning Breakfast",
     "Berrybeats Cafe",
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
     siteName: "Humming Drops",
     type: "website",
     locale: "en_IN",
-    images: ["/images/humming-drops-box.png"],
+    images: ["/images/stock/hero-breakfast.jpg"],
   },
   twitter: {
     card: "summary_large_image",

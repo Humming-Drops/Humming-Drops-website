@@ -28,8 +28,10 @@ export const HUMMING_DROPS_NAV: BrandNavConfig = {
   logoSrc: "/images/humming-drops-logo.png",
   logoAlt: "Humming Drops Official Logo",
   navItems: [
+    { label: "Menu", href: "/#menu" },
     { label: "How it works", href: "/#journey" },
     { label: "Plans", href: "/plans" },
+    { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
   primaryCTA: {
@@ -45,9 +47,9 @@ export const MEDCITY_SMILES_NAV: BrandNavConfig = {
   logoSrc: "/images/medcity-smiles-logo.png",
   logoAlt: "MedCity Smiles Community Logo",
   navItems: [
-    { label: "Mind & Community", href: "/medcity-smiles#why-medcity" },
+    { label: "Mind & Wellbeing", href: "/medcity-smiles#why-medcity" },
     { label: "Health Vitals", href: "/medcity-smiles#vitals" },
-    { label: "Breakfast Box Plans", href: "/plans" },
+    { label: "Breakfast Plans", href: "/plans" },
     { label: "About", href: "/about" },
   ],
   primaryCTA: {

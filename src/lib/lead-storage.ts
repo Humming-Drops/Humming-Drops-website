@@ -103,10 +103,9 @@ export const CANONICAL_PLANS: Record<
     name: "Standard",
     monthlyPriceINR: 3500,
     perDayPriceINR: 116,
-    tagline: "Fresh fruits, vegetables, salad and sprouts every day, with holistic health monitoring",
+    tagline: "A freshly prepared breakfast meal every delivery day, with MedCity Smiles and monthly health checks",
     features: [
-      "4 varieties of fruits, 2 varieties of vegetables, fresh mix salad and fresh sprouts every day",
-      "Dry fruits 3 days a week",
+      "Freshly prepared breakfast meal (rotating breakfast bowls & oats meals) every delivery day",
       "Free MedCity Smiles membership",
       "Free monthly checkup: Blood Sugar, Cholesterol, Blood Pressure",
     ],
@@ -115,10 +114,9 @@ export const CANONICAL_PLANS: Record<
     name: "Premium",
     monthlyPriceINR: 4000,
     perDayPriceINR: 133,
-    tagline: "Everything in Standard plus curated juices & MedCity Labs discounts",
+    tagline: "Everything in Standard plus Healthy Juice Drops & MedCity Labs discounts",
     features: [
       "Everything in Standard",
-      "Dry fruits every day",
       "MedCity Labs package discounts",
       "Special healthy juice drops curated with CARE by Berrybeats",
     ],
@@ -269,7 +267,7 @@ export class DrizzlePostgresLeadRepository implements ILeadRepository {
         name: data.planName,
         monthlyPriceINR: data.monthlyPriceINR,
         perDayPriceINR: Math.round(data.monthlyPriceINR / 30),
-        tagline: "Daily breakfast box subscription",
+        tagline: "Daily breakfast plan subscription",
         features: [],
       };
 

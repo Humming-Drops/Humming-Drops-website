@@ -1,351 +1,156 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { Pause, Play, ArrowDown, ChevronRight, Sparkles, Clock, ShieldCheck, Sun, Apple, Salad, HeartPulse } from "lucide-react";
+import { ArrowDown, ChevronRight, Clock, Soup, Brain, HeartPulse } from "lucide-react";
 import { DoodleSquiggle } from "@/components/ui/doodles";
 
 const fadeInUp: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
-  },
+  hidden: { opacity: 0, y: 14 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } },
 };
 
 const staggerContainer: Variants = {
   hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.09,
-      delayChildren: 0.05,
-    },
-  },
+  visible: { opacity: 1, transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
 };
 
-const floatingBadgeVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.9, y: 10 },
-  visible: (customDelay: number) => ({
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: {
-      delay: customDelay,
-      duration: 0.5,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  }),
-};
-
-const HERO_BENEFITS = [
+/** The three pillars of the 2026-12 repositioning, shown as a compact trust row. */
+const HERO_PILLARS = [
   {
-    id: "fruits-veggies",
-    title: "4 Cut Fruits",
-    subtitle: "& 2 Veggies",
-    cardBorder: "border-[#E3EFE5] hover:border-emerald-200",
-    iconBg: "bg-rose-50 border-rose-200",
-    iconColor: "text-rose-600",
-    Icon: Apple,
-  },
-  {
-    id: "sprouts-dry-fruits",
-    title: "Salad & Sprouts",
-    subtitle: "Every Day",
-    cardBorder: "border-[#E3EFE5] hover:border-amber-200",
-    iconBg: "bg-amber-50 border-amber-200",
+    id: "nutrition",
+    title: "Physical Nutrition",
+    subtitle: "Fresh breakfast meals",
+    iconBg: "bg-emerald-50 border-emerald-200",
     iconColor: "text-emerald-700",
-    Icon: Salad,
+    Icon: Soup,
   },
   {
-    id: "free-lab-test",
-    title: "Free Lab Test",
-    subtitle: "MedCity Partner",
-    cardBorder: "border-sky-200/80 hover:border-sky-300",
+    id: "mind",
+    title: "Mental Wellness",
+    subtitle: "MedCity Smiles",
+    iconBg: "bg-teal-50 border-teal-200",
+    iconColor: "text-teal-700",
+    Icon: Brain,
+  },
+  {
+    id: "health",
+    title: "Preventive Health",
+    subtitle: "Free monthly checkup",
     iconBg: "bg-sky-50 border-sky-200",
-    iconColor: "text-sky-600",
+    iconColor: "text-sky-700",
     Icon: HeartPulse,
   },
 ] as const;
 
 export function Hero() {
   const shouldReduceMotion = useReducedMotion();
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [userPaused, setUserPaused] = useState(false);
-  const [playing, setPlaying] = useState(false);
-
-  const togglePlayback = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      setUserPaused(false);
-      video.play().catch(() => {});
-    } else {
-      setUserPaused(true);
-      video.pause();
-    }
-  };
-
-  // Ensure video autoplays and pauses when scrolled out of view, resumes when scrolled back in
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    // Explicitly set DOM properties to satisfy mobile autoplay policies
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.setAttribute("playsinline", "true");
-    video.setAttribute("webkit-playsinline", "true");
-    video.setAttribute("x5-playsinline", "true");
-
-    // Respect reduced motion and an explicit pause: no automatic playback.
-    if (shouldReduceMotion || userPaused) {
-      video.pause();
-      return;
-    }
-
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        // Fallback retry on user touch or interaction if browser strictly blocks initial frame
-        const enablePlay = () => {
-          video.play().catch(() => {});
-          window.removeEventListener("touchstart", enablePlay);
-          window.removeEventListener("click", enablePlay);
-        };
-        window.addEventListener("touchstart", enablePlay, { once: true });
-        window.addEventListener("click", enablePlay, { once: true });
-      });
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, [shouldReduceMotion, userPaused]);
 
   return (
     <section
       aria-label="Welcome to Humming Drops"
-      className="relative overflow-hidden bg-[#FCFDF9] min-h-[auto] lg:min-h-[min(840px,calc(100svh-4.25rem))] flex flex-col lg:flex-row items-stretch"
+      className="relative overflow-hidden bg-[#FCFDF9] lg:min-h-[min(780px,calc(100svh-4.25rem))] flex flex-col lg:flex-row items-stretch"
     >
-      {/* Background Soft Radiant Glows for Morning Warmth */}
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-gradient-to-br from-emerald-100/60 via-mint/40 to-transparent rounded-full blur-3xl pointer-events-none -translate-x-1/3 -translate-y-1/3" />
-      <div className="absolute top-1/2 left-1/4 w-[350px] h-[350px] bg-gradient-to-tr from-amber-100/40 via-yellow-50/30 to-transparent rounded-full blur-2xl pointer-events-none" />
+      {/* Photo: right on desktop, top on mobile */}
+      <div className="relative w-full lg:absolute lg:right-0 lg:top-0 lg:bottom-0 lg:w-[52%] h-[38svh] min-h-[260px] max-h-[460px] sm:h-[46svh] lg:h-full lg:max-h-none overflow-hidden bg-mint rounded-b-[28px] lg:rounded-none">
+        <Image
+          src="/images/stock/hero-breakfast.jpg"
+          alt="Bowls of oats topped with fresh berries and kiwi on a breakfast table"
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 52vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent lg:hidden pointer-events-none" />
 
-      {/* =========================================================================
-          DESKTOP RIGHT / MOBILE TOP: FRESH PRODUCE SHOWCASE (AUTOPLAYING VIDEO)
-          ========================================================================= */}
-      <div className="relative w-full lg:absolute lg:right-0 lg:top-0 lg:bottom-0 lg:w-[54%] xl:w-[56%] h-[46svh] sm:h-[50svh] lg:h-full overflow-hidden bg-mint z-0 rounded-b-[32px] lg:rounded-none">
-        <video
-          ref={videoRef}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/images/hero-poster.jpg"
-          disablePictureInPicture
-          disableRemotePlayback
-          controlsList="nodownload noremoteplayback nofullscreen"
-          tabIndex={-1}
-          className="w-full h-full object-cover object-center pointer-events-none"
-          style={{
-            filter: "saturate(1.08) brightness(1.02)",
-          }}
-          aria-hidden="true"
-        >
-          <source src="/videos/hero-clean.mp4" type="video/mp4" />
-        </video>
-
-        <button
-          type="button"
-          onClick={togglePlayback}
-          aria-label={playing ? "Pause background video" : "Play background video"}
-          className="absolute bottom-10 left-4 lg:bottom-6 lg:left-24 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-        >
-          {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
-        </button>
-
-        {/* Soft edge gradient to blend seamlessly */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10 lg:hidden pointer-events-none" />
-
-        {/* Floating Trust Badge 1 (Top Left / Right) */}
-        <motion.div
-          custom={0.3}
-          variants={floatingBadgeVariants}
-          initial="hidden"
-          animate="visible"
-          className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-white/60 shadow-[0_8px_20px_rgba(0,0,0,0.12)] text-xs font-bold text-[#132A1C]"
-        >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-          </span>
-          <Clock className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="absolute top-4 right-4 sm:top-6 sm:right-6 hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/95 border border-white/60 shadow-[0_8px_20px_rgba(0,0,0,0.12)] text-xs font-bold text-[#132A1C]">
+          <Clock className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
           <span>Doorstep Delivery by 7:30 AM</span>
-        </motion.div>
-
-        {/* Floating Trust Badge 3 (Bottom Right) */}
-        <motion.div
-          custom={0.7}
-          variants={floatingBadgeVariants}
-          initial="hidden"
-          animate="visible"
-          className="absolute bottom-6 right-6 z-20 hidden xl:flex items-center gap-2 px-3.5 py-2 rounded-full bg-emerald-900/90 backdrop-blur-md text-white border border-emerald-700/50 text-xs font-semibold shadow-lg"
-        >
-          <ShieldCheck className="w-4 h-4 text-emerald-300" />
-          <span>Triple-Washed &amp; 100% Ready-to-Eat</span>
-        </motion.div>
+        </div>
       </div>
 
-      {/* =========================================================================
-          DESKTOP LEFT / MOBILE BOTTOM: BRIGHT, WELCOMING COPY PANEL
-          ========================================================================= */}
-      <motion.div
-        className="relative z-10 w-full lg:w-[48%] xl:w-[46%] bg-[#FCFDF9] flex flex-col justify-between items-center lg:items-end px-5 sm:px-8 lg:pl-10 lg:pr-12 pt-7 pb-6 lg:pt-10 lg:pb-8 -mt-6 lg:mt-0 rounded-t-[32px] lg:rounded-none shadow-card lg:shadow-none"
-        initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-      >
-        {/* Organic S-Curve Divider along Right Seam on Desktop */}
-        <div className="hidden lg:block absolute top-0 bottom-0 -right-16 xl:-right-20 w-16 xl:w-20 h-full z-20 pointer-events-none">
-          <svg
-            viewBox="0 0 100 1000"
-            preserveAspectRatio="none"
-            className="w-full h-full filter drop-shadow-[8px_0_16px_rgba(20,50,30,0.04)]"
+      {/* Copy panel */}
+      <div className="relative z-10 w-full lg:w-[50%] bg-[#FCFDF9] flex flex-col justify-center px-5 sm:px-8 lg:pl-10 lg:pr-14 pt-7 pb-8 lg:py-12 -mt-5 lg:mt-0 rounded-t-[28px] lg:rounded-none">
+        <motion.div
+          className="max-w-[560px] w-full mx-auto lg:mr-0 lg:ml-auto space-y-5 sm:space-y-6"
+          variants={shouldReduceMotion ? undefined : staggerContainer}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.p
+            variants={shouldReduceMotion ? undefined : fadeInUp}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold"
           >
-            <path
-              d="M 0,0 L 40,0 C 90,260 10,480 75,740 C 98,850 88,940 70,1000 L 0,1000 Z"
-              fill="#FCFDF9"
-            />
-            <path
-              d="M 40,0 C 90,260 10,480 75,740 C 98,850 88,940 70,1000"
-              fill="none"
-              stroke="#FBBF24"
-              strokeWidth="3"
-            />
-          </svg>
-        </div>
+            Your daily nutrition &amp; wellness partner · Bangalore
+          </motion.p>
 
-        {/* Content Container (Max width 540px, pristine readability) */}
-        <div className="max-w-[540px] w-full text-left my-auto">
-          <motion.div
-            className="space-y-5 sm:space-y-6"
-            variants={staggerContainer}
-            initial="hidden"
-            animate="visible"
+          <motion.h1
+            variants={shouldReduceMotion ? undefined : fadeInUp}
+            className="font-display text-[2.2rem] sm:text-5xl lg:text-[3.1rem] xl:text-[3.5rem] font-extrabold tracking-tight leading-[1.1] text-[#132A1C]"
           >
-            {/* 1. Welcoming Pill Tag Row */}
-            <motion.div variants={fadeInUp} className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold tracking-wide shadow-2xs">
-                <Sun className="w-3.5 h-3.5 text-amber-500" />
-                <span>Fresh Morning Nutrition</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                <span className="text-emerald-700 font-medium">Daily Doorstep</span>
-              </span>
+            A wholesome breakfast,{" "}
+            <span className="relative inline-block pb-3 text-emerald-700">
+              every morning.
+              <DoodleSquiggle
+                className="absolute -bottom-[6px] left-0 w-full h-3 pointer-events-none stroke-[3.5]"
+                color="#FBBF24"
+              />
+            </span>
+          </motion.h1>
 
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50/90 border border-amber-200 text-amber-900 text-xs font-semibold shadow-2xs">
-                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                <span>Zero Prep Required</span>
-              </span>
-            </motion.div>
+          <motion.p
+            variants={shouldReduceMotion ? undefined : fadeInUp}
+            className="text-base sm:text-lg text-[#405347] leading-relaxed"
+          >
+            Freshly prepared breakfast bowls and oats meals, cooked with olive oil, natural ingredients and mild
+            spices, delivered to your door. Every plan also includes MedCity Smiles for your mental wellbeing and a
+            free monthly health checkup.
+          </motion.p>
 
-            {/* 2. Main Headline with radiant gradient and sun scribble */}
-            <motion.div variants={fadeInUp} className="space-y-1">
-              <h1 className="font-display text-[2.35rem] sm:text-5xl lg:text-[3.1rem] xl:text-[3.75rem] font-extrabold tracking-tight flex flex-col gap-1 leading-[1.12] text-left">
-                <span className="text-[#132A1C]">Healthy Drops,</span>
-                <span className="relative inline-block pb-3.5 bg-gradient-to-r from-emerald-600 via-green-600 to-emerald-500 bg-clip-text text-transparent">
-                  Healthier You
-                  <DoodleSquiggle
-                    className="absolute -bottom-[8px] left-0 w-full h-3 text-sun pointer-events-none stroke-[3.5]"
-                    color="#FBBF24"
-                  />
-                </span>
-              </h1>
-            </motion.div>
+          <motion.div variants={shouldReduceMotion ? undefined : fadeInUp} className="space-y-3 pt-1">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <Link
+                href="/subscribe"
+                className="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-emerald-700 text-white font-bold text-base shadow-[0_10px_26px_rgba(21,128,61,0.28)] hover:bg-emerald-800 transition-colors duration-200 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2"
+              >
+                <span>Choose Your Plan</span>
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+              </Link>
 
-            {/* 3. Subline (Equal Two-Pillars Promise) */}
-            <motion.p
-              variants={fadeInUp}
-              className="text-base sm:text-lg text-[#405347] font-normal leading-relaxed max-w-lg"
-            >
-              Fresh, nourishing food for your body. A caring community for your mind. Delivered and supported, every single day.
-            </motion.p>
-
-            {/* 4. Action CTAs */}
-            <motion.div variants={fadeInUp} className="space-y-2.5 pt-1">
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <Link
-                  href="/subscribe?plan=standard"
-                  className="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-emerald-600 to-green-600 text-white font-bold text-base shadow-[0_10px_26px_rgba(22,163,74,0.32)] hover:from-emerald-700 hover:to-green-700 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2"
-                >
-                  <span>Start Your Morning Plan</span>
-                  <ChevronRight className="w-4 h-4 text-white/90 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-
-                <a
-                  href="#box-experience"
-                  className="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border-2 border-emerald-600/30 bg-white text-emerald-800 font-bold text-base hover:bg-emerald-50 hover:border-emerald-600 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 shadow-2xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2"
-                >
-                  <span>See what&apos;s inside</span>
-                  <ArrowDown className="w-4 h-4 text-emerald-600" />
-                </a>
-              </div>
-
-              {/* Sub-CTA Informational Line */}
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-[#405347] pt-1">
-                <span className="inline-flex items-center gap-1 text-emerald-700 font-bold">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-500 inline" /> Plans from ₹3,500/month
-                </span>
-                <span>•</span>
-                <span>Pause or cancel anytime</span>
-                <span>•</span>
-                <span className="text-emerald-700 font-medium">Free Health Check</span>
-              </div>
-            </motion.div>
-
-            {/* 5. Trust Bar: Responsive stack on mobile, wrapping proportionally on tablet/desktop */}
-            <motion.div
-              variants={fadeInUp}
-              className="pt-3.5 border-t border-[#E3EFE5]"
-            >
-              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5">
-                {HERO_BENEFITS.map(({ id, title, subtitle, cardBorder, iconBg, iconColor, Icon }) => (
-                  <div
-                    key={id}
-                    className={`min-w-0 w-full sm:w-auto sm:flex-auto flex items-center gap-2.5 bg-white border ${cardBorder} px-3.5 py-2.5 sm:px-3 rounded-2xl shadow-2xs transition-colors`}
-                  >
-                    <div
-                      aria-hidden="true"
-                      className={`w-7 h-7 rounded-xl border ${iconBg} flex items-center justify-center shrink-0`}
-                    >
-                      <Icon className={`w-4 h-4 ${iconColor}`} />
-                    </div>
-                    <div className="min-w-0 flex-1 leading-snug">
-                      <p className="font-bold text-[13px] text-[#132A1C] break-words">{title}</p>
-                      <p className="text-[11px] text-[#4F6458] font-normal">{subtitle}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
+              <a
+                href="#menu"
+                className="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border-2 border-emerald-700/30 bg-white text-emerald-800 font-bold text-base hover:bg-emerald-50 hover:border-emerald-700 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2"
+              >
+                <span>See the breakfast menu</span>
+                <ArrowDown className="w-4 h-4 text-emerald-700" aria-hidden="true" />
+              </a>
+            </div>
+            <p className="text-sm font-semibold text-[#405347]">
+              Plans from <span className="text-emerald-800">₹3,500/month</span> · Pause on request
+            </p>
           </motion.div>
-        </div>
-      </motion.div>
+
+          <motion.ul
+            variants={shouldReduceMotion ? undefined : fadeInUp}
+            aria-label="Our three pillars"
+            className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-4 border-t border-[#E3EFE5]"
+          >
+            {HERO_PILLARS.map(({ id, title, subtitle, iconBg, iconColor, Icon }) => (
+              <li key={id} className="flex items-center gap-2.5 bg-white border border-[#E3EFE5] px-3 py-2.5 rounded-2xl">
+                <span aria-hidden="true" className={`w-8 h-8 rounded-xl border ${iconBg} flex items-center justify-center shrink-0`}>
+                  <Icon className={`w-4 h-4 ${iconColor}`} />
+                </span>
+                <span className="min-w-0 leading-snug">
+                  <span className="block font-bold text-[13px] text-[#132A1C]">{title}</span>
+                  <span className="block text-xs text-[#4F6458]">{subtitle}</span>
+                </span>
+              </li>
+            ))}
+          </motion.ul>
+        </motion.div>
+      </div>
     </section>
   );
 }
