@@ -83,6 +83,11 @@ RUN mkdir .local-storage && chown nextjs:nodejs .local-storage
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
+# Migration runner: SQL files, the script, and drizzle-orm (not traced into standalone).
+COPY --from=builder --chown=nextjs:nodejs /app/drizzle ./drizzle
+COPY --from=builder --chown=nextjs:nodejs /app/scripts/migrate.mjs ./scripts/migrate.mjs
+COPY --from=deps --chown=nextjs:nodejs /app/node_modules/drizzle-orm ./node_modules/drizzle-orm
+
 # Drop root privileges
 USER nextjs
 
@@ -90,4 +95,6 @@ USER nextjs
 EXPOSE 3000
 
 # Start Next.js standalone Node server
-CMD ["node", "server.js"]
+# Apply pending migrations, then start. A failed migration stops the container,
+# so the platform healthcheck fails and the previous deploy keeps serving.
+CMD ["sh", "-c", "node scripts/migrate.mjs && exec node server.js"]

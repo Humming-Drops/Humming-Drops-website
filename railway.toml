@@ -9,8 +9,7 @@ builder = "DOCKERFILE"
 dockerfilePath = "Dockerfile"
 
 [deploy]
-# Production startup command utilizing Next.js standalone server
-startCommand = "node server.js"
+# The start command (migrate, then server) lives in the Dockerfile CMD.
 
 # Healthcheck probe endpoint for Zero-Downtime rolling deployments
 # Railway validates this HTTP 200 response before shifting public traffic
