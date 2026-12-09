@@ -32,11 +32,11 @@ export default function LoginPage() {
             </div>
 
             <p className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-forest-950 tracking-tight leading-[1.15]">
-              Every morning begins with fresh nutrition.
+              Every morning begins with a wholesome breakfast.
             </p>
 
             <p className="text-base text-stone-600 leading-relaxed max-w-lg">
-              Fresh cut breakfast boxes delivered right to your doorstep in Bangalore. 4 varieties of fresh fruit, 2 crisp vegetables, mix salad, and sprouts prepared every dawn with CARE by Berrybeats Cafe.
+              Freshly prepared breakfast bowls and oats meals delivered to your doorstep in Bangalore, made each morning with CARE by Berrybeats Cafe.
             </p>
 
             {/* Feature Cards Grid */}
@@ -47,7 +47,7 @@ export default function LoginPage() {
                 </div>
                 <h3 className="font-bold text-sm text-stone-900">Doorstep Delivery</h3>
                 <p className="text-xs text-stone-500 leading-normal">
-                  Chilled, hygienic breakfast box arriving every morning across Bangalore.
+                  Your freshly prepared breakfast, arriving every morning across Bangalore.
                 </p>
               </div>
 

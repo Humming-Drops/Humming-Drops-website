@@ -21,34 +21,24 @@ describe("Pricing Invariants & Canonical Plan Truths", () => {
     expect(premiumPrice - standardPrice).toBe(500);
   });
 
-  it("verifies Standard plan box inclusions and frequencies (brochure)", () => {
-    const standard = OFFICIAL_PLANS.standard;
-    expect(standard.boxInclusions).toHaveLength(5);
-
-    const find = (text: string) => standard.boxInclusions.find((i) => i.title.includes(text));
-    expect(find("4 Varieties of Fruits")?.frequency).toBe("Every Day");
-    expect(find("2 Varieties of Vegetables")?.frequency).toBe("Every Day");
-    expect(find("Fresh Mix Salad")?.frequency).toBe("Every Day");
-    expect(find("Fresh Sprouts")?.frequency).toBe("Every Day");
-    expect(find("Dry Fruits")?.frequency).toBe("3 Days a Week");
-    expect(standard.boxInclusions.some((i) => /oats/i.test(i.title))).toBe(false);
+  it("both plans include the same daily breakfast meal (2026-12 repositioning)", () => {
+    const { standard, premium } = OFFICIAL_PLANS;
+    expect(standard.mealInclusions.length).toBeGreaterThan(0);
+    expect(premium.mealInclusions).toEqual(standard.mealInclusions);
+    expect(standard.mealInclusions.some((i) => /breakfast/i.test(i.title))).toBe(true);
+    // The retired fruit-box model must not come back by accident.
+    const retired = /fruit|vegetable|sprout|salad/i;
+    for (const plan of [standard, premium]) {
+      expect(plan.mealInclusions.some((i) => retired.test(i.title))).toBe(false);
+      expect(retired.test(plan.tagline)).toBe(false);
+    }
   });
 
-  it("verifies Premium plan upgraded inclusions and exclusive perks", () => {
+  it("verifies Premium exclusive perks (brochure)", () => {
     const premium = OFFICIAL_PLANS.premium;
-    expect(premium.boxInclusions).toHaveLength(5);
-
-    const dryFruits = premium.boxInclusions.find((i) => i.title.includes("Dry Fruits"));
-    expect(dryFruits?.frequency).toBe("Every Day");
-    expect(dryFruits?.isPremiumOnly).toBe(true);
-
-    expect(premium.premiumPerks).toBeDefined();
-    expect(premium.premiumPerks?.length).toBeGreaterThan(0);
-
-    const hasLabsDiscounts = premium.premiumPerks?.some((p) => p.includes("MedCity Labs"));
-    const hasJuiceDrops = premium.premiumPerks?.some((p) => p.includes("Juice Drops"));
-    expect(hasLabsDiscounts).toBe(true);
-    expect(hasJuiceDrops).toBe(true);
+    expect(premium.premiumPerks?.some((p) => p.includes("MedCity Labs"))).toBe(true);
+    expect(premium.premiumPerks?.some((p) => p.includes("Juice Drops"))).toBe(true);
+    expect(OFFICIAL_PLANS.standard.premiumPerks).toBeUndefined();
   });
 
   it("verifies shared MedCity Smiles preventive healthcare perks across all plans", () => {

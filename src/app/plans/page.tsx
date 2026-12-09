@@ -8,7 +8,7 @@ import { OFFICIAL_PLANS } from "@/types/plans";
 export const metadata: Metadata = {
   title: "Subscription Plans & Inclusions",
   description:
-    "Compare Humming Drops Standard (₹3,500/mo) and Premium (₹4,000/mo) monthly fresh breakfast subscriptions.",
+    "Compare Humming Drops Standard (₹3,500/mo) and Premium (₹4,000/mo): a freshly prepared daily breakfast, MedCity Smiles and a free monthly health checkup.",
 };
 
 export default function PlansPage() {
@@ -27,7 +27,7 @@ export default function PlansPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-content-secondary leading-relaxed">
-            Doorstep delivery every morning in Bangalore (closed Sundays). Every box has 4 fruits, 2 vegetables, fresh mix salad and fresh sprouts. All plans include free MedCity Smiles membership and a free monthly vitals health checkup.
+            A freshly prepared breakfast bowl or oats meal at your door every morning in Bangalore (closed Sundays). Both plans include the same daily breakfast, free MedCity Smiles membership and a free monthly health checkup.
           </p>
         </div>
 
@@ -62,10 +62,10 @@ export default function PlansPage() {
 
               <div className="space-y-3">
                 <h3 className="text-xs uppercase font-bold text-content-primary tracking-wider font-display">
-                  Box Inclusions
+                  Daily Breakfast
                 </h3>
                 <ul className="text-sm space-y-3 text-content-secondary">
-                  {OFFICIAL_PLANS.standard.boxInclusions.map((inc, i) => (
+                  {OFFICIAL_PLANS.standard.mealInclusions.map((inc, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <span className="w-5 h-5 rounded-full bg-brand-subtle flex items-center justify-center text-brand-primary shrink-0 mt-0.5">
                         <Check className="w-3.5 h-3.5 stroke-[3]" aria-hidden="true" />
@@ -137,20 +137,17 @@ export default function PlansPage() {
 
               <div className="space-y-3">
                 <h3 className="text-xs uppercase font-bold text-content-primary tracking-wider font-display">
-                  Everything in Standard plus
+                  Everything in Standard
                 </h3>
-                <ul className="text-sm space-y-3 text-content-secondary">
-                  {OFFICIAL_PLANS.premium.boxInclusions.filter((inc) => inc.isPremiumOnly).map((inc, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full bg-brand-subtle flex items-center justify-center text-brand-primary shrink-0 mt-0.5">
-                        <Check className="w-3.5 h-3.5 stroke-[3]" aria-hidden="true" />
-                      </span>
-                      <span>
-                        <strong className="text-content-primary">{inc.title}</strong> — {inc.frequency}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <p className="flex items-start gap-3 text-sm text-content-secondary">
+                  <span className="w-5 h-5 rounded-full bg-brand-subtle flex items-center justify-center text-brand-primary shrink-0 mt-0.5">
+                    <Check className="w-3.5 h-3.5 stroke-[3]" aria-hidden="true" />
+                  </span>
+                  <span>
+                    The same freshly prepared daily breakfast, free MedCity Smiles membership and free monthly health
+                    checkup, plus the perks below.
+                  </span>
+                </p>
               </div>
 
               <div className="space-y-3 pt-5 border-t border-line-subtle">
@@ -188,7 +185,7 @@ export default function PlansPage() {
             Questions before starting? Speak with our Bangalore team
           </h3>
           <p className="text-sm text-content-secondary max-w-xl mx-auto">
-            Need help customizing allergy exclusions or prefer assisted onboarding via WhatsApp? Reach our morning care desk directly.
+            Want to discuss an allergy or dietary need, or prefer to register over WhatsApp? Reach our Bangalore team directly.
           </p>
           <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 pt-2">
             <Button variant="primary" size="md" asChild className="bg-[#0E7A3E] hover:bg-[#0B6A35]">

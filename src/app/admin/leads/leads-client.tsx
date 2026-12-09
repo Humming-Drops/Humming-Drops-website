@@ -4,6 +4,7 @@ import { Fragment, useMemo, useState } from "react";
 import { EmptyTableState, StatusBadge } from "@/components/admin/status-badge";
 import { adminButton, adminInput, adminLabel, adminTable } from "@/components/admin/admin-ui";
 import { telLink, whatsappLink } from "@/lib/whatsapp";
+import { DIETARY_TYPE_LABELS, type DietaryType } from "@/types/subscription";
 
 export interface LeadRow {
   id: string;
@@ -17,6 +18,7 @@ export interface LeadRow {
   address: string;
   area: string;
   deliveryNotes: string;
+  dietNotes: string;
   dietaryType: string;
   allergies: string[];
 }
@@ -186,11 +188,15 @@ export function LeadsClient({ rows }: { rows: LeadRow[] }) {
                           </div>
                           <div>
                             <dt className="text-xs font-semibold text-content-secondary">Diet</dt>
-                            <dd className="capitalize">{r.dietaryType ? r.dietaryType.replace(/_/g, " ") : "—"}</dd>
+                            <dd>{r.dietaryType in DIETARY_TYPE_LABELS ? DIETARY_TYPE_LABELS[r.dietaryType as DietaryType] : r.dietaryType || "—"}</dd>
                           </div>
                           <div>
                             <dt className="text-xs font-semibold text-content-secondary">Allergies</dt>
                             <dd>{r.allergies.length ? r.allergies.join(", ") : "None given"}</dd>
+                          </div>
+                          <div className="sm:col-span-2">
+                            <dt className="text-xs font-semibold text-content-secondary">Dietary notes</dt>
+                            <dd>{r.dietNotes || "—"}</dd>
                           </div>
                           <div className="sm:col-span-2">
                             <dt className="text-xs font-semibold text-content-secondary">Delivery notes</dt>
@@ -208,7 +214,7 @@ export function LeadsClient({ rows }: { rows: LeadRow[] }) {
         {rows.length === 0 ? (
           <EmptyTableState
             title="No registrations yet"
-            description="New breakfast box registrations from the subscribe page appear here."
+            description="New breakfast plan registrations from the subscribe page appear here."
           />
         ) : filtered.length === 0 ? (
           <EmptyTableState title="No leads match" description="Try a different search or status." />

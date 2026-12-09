@@ -36,28 +36,28 @@ export default function RegisterPage() {
             </h2>
 
             <p className="text-base text-stone-600 leading-relaxed max-w-lg">
-              Start your mornings with fresh, hygienic fruit &amp; vegetable boxes. Every subscription includes full membership to the MedCity Smiles community with doctor vitals monitoring.
+              Start your mornings with a freshly prepared, nutritious breakfast. Every subscription includes MedCity Smiles membership for your mental wellbeing and a free monthly health checkup.
             </p>
 
             {/* Plan Highlights */}
             <div className="space-y-3 max-w-lg pt-2">
               <div className="p-4 rounded-2xl bg-white border border-[#E2ECE4] shadow-2xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-display font-bold text-sm text-forest-950">Standard Box Plan</span>
+                  <span className="font-display font-bold text-sm text-forest-950">Standard Plan</span>
                   <span className="font-display font-bold text-sm text-forest-800">₹3,500 <span className="text-xs font-normal text-stone-500">/ mo</span></span>
                 </div>
                 <p className="mt-1 text-xs text-stone-600">
-                  4 Fruits + 2 Veggies + Mix Salad + Sprouts + Dry Fruits 3x/wk + MedCity Smiles membership.
+                  Daily breakfast meal + MedCity Smiles membership + free monthly health checkup.
                 </p>
               </div>
 
               <div className="p-4 rounded-2xl bg-white border border-forest-200/80 shadow-2xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-display font-bold text-sm text-forest-950">Premium Box Plan</span>
+                  <span className="font-display font-bold text-sm text-forest-950">Premium Plan</span>
                   <span className="font-display font-bold text-sm text-forest-800">₹4,000 <span className="text-xs font-normal text-stone-500">/ mo</span></span>
                 </div>
                 <p className="mt-1 text-xs text-stone-600">
-                  Daily dry fruits + curated healthy juice drops with CARE by Berrybeats + MedCity lab discounts.
+                  Everything in Standard + Healthy Juice Drops with CARE by Berrybeats + MedCity Labs discounts.
                 </p>
               </div>
             </div>
