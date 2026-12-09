@@ -30,8 +30,14 @@ export function clearAttempts(key: string): void {
   buckets.delete(key);
 }
 
-/** Last x-forwarded-for hop: the one added by the trusted proxy, not the client. */
+/**
+ * Visitor address as set by the hosting edge. X-Real-IP is what Railway and Vercel
+ * overwrite with the real client; otherwise the last x-forwarded-for hop (added by
+ * the trusted proxy, not the client). Only meaningful behind such a proxy.
+ */
 export function clientIp(request: Request): string {
+  const real = request.headers.get("x-real-ip")?.trim();
+  if (real) return real;
   const hops = request.headers.get("x-forwarded-for")?.split(",") ?? [];
   return hops[hops.length - 1]?.trim() || "unknown";
 }
