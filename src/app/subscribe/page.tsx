@@ -41,6 +41,7 @@ import {
   authInputWithIconClass,
   authLabelClass,
 } from "@/components/auth/auth-shell";
+import { PolicyLink } from "@/components/layout/policy-link";
 
 interface ConfirmationData {
   leadReferenceCode: string;
@@ -1021,21 +1022,13 @@ function SubscribeFormContent() {
                   </p>
                   <p className="text-xs sm:text-sm text-stone-600">
                     By submitting, you agree to our{" "}
-                    <Link
-                      href="/terms"
-                      target="_blank"
-                      className="font-semibold text-forest-800 underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-                    >
+                    <PolicyLink slug="terms" className="font-semibold text-forest-800 underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
                       Terms &amp; Conditions
-                    </Link>{" "}
+                    </PolicyLink>{" "}
                     and{" "}
-                    <Link
-                      href="/refund-policy"
-                      target="_blank"
-                      className="font-semibold text-forest-800 underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-                    >
+                    <PolicyLink slug="refund" className="font-semibold text-forest-800 underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
                       Refund &amp; Pause Policy
-                    </Link>
+                    </PolicyLink>
                     . Confirmed subscription payments are non-refundable; pauses can be requested instead.
                   </p>
                 </div>

@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth/client";
 import { isValidIndianPhone, normalizePhone } from "@/lib/sanitization";
 import { cn } from "@/lib/utils";
+import { PolicyLink } from "@/components/layout/policy-link";
 import {
   AuthErrorAlert,
   AuthFooterRow,
@@ -283,17 +284,17 @@ export function CustomerSignUpForm() {
           />
           <label htmlFor="agreeTerms" className="text-sm text-stone-600 leading-relaxed cursor-pointer">
             I agree to the{" "}
-            <Link href="/terms" target="_blank" rel="noopener" className={cn(authLinkClass, "underline")}>
+            <PolicyLink slug="terms" className={cn(authLinkClass, "underline")}>
               Terms &amp; Conditions
-            </Link>
+            </PolicyLink>
             ,{" "}
-            <Link href="/refund-policy" target="_blank" rel="noopener" className={cn(authLinkClass, "underline")}>
+            <PolicyLink slug="refund" className={cn(authLinkClass, "underline")}>
               Refund &amp; Pause Policy
-            </Link>
+            </PolicyLink>
             ,{" "}
-            <Link href="/privacy" target="_blank" rel="noopener" className={cn(authLinkClass, "underline")}>
+            <PolicyLink slug="privacy" className={cn(authLinkClass, "underline")}>
               Privacy Policy
-            </Link>
+            </PolicyLink>
             , and{" "}
             <Link href="/medcity-smiles" target="_blank" rel="noopener" className={cn(authLinkClass, "underline")}>
               MedCity Smiles Health Program
