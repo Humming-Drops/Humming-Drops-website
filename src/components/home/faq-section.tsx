@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PolicyLink } from "@/components/layout/policy-link";
 
 const FAQS = [
   {
@@ -45,9 +45,9 @@ export function FAQSection() {
             </details>
           ))}
         </div>
-        <Link href="/refund-policy" className="text-link mt-4">
+        <PolicyLink slug="refund" className="text-link mt-4">
           Read the refund and pause policy
-        </Link>
+        </PolicyLink>
       </div>
     </section>
   );
