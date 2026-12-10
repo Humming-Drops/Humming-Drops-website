@@ -7,27 +7,26 @@ import Image from "next/image";
  */
 export function MedCitySmilesSection() {
   return (
-    <section id="medcity-smiles" data-theme="medcity" aria-labelledby="medcity-home-heading" className="relative isolate flex min-h-[560px] items-center bg-[#0D5049] text-white">
-      <Image
-        src="/images/stock/wellness-meditation.jpg"
-        alt="A person meditating cross-legged on a mat outdoors (representative photo)"
-        fill
-        sizes="100vw"
-        className="-z-10 object-cover object-[50%_60%]"
-      />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#06302b]/95 via-[#06302b]/70 to-transparent" />
-      <div className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8">
-        <div className="max-w-md">
-          <h2 id="medcity-home-heading" className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.05]">
+    <section id="medcity-smiles" data-theme="medcity" aria-labelledby="medcity-home-heading" className="bg-emerald-950 text-white">
+      <div className="mx-auto grid max-w-[90rem] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:py-28">
+        <div className="settle relative order-2 aspect-[5/4] w-full overflow-hidden rounded-3xl lg:order-1">
+          <Image
+            src="/images/stock/wellness-meditation.jpg"
+            alt="A person meditating cross-legged on a mat outdoors (representative photo)"
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover object-[50%_60%]"
+          />
+        </div>
+        <div className="order-1 lg:order-2">
+          <h2 id="medcity-home-heading" className="max-w-lg font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98]">
             Care for your mind, too
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-white">
-            Every plan includes MedCity Smiles: mindfulness, meditation and doctors you can talk to.
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-emerald-50">
+            Every plan includes MedCity Smiles: mindfulness, meditation, a free monthly health checkup and doctors you
+            can talk to.
           </p>
-          <Link
-            href="/medcity-smiles"
-            className="mt-8 inline-flex min-h-[52px] items-center rounded-lg bg-white px-8 text-[15px] font-semibold text-[#0D5049] transition-colors hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D5049]"
-          >
+          <Link href="/medcity-smiles" className="btn-lime mt-9">
             Explore MedCity Smiles
           </Link>
         </div>

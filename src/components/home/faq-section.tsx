@@ -29,10 +29,10 @@ const FAQS = [
 
 export function FAQSection() {
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="border-t border-rule bg-paper py-20 lg:py-28">
+    <section id="faq" aria-labelledby="faq-heading" className="border-t border-rule py-24 lg:py-32">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)]">
         <div>
-          <h2 id="faq-heading" className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.05] text-ink">
+          <h2 id="faq-heading" className="font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] text-ink">
             Good to know
           </h2>
           <PolicyLink slug="refund" className="text-link mt-4">

@@ -1,38 +1,34 @@
 import Image from "next/image";
-import Link from "next/link";
 import { MENU_CATEGORIES } from "@/types/menu";
+
+const COOKING = {
+  id: "olive-oil",
+  title: "Cooked with care",
+  summary: "Olive oil, natural ingredients and mild spices in everything we make.",
+  image: { src: "/images/stock/olive-oil.jpg", alt: "A glass bottle of olive oil beside fresh olives" },
+};
 
 export function BreakfastMenu() {
   return (
-    <section id="menu" aria-labelledby="menu-heading" className="border-t border-rule bg-paper py-20 lg:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <h2 id="menu-heading" className="max-w-xl font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.05] text-ink">
-            What lands on your table
-          </h2>
-          <p className="max-w-sm leading-relaxed text-body">
-            Cooked in olive oil with natural ingredients and mild spices.
-          </p>
-        </div>
+    <section id="menu" aria-labelledby="menu-heading" className="py-24 lg:py-36">
+      <div className="mx-auto max-w-[90rem] px-5 sm:px-8">
+        <h2 id="menu-heading" className="mx-auto max-w-3xl text-center font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] text-ink">
+          Simple food, made properly
+        </h2>
 
-        <ul className="mt-14 grid gap-8 md:grid-cols-2">
-          {MENU_CATEGORIES.map((category) => (
-            <li key={category.id} className="settle">
-              <div className="relative aspect-[5/4] overflow-hidden rounded-xl bg-paper-deep">
-                <Image src={category.image.src} alt={category.image.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+        <ul className="mt-16 grid gap-x-5 gap-y-12 md:grid-cols-3">
+          {[...MENU_CATEGORIES, COOKING].map((item) => (
+            <li key={item.id} className="settle">
+              <div className="relative aspect-square overflow-hidden rounded-3xl bg-paper-deep">
+                <Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
               </div>
-              <h3 className="mt-5 text-xl font-semibold tracking-tight text-ink">{category.title}</h3>
-              <p className="mt-1 max-w-md leading-relaxed text-body">{category.summary}</p>
+              <h3 className="mt-6 font-display text-2xl text-ink">{item.title}</h3>
+              <p className="mt-2 max-w-sm leading-relaxed text-body">{item.summary}</p>
             </li>
           ))}
         </ul>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-rule pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-content-muted">Our dish list is being finalised. Photos are representative.</p>
-          <Link href="/plans" className="text-link">
-            Compare plans
-          </Link>
-        </div>
+        <p className="mt-10 text-center text-sm text-content-muted">Our dish list is being finalised. Photos are representative.</p>
       </div>
     </section>
   );
