@@ -3,7 +3,6 @@ import { Hero } from "@/components/home/hero";
 import { ThreePillars } from "@/components/home/three-pillars";
 import { BreakfastMenu } from "@/components/home/breakfast-menu";
 import { MedCitySmilesSection } from "@/components/home/medcity-smiles-section";
-import { WhoWeServe } from "@/components/home/who-we-serve";
 import { MorningJourney } from "@/components/home/morning-journey";
 import { PricingSection } from "@/components/home/pricing-section";
 import { FAQSection } from "@/components/home/faq-section";
@@ -39,9 +38,6 @@ export default function HomePage() {
 
       {/* 4. MedCity Smiles: mental wellness (prominent) */}
       <MedCitySmilesSection />
-
-      {/* 5. Who it's for */}
-      <WhoWeServe />
 
       {/* 6. How it works: 3 steps */}
       <MorningJourney />
