@@ -6,7 +6,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { useBrandTheme } from "@/components/theme/brand-provider";
-import { BrandSwitcher } from "@/components/theme/brand-switcher";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { HUMMING_DROPS_NAV, MEDCITY_SMILES_NAV } from "@/types/navigation";
@@ -293,7 +292,7 @@ export function Navbar() {
               aria-label={`${navConfig.name} Home`}
             >
               {theme === "humming" ? (
-                <div className="relative h-10 w-36 sm:h-11 sm:w-44 transition-transform duration-fast group-hover:scale-[1.02]">
+                <div className="relative h-14 w-40 sm:w-44">
                   <Image
                     src="/images/humming-drops-logo.png"
                     alt="Humming Drops Official Logo"
@@ -318,11 +317,6 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Desktop Persistent Brand Switcher */}
-          <div className="hidden md:flex items-center justify-center shrink-0">
-            <BrandSwitcher navigateOnSwitch={true} />
-          </div>
-
           {/* Desktop Navigation Links */}
           <nav
             aria-label="Main Navigation"
@@ -335,10 +329,10 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "px-3.5 py-2 text-xs font-semibold rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary flex items-center gap-1.5 whitespace-nowrap shrink-0",
+                    "px-3.5 py-2 text-sm font-medium rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary flex items-center gap-1.5 whitespace-nowrap shrink-0",
                     isActive
-                      ? "text-brand-primary bg-brand-subtle font-bold shadow-2xs"
-                      : "text-forest-950 hover:text-brand-primary hover:bg-forest-50"
+                      ? "text-brand-primary underline decoration-papaya decoration-2 underline-offset-8"
+                      : "text-forest-950 hover:text-brand-primary"
                   )}
                 >
                   <span>{item.label}</span>
@@ -386,11 +380,10 @@ export function Navbar() {
               variant="primary"
               size="sm"
               asChild
-              className={cn("hidden md:inline-flex shadow-sm gap-1.5 whitespace-nowrap", theme === "medcity" && "bg-teal-700 hover:bg-teal-800 text-white", !isLoaded && "invisible")}
+              className={cn("hidden md:inline-flex !rounded-lg !bg-papaya hover:!bg-papaya-hover whitespace-nowrap", theme === "medcity" && "bg-teal-700 hover:bg-teal-800 text-white", !isLoaded && "invisible")}
             >
               <Link href={navConfig.primaryCTA.href}>
                 <span>{navConfig.primaryCTA.label}</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
               </Button>
             )}
@@ -436,11 +429,6 @@ export function Navbar() {
             )}
           >
             <div className="px-5 pt-4 pb-6 space-y-4 max-h-[calc(100dvh-4rem)] overflow-y-auto">
-              {/* Mobile Brand Switcher (only shown below md where header switcher is hidden) */}
-              <div className="flex md:hidden justify-center pb-2 border-b border-line-subtle">
-                <BrandSwitcher navigateOnSwitch={true} />
-              </div>
-
               {/* Mobile Navigation Links */}
               <nav className="flex flex-col space-y-1">
                 {navConfig.navItems.map((item) => {

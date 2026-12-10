@@ -31,6 +31,7 @@ export const HUMMING_DROPS_NAV: BrandNavConfig = {
     { label: "Menu", href: "/#menu" },
     { label: "How it works", href: "/#journey" },
     { label: "Plans", href: "/plans" },
+    { label: "MedCity Smiles", href: "/medcity-smiles" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
@@ -51,6 +52,7 @@ export const MEDCITY_SMILES_NAV: BrandNavConfig = {
     { label: "Health Vitals", href: "/medcity-smiles#vitals" },
     { label: "Breakfast Plans", href: "/plans" },
     { label: "About", href: "/about" },
+    { label: "Humming Drops", href: "/" },
   ],
   primaryCTA: {
     label: "Join Community",
