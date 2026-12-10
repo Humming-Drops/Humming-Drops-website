@@ -12,7 +12,7 @@ export const authLabelClass = "block text-sm font-medium text-stone-800 mb-1.5";
 
 /** 48px input. text-base on mobile prevents iOS focus zoom. Invalid fields turn red via aria-invalid. */
 export const authInputClass =
-  "block w-full h-12 px-4 rounded-xl border border-[#E2ECE4] bg-white text-base sm:text-sm text-stone-900 placeholder:text-stone-400 transition focus:outline-none focus:ring-2 focus:ring-forest-600 focus:border-transparent aria-[invalid=true]:border-red-400 aria-[invalid=true]:focus:ring-red-300 read-only:bg-stone-50 read-only:text-stone-600 disabled:bg-stone-50 disabled:text-stone-600";
+  "block w-full h-12 px-4 rounded-xl border border-rule bg-white text-base sm:text-sm text-stone-900 placeholder:text-stone-400 transition focus:outline-none focus:ring-2 focus:ring-forest-600 focus:border-transparent aria-[invalid=true]:border-red-400 aria-[invalid=true]:focus:ring-red-300 read-only:bg-stone-50 read-only:text-stone-600 disabled:bg-stone-50 disabled:text-stone-600";
 
 /** Add to authInputClass when a leading icon is shown. */
 export const authInputWithIconClass = "pl-10";
@@ -21,7 +21,7 @@ export const authHintClass = "mt-1.5 text-xs text-stone-500";
 export const authFieldErrorClass = "mt-1.5 text-xs font-medium text-red-700";
 
 export const authButtonClass =
-  "w-full h-12 rounded-xl bg-forest-900 hover:bg-forest-950 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2 hover:translate-y-0 focus-visible:ring-forest-600";
+  "w-full h-12 !rounded-lg !bg-papaya hover:!bg-papaya-hover text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2 hover:translate-y-0 focus-visible:ring-forest-600";
 
 export const authLinkClass =
   "font-semibold text-forest-800 hover:text-forest-950 hover:underline underline-offset-4 transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-600";
@@ -48,7 +48,7 @@ export function AuthCard({ children, className }: { children: React.ReactNode; c
   return (
     <div
       className={cn(
-        "w-full max-w-md bg-white border border-[#E2ECE4] rounded-3xl p-6 sm:p-8 shadow-sm",
+        "w-full max-w-md bg-white border border-rule rounded-2xl p-6 sm:p-8",
         className
       )}
     >
