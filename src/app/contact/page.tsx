@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OFFICIAL_CONTACT } from "@/lib/checkout-config";
+import { NextSteps } from "@/components/sections/next-steps";
+import { FAQSection } from "@/components/home/faq-section";
 
 export const metadata: Metadata = {
   title: "Contact Us & Bangalore Kitchen",
@@ -16,7 +18,8 @@ const CHANNELS = [
 
 export default function ContactPage() {
   return (
-    <div className="grid flex-1 gap-3 p-3 sm:gap-4 sm:p-4 lg:grid-cols-2">
+    <>
+    <div className="grid gap-3 p-3 sm:gap-4 sm:p-4 lg:grid-cols-2">
       <div className="flex flex-col justify-between gap-10 rounded-3xl bg-sage p-8 sm:p-12 lg:min-h-[calc(100svh-10rem)]">
         <h1 className="max-w-[8ch] font-display text-[clamp(3.25rem,8vw,7rem)] leading-[0.92] text-ink">Say hello</h1>
         <div>
@@ -46,5 +49,8 @@ export default function ContactPage() {
         ))}
       </ul>
     </div>
+    <NextSteps />
+    <FAQSection />
+    </>
   );
 }

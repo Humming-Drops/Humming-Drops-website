@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { PhotoHero } from "@/components/layout/photo-hero";
+import { Cooking } from "@/components/sections/cooking";
+import { Audiences } from "@/components/sections/audiences";
 import { OFFICIAL_CONTACT } from "@/lib/checkout-config";
 
 export const metadata: Metadata = {
@@ -40,6 +42,9 @@ export default function AboutPage() {
           ))}
         </ul>
       </section>
+
+      <Cooking />
+      <Audiences />
 
       <section aria-labelledby="kitchen-heading" className="bg-sage">
         <div className="mx-auto grid max-w-[90rem] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:py-28">

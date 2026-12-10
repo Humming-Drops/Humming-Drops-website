@@ -5,6 +5,9 @@ import { MedCitySmilesSection } from "@/components/home/medcity-smiles-section";
 import { MorningJourney } from "@/components/home/morning-journey";
 import { PricingSection } from "@/components/home/pricing-section";
 import { FAQSection } from "@/components/home/faq-section";
+import { Audiences } from "@/components/sections/audiences";
+import { Cooking } from "@/components/sections/cooking";
+import { Vitals } from "@/components/sections/vitals";
 
 const DESCRIPTION =
   "Your daily nutrition and wellness partner in Bangalore: freshly prepared breakfast bowls and oats meals at your door, MedCity Smiles mental wellness, and a free monthly health checkup.";
@@ -27,8 +30,11 @@ export default function HomePage() {
     <div className="w-full overflow-x-clip">
       <Hero />
       <BreakfastMenu />
+      <Cooking />
       <MorningJourney />
+      <Audiences />
       <MedCitySmilesSection />
+      <Vitals />
       <PricingSection />
       <FAQSection />
     </div>

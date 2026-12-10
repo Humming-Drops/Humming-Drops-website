@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { PricingSection } from "@/components/home/pricing-section";
 import { FAQSection } from "@/components/home/faq-section";
+import { PlanComparison } from "@/components/sections/plan-comparison";
+import { NextSteps } from "@/components/sections/next-steps";
 
 export const metadata: Metadata = {
   title: "Subscription Plans & Inclusions",
@@ -11,6 +13,8 @@ export default function PlansPage() {
   return (
     <>
       <PricingSection pageTitle />
+      <PlanComparison />
+      <NextSteps />
       <FAQSection />
     </>
   );
