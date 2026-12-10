@@ -6,39 +6,24 @@ import { useSearchParams } from "next/navigation";
 import { useUser, useAuth } from "@/lib/auth/client";
 import {
   Check,
-  CheckCircle2,
   ArrowRight,
   ArrowLeft,
-  MapPin,
-  Phone,
-  Mail,
-  User,
-  ShieldCheck,
   AlertCircle,
-  ExternalLink,
-  Copy,
-  Sparkles,
-  Leaf,
-  Info,
   Plus,
   Loader2,
 } from "lucide-react";
 import { OFFICIAL_PLANS, PlanTier } from "@/types/plans";
 import { DIETARY_TYPE_LABELS, type DietaryType } from "@/types/subscription";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 import { OFFICIAL_CONTACT } from "@/lib/checkout-config";
 import { isValidPlanTier } from "@/lib/auth-redirects";
 import { normalizePhone, isValidIndianPhone } from "@/lib/sanitization";
 import { cn } from "@/lib/utils";
 import {
-  FieldIcon,
   authButtonClass,
   authFieldErrorClass,
   authHintClass,
   authInputClass,
-  authInputWithIconClass,
   authLabelClass,
 } from "@/components/auth/auth-shell";
 import { PolicyLink } from "@/components/layout/policy-link";
@@ -351,291 +336,153 @@ function SubscribeFormContent() {
 
   const activePlan = selectedPlanId ? OFFICIAL_PLANS[selectedPlanId] : null;
   if (confirmationData) {
+    const { customer: who, deliveryAddress: to, plan, leadReferenceCode } = confirmationData;
     return (
-      <div className="min-h-screen bg-canvas py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto space-y-8">
-          <Card className="border-forest-900/10 shadow-lg bg-white overflow-hidden text-center p-8 sm:p-10 space-y-6">
-            <div className="w-16 h-16 rounded-full bg-forest-50 border-2 border-forest-900/20 text-forest-800 flex items-center justify-center mx-auto shadow-inner">
-              <CheckCircle2 className="w-9 h-9 text-forest-700" />
-            </div>
+      <div className="flex-1 bg-paper px-5 py-12 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-xl">
+          <h1 className="font-display text-[clamp(2.25rem,5vw,3.25rem)] leading-[1.05] text-ink">
+            Thank you, {who.fullName.split(" ")[0]}
+          </h1>
+          <p className="mt-4 text-lg leading-relaxed text-body">
+            We have your registration. It is not active yet: our team will confirm your start date on WhatsApp. Nothing
+            has been charged.
+          </p>
 
-            <div className="space-y-2">
-              <Badge variant="warning" size="md">
-                Registration Received · Pending Confirmation
-              </Badge>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-forest-900 font-display">
-                Welcome to Humming Drops!
-              </h1>
-              <p className="text-stone-600 text-sm max-w-md mx-auto">
-                Thank you, <strong className="text-stone-800">{confirmationData.customer.fullName}</strong>. Your breakfast plan registration has been received by the Humming Drops team.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-forest-50/60 border border-forest-900/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+          <dl className="mt-8 border-t border-rule">
+            <div className="flex items-center justify-between gap-4 border-b border-rule py-4">
               <div>
-                <span className="text-xs font-semibold text-forest-800 block">
-                  Lead Reference Code
-                </span>
-                <span className="font-mono text-xl font-extrabold text-forest-900 tracking-wider">
-                  {confirmationData.leadReferenceCode}
-                </span>
+                <dt className="text-sm text-content-muted">Reference</dt>
+                <dd className="font-mono text-lg font-semibold text-ink">{leadReferenceCode}</dd>
               </div>
-              <button
-                type="button"
-                onClick={handleCopyReference}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 min-h-[44px] rounded-xl bg-white border border-forest-900/20 text-forest-900 hover:bg-forest-50 transition-colors shadow-sm"
-              >
-                <Copy className="w-4 h-4" aria-hidden="true" />
-                <span aria-live="polite">{copiedRef ? "Copied!" : "Copy code"}</span>
+              <button type="button" onClick={handleCopyReference} className="btn-line !min-h-[44px] !px-4">
+                <span aria-live="polite">{copiedRef ? "Copied" : "Copy"}</span>
               </button>
             </div>
-
-            <div className="p-4 rounded-xl bg-amber-50/80 border border-amber-200 text-amber-900 text-xs text-left flex items-start gap-3">
-              <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-              <div>
-                <strong className="font-semibold block mb-0.5">Registration Status: Not Yet Active</strong>
-                Per our Bangalore delivery policy, subscriptions start only after our coordinator confirms your morning delivery route and time slot. No payment was charged today.
-              </div>
+            <div className="border-b border-rule py-4">
+              <dt className="text-sm text-content-muted">Plan</dt>
+              <dd className="text-ink">
+                {plan.name}, {inr(plan.monthlyPriceINR)} a month
+              </dd>
             </div>
-
-            <div className="border-t border-stone-100 pt-6 text-left space-y-3 text-xs text-stone-700">
-              <h3 className="font-bold text-sm text-stone-900 font-display">Registration Summary</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-stone-50 p-4 rounded-xl border border-stone-200/60">
-                <div>
-                  <span className="text-stone-500 block text-xs font-semibold">Selected Plan</span>
-                  <span className="font-bold text-forest-900 text-sm">
-                    {confirmationData.plan.name} Plan
-                  </span>
-                  <span className="text-stone-500 block">{inr(confirmationData.plan.monthlyPriceINR)}/month</span>
-                </div>
-                <div>
-                  <span className="text-stone-500 block text-xs font-semibold">Contact Phone</span>
-                  <span className="font-semibold text-stone-800">{confirmationData.customer.phone}</span>
-                  <span className="text-stone-500 block truncate">{confirmationData.customer.email}</span>
-                </div>
-                <div className="sm:col-span-2">
-                  <span className="text-stone-500 block text-xs font-semibold">Delivery Destination</span>
-                  <span className="font-medium text-stone-800">
-                    {confirmationData.deliveryAddress.flatNo}, {confirmationData.deliveryAddress.buildingName},{" "}
-                    {confirmationData.deliveryAddress.streetAddress}, {confirmationData.deliveryAddress.area},{" "}
-                    {confirmationData.deliveryAddress.city ? `${confirmationData.deliveryAddress.city} ` : ""}
-                    {confirmationData.deliveryAddress.pincode}
-                  </span>
-                </div>
-              </div>
+            <div className="border-b border-rule py-4">
+              <dt className="text-sm text-content-muted">Delivery to</dt>
+              <dd className="text-ink">
+                {[to.flatNo, to.buildingName, to.streetAddress, to.area, `${to.city || ""} ${to.pincode}`.trim()].filter(Boolean).join(", ")}
+              </dd>
             </div>
+          </dl>
 
-            <div className="space-y-3 pt-2">
-              <a
-                href={confirmationData.whatsappRedirectUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#0E7A3E] hover:bg-[#0B6A35] text-white font-bold text-sm shadow-md transition-transform hover:-translate-y-0.5"
-              >
-                <span>Chat with the team on WhatsApp</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
-              <p className={authHintClass}>
-                Official coordinator helpline: <strong>+91 {OFFICIAL_CONTACT.phone}</strong> · Kitchen: {OFFICIAL_CONTACT.kitchenLocation}
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-stone-100 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link
-                href="/dashboard/overview"
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 rounded-full border border-forest-900/20 text-sm font-semibold text-forest-900 hover:bg-forest-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-600"
-              >
-                Go to my dashboard
-              </Link>
-              <Link
-                href="/"
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-sm font-semibold text-forest-800 hover:text-forest-900 underline-offset-4 hover:underline rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-600"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> Return to homepage
-              </Link>
-            </div>
-          </Card>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href={confirmationData.whatsappRedirectUrl} target="_blank" rel="noopener noreferrer" className="btn-papaya">
+              Message us on WhatsApp
+            </a>
+            <Link href="/dashboard/overview" className="btn-line">
+              Go to my dashboard
+            </Link>
+          </div>
+          <p className="mt-4 text-sm text-content-muted">Or call +91 {OFFICIAL_CONTACT.phone}.</p>
         </div>
       </div>
     );
   }
+  const chosen = selectedPlanId ? OFFICIAL_PLANS[selectedPlanId] : null;
+
   return (
-    <div className="min-h-screen bg-canvas py-10 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto space-y-8">
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-800 bg-forest-50 px-3.5 py-1 rounded-full border border-forest-900/10">
-            <Sparkles className="w-3.5 h-3.5 text-forest-600" />
-            <span>Breakfast Plan Registration</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-forest-900 font-display tracking-tight">
-            Begin Your Morning Habit
-          </h1>
-          <p className="text-sm text-stone-600 max-w-lg mx-auto">
-            A freshly prepared breakfast bowl or oats meal, delivered every morning from Berrybeats Cafe,
-            Bangalore (closed Sundays), with MedCity Smiles and a free monthly health checkup.
-          </p>
-        </div>
+    <div className="grid flex-1 bg-paper lg:grid-cols-[22rem_minmax(0,1fr)] xl:grid-cols-[26rem_minmax(0,1fr)]">
+      <aside className="bg-emerald-800 px-5 py-6 text-white sm:px-8 lg:py-12">
+        <div className="lg:sticky lg:top-28">
+          <h1 className="font-display text-3xl leading-tight lg:text-4xl">Start your breakfast plan</h1>
 
-        <nav aria-label="Onboarding Progress" className="bg-white p-3 sm:p-4 rounded-2xl border border-stone-200/80 shadow-sm">
-          <ol className="grid grid-cols-5 gap-1 sm:gap-2 text-center text-xs font-semibold">
-            {[
-              { step: 1, label: "Plan" },
-              { step: 2, label: "Contact" },
-              { step: 3, label: "Address" },
-              { step: 4, label: "Diet" },
-              { step: 5, label: "Review" },
-            ].map(({ step, label }) => {
-              const isCurrent = currentStep === step;
-              const isCompleted = currentStep > step;
-              return (
-                <li
-                  key={step}
-                  aria-current={isCurrent ? "step" : undefined}
-                  className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-1.5 rounded-xl transition-colors ${
-                    isCurrent
-                      ? "bg-forest-50 text-forest-900 font-bold border border-forest-900/20"
-                      : isCompleted
-                      ? "text-forest-800"
-                      : "text-stone-600"
-                  }`}
-                >
-                  <span
-                    className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
-                      isCurrent
-                        ? "bg-forest-900 text-white"
-                        : isCompleted
-                        ? "bg-forest-800 text-white"
-                        : "bg-stone-200 text-stone-600"
-                    }`}
+          <nav aria-label="Onboarding Progress" className="mt-5 lg:mt-10">
+            <ol className="flex gap-2 lg:flex-col lg:gap-0">
+              {["Plan", "Contact", "Address", "Diet", "Review"].map((label, i) => {
+                const step = i + 1;
+                const isCurrent = currentStep === step;
+                const isDone = currentStep > step;
+                return (
+                  <li
+                    key={label}
+                    aria-current={isCurrent ? "step" : undefined}
+                    className={cn(
+                      "flex-1 border-t-4 pt-2 text-xs lg:flex-none lg:border-l-4 lg:border-t-0 lg:py-2.5 lg:pl-4 lg:text-base",
+                      isCurrent ? "border-amber-300 font-semibold text-white" : isDone ? "border-white/70 text-white" : "border-white/25 text-emerald-100"
+                    )}
                   >
-                    {isCompleted ? <Check className="w-3 h-3" /> : step}
-                  </span>
-                  <span className="text-[11px] sm:text-xs">
                     {label}
-                    {isCompleted ? <span className="sr-only"> (done)</span> : null}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
+                    {isDone ? <span className="sr-only"> (done)</span> : null}
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
 
-        <Card className="bg-white border-stone-200 shadow-md p-6 sm:p-8">
+          <div className="mt-10 hidden border-t border-white/20 pt-6 lg:block" aria-live="polite">
+            {chosen ? (
+              <>
+                <p className="text-emerald-100">{chosen.name} plan</p>
+                <p className="mt-1 font-display text-4xl tabular-nums">
+                  {inr(chosen.monthlyPriceINR)}
+                  <span className="ml-2 font-sans text-base text-emerald-100">a month</span>
+                </p>
+              </>
+            ) : (
+              <p className="text-emerald-100">Pick a plan to see your price.</p>
+            )}
+            <p className="mt-4 text-sm text-emerald-100">No payment today. We confirm on WhatsApp first.</p>
+          </div>
+        </div>
+      </aside>
+
+      <div className="px-5 py-10 sm:px-8 lg:px-16 lg:py-14">
+        <div className="mx-auto max-w-2xl">
           <form onSubmit={handleSubmit} noValidate>
             {currentStep === 1 && (
               <div className="space-y-6">
-                <div className="space-y-1">
-                  <span className="text-sm font-semibold text-forest-800">
-                    Step 1 of 5
-                  </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900 font-display">
-                    Select Your Monthly Plan
-                  </h2>
-                  <p className="text-xs sm:text-sm text-stone-600">
-                    Choose the subscription tier that best fits your morning routine.
-                  </p>
-                </div>
+                <h2 className="font-display text-3xl text-ink">Which plan?</h2>
 
                 {!isSignedIn && (
-                  <div className="flex items-start gap-2.5 rounded-xl border border-forest-200 bg-forest-50/40 px-4 py-3 text-xs text-forest-900">
-                    <Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
-                    <p>
-                      Feel free to browse plans without an account. You&apos;ll need to sign in
-                      before we collect any of your details — we won&apos;t ask for anything
-                      until then.
-                    </p>
-                  </div>
+                  <p className="text-sm text-body">You can compare plans now. We ask for your details after you sign in.</p>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 rounded-2xl focus:outline-none" data-error-anchor="plan" tabIndex={-1}>
-                  <button
-                    type="button"
-                    aria-pressed={selectedPlanId === "standard"}
-                    onClick={() => setSelectedPlanId("standard")}
-                    className={`text-left relative p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 ${
-                      selectedPlanId === "standard"
-                        ? "border-forest-900 bg-forest-50/20 shadow-md ring-2 ring-forest-900/10"
-                        : "border-stone-200 hover:border-stone-300 bg-white"
-                    }`}
-                  >
-                    <div className="space-y-2">
-                      <div className="flex justify-between items-center gap-2">
-                        <h3 className="font-bold text-base text-forest-900">
-                          {OFFICIAL_PLANS.standard.name} Plan
-                        </h3>
-                        <span className="font-extrabold text-forest-900 text-lg shrink-0">
-                          {inr(OFFICIAL_PLANS.standard.monthlyPriceINR)}
-                          <span className="text-xs text-stone-500 font-normal">/mo</span>
+                <div className="grid gap-4 rounded-2xl focus:outline-none sm:grid-cols-2" data-error-anchor="plan" tabIndex={-1}>
+                  {(["standard", "premium"] as PlanTier[]).map((tier) => {
+                    const plan = OFFICIAL_PLANS[tier];
+                    const selected = selectedPlanId === tier;
+                    return (
+                      <button
+                        key={tier}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => setSelectedPlanId(tier)}
+                        className={cn(
+                          "flex flex-col rounded-2xl border-2 bg-white p-6 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-2",
+                          selected ? "border-emerald-800" : "border-rule hover:border-emerald-800/50"
+                        )}
+                      >
+                        <span className="flex items-center justify-between gap-3">
+                          <span className="font-display text-2xl text-ink">{plan.name}</span>
+                          <span
+                            aria-hidden="true"
+                            className={cn("flex h-6 w-6 items-center justify-center rounded-full border-2", selected ? "border-emerald-800 bg-emerald-800 text-white" : "border-rule")}
+                          >
+                            {selected && <Check className="h-3.5 w-3.5" />}
+                          </span>
                         </span>
-                      </div>
-                      <p className="text-xs text-stone-600 leading-relaxed">
-                        {OFFICIAL_PLANS.standard.tagline}
-                      </p>
-                    </div>
-
-                    <ul className="space-y-1.5 text-xs text-stone-700 border-t border-stone-100 pt-3">
-                      {OFFICIAL_PLANS.standard.mealInclusions.map((inc, i) => (
-                        <li key={i} className="flex items-center gap-2">
-                          <Check className="w-3.5 h-3.5 text-forest-700 shrink-0" />
-                          <span>{inc.title} ({inc.frequency})</span>
-                        </li>
-                      ))}
-                      <li className="flex items-center gap-2 text-forest-800 font-medium">
-                        <Check className="w-3.5 h-3.5 text-forest-700 shrink-0" />
-                        <span>Free MedCity Smiles Membership &amp; Monthly Health Checkup</span>
-                      </li>
-                    </ul>
-                  </button>
-
-                  <button
-                    type="button"
-                    aria-pressed={selectedPlanId === "premium"}
-                    onClick={() => setSelectedPlanId("premium")}
-                    className={`text-left relative p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 ${
-                      selectedPlanId === "premium"
-                        ? "border-forest-900 bg-forest-50/30 shadow-md ring-2 ring-forest-900/15"
-                        : "border-stone-200 hover:border-stone-300 bg-white"
-                    }`}
-                  >
-                    <div className="absolute -top-3 right-4">
-                      <span className="bg-forest-900 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm">
-                        Client Favorite
-                      </span>
-                    </div>
-
-                    <div className="space-y-2">
-                      <div className="flex justify-between items-center gap-2">
-                        <h3 className="font-bold text-base text-forest-900">
-                          {OFFICIAL_PLANS.premium.name} Plan
-                        </h3>
-                        <span className="font-extrabold text-forest-900 text-lg shrink-0">
-                          {inr(OFFICIAL_PLANS.premium.monthlyPriceINR)}
-                          <span className="text-xs text-stone-500 font-normal">/mo</span>
+                        <span className="mt-2 font-display text-3xl tabular-nums text-emerald-800">
+                          {inr(plan.monthlyPriceINR)}
+                          <span className="ml-1.5 font-sans text-sm text-content-muted">a month</span>
                         </span>
-                      </div>
-                      <p className="text-xs text-stone-600 leading-relaxed">
-                        {OFFICIAL_PLANS.premium.tagline}
-                      </p>
-                    </div>
-
-                    <ul className="space-y-1.5 text-xs text-stone-700 border-t border-stone-100 pt-3">
-                      <li className="flex items-center gap-2">
-                        <Check className="w-3.5 h-3.5 text-forest-700 shrink-0" />
-                        <span>Everything in Standard</span>
-                      </li>
-                      <li className="flex items-center gap-2 text-forest-900 font-semibold">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                        <span>Special Healthy Juice Drops by CARE by Berrybeats</span>
-                      </li>
-                      <li className="flex items-center gap-2 text-forest-900 font-semibold">
-                        <ShieldCheck className="w-3.5 h-3.5 text-teal-700 shrink-0" />
-                        <span>Exclusive MedCity Labs Package Discounts</span>
-                      </li>
-                    </ul>
-                  </button>
+                        <span className="mt-4 text-sm leading-relaxed text-body">
+                          {tier === "standard"
+                            ? "Fresh breakfast every delivery day, MedCity Smiles and a free monthly health checkup."
+                            : "Everything in Standard, plus Healthy Juice Drops by CARE by Berrybeats and MedCity Labs discounts."}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
                 {errors.plan && (
-                  <p role="alert" className="text-xs font-semibold text-red-700">
+                  <p role="alert" className="text-sm font-semibold text-red-700">
                     {errors.plan}
                   </p>
                 )}
@@ -644,16 +491,9 @@ function SubscribeFormContent() {
 
             {currentStep === 2 && (
               <div className="space-y-6">
-                <div className="space-y-1">
-                  <span className="text-sm font-semibold text-forest-800">
-                    Step 2 of 5
-                  </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900 font-display">
-                    Your Contact Details
-                  </h2>
-                  <p className="text-xs sm:text-sm text-stone-600">
-                    We will use this phone number for your morning delivery WhatsApp coordination.
-                  </p>
+                <div className="space-y-2">
+                  <h2 className="font-display text-3xl text-ink">How do we reach you?</h2>
+                  <p className="text-sm text-body">We confirm your deliveries on WhatsApp.</p>
                 </div>
 
                 <div className="space-y-4 pt-2">
@@ -662,9 +502,6 @@ function SubscribeFormContent() {
                       Full Name <span className="text-red-600" aria-hidden="true">*</span>
                     </label>
                     <div className="relative">
-                      <FieldIcon>
-                        <User className="w-4 h-4" aria-hidden="true" />
-                      </FieldIcon>
                       <input
                         id="fullName"
                         aria-invalid={errors.fullName ? true : undefined}
@@ -674,7 +511,7 @@ function SubscribeFormContent() {
                         value={customer.fullName}
                         onChange={(e) => setCustomer({ ...customer, fullName: e.target.value })}
                         placeholder="e.g. Aditi Rao"
-                        className={cn(authInputClass, authInputWithIconClass)}
+                        className={authInputClass}
                       />
                     </div>
                     {errors.fullName && <p id="fullName-error" role="alert" className={authFieldErrorClass}>{errors.fullName}</p>}
@@ -714,9 +551,6 @@ function SubscribeFormContent() {
                       Email Address <span className="text-red-600" aria-hidden="true">*</span>
                     </label>
                     <div className="relative">
-                      <FieldIcon>
-                        <Mail className="w-4 h-4" aria-hidden="true" />
-                      </FieldIcon>
                       <input
                         id="email"
                         aria-invalid={errors.email ? true : undefined}
@@ -727,7 +561,7 @@ function SubscribeFormContent() {
                         aria-describedby={errors.email ? "email-error" : "email-help"}
                         onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
                         placeholder="aditi@example.com"
-                        className={cn(authInputClass, authInputWithIconClass)}
+                        className={authInputClass}
                       />
                     </div>
                     {errors.email ? (
@@ -745,16 +579,9 @@ function SubscribeFormContent() {
             )}
             {currentStep === 3 && (
               <div className="space-y-6">
-                <div className="space-y-1">
-                  <span className="text-sm font-semibold text-forest-800">
-                    Step 3 of 5
-                  </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900 font-display">
-                    Doorstep Delivery Address
-                  </h2>
-                  <p className="text-xs sm:text-sm text-stone-600">
-                    Delivery availability for your pincode is confirmed by our team after you register.
-                  </p>
+                <div className="space-y-2">
+                  <h2 className="font-display text-3xl text-ink">Where should we deliver?</h2>
+                  <p className="text-sm text-body">We confirm that we cover your pincode after you register.</p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -840,7 +667,6 @@ function SubscribeFormContent() {
                           aria-labelledby="city-label"
                           className="h-12 px-4 text-base sm:text-sm rounded-xl border border-[#E2ECE4] bg-stone-50 text-stone-700 font-semibold flex items-center gap-1.5"
                         >
-                          <MapPin className="w-3.5 h-3.5 text-forest-700" aria-hidden="true" />
                           <span>Bangalore</span>
                         </div>
                       </div>
@@ -893,16 +719,9 @@ function SubscribeFormContent() {
 
             {currentStep === 4 && (
               <div className="space-y-6">
-                <div className="space-y-1">
-                  <span className="text-sm font-semibold text-forest-800">
-                    Step 4 of 5
-                  </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900 font-display">
-                    Dietary &amp; Health Preferences
-                  </h2>
-                  <p className="text-xs sm:text-sm text-stone-600">
-                    Tell us about allergies or dietary preferences. Our team will confirm what can be accommodated.
-                  </p>
+                <div className="space-y-2">
+                  <h2 className="font-display text-3xl text-ink">Anything we should know?</h2>
+                  <p className="text-sm text-body">Our team confirms what we can accommodate.</p>
                 </div>
 
                 <div className="space-y-2 pt-2">
@@ -1010,129 +829,58 @@ function SubscribeFormContent() {
             )}
             {currentStep === 5 && activePlan && (
               <div className="space-y-6">
-                <div className="space-y-1">
-                  <span className="text-sm font-semibold text-forest-800">
-                    Step 5 of 5
-                  </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-stone-900 font-display">
-                    Review Your Subscription
-                  </h2>
-                  <p className="text-xs sm:text-sm text-stone-600">
-                    Confirm your details. Once submitted, our coordinator will connect via WhatsApp to schedule your deliveries.
-                  </p>
-                  <p className="text-xs sm:text-sm text-stone-600">
-                    By submitting, you agree to our{" "}
-                    <PolicyLink slug="terms" className="font-semibold text-forest-800 underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
-                      Terms &amp; Conditions
-                    </PolicyLink>{" "}
-                    and{" "}
-                    <PolicyLink slug="refund" className="font-semibold text-forest-800 underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
-                      Refund &amp; Pause Policy
-                    </PolicyLink>
-                    . Confirmed subscription payments are non-refundable; pauses can be requested instead.
-                  </p>
-                </div>
+                <h2 className="font-display text-3xl text-ink">Check and send</h2>
 
-                <div className="p-5 rounded-2xl bg-forest-50/50 border border-forest-900/20 space-y-4">
-                  <div className="flex justify-between items-center pb-3 border-b border-forest-900/10">
-                    <div>
-                      <span className="font-extrabold text-base text-forest-900">
-                        {activePlan.name} Plan (Monthly)
-                      </span>
-                      <span className="text-xs text-stone-500 block">
-                        Monthly breakfast plan subscription
-                      </span>
+                <dl className="border-t border-rule">
+                  {[
+                    {
+                      label: "Plan",
+                      step: 1 as const,
+                      value: `${activePlan.name}, ${inr(activePlan.monthlyPriceINR)} a month. Delivery included.`,
+                    },
+                    {
+                      label: "Contact",
+                      step: 2 as const,
+                      value: [customer.fullName, customer.phone, emailLocked ? accountEmail : customer.email].filter(Boolean).join(", "),
+                    },
+                    {
+                      label: "Delivery",
+                      step: 3 as const,
+                      value: [deliveryAddress.flatNo, deliveryAddress.buildingName, deliveryAddress.streetAddress, deliveryAddress.area, `${deliveryAddress.city || ""} ${deliveryAddress.pincode}`.trim()].filter(Boolean).join(", "),
+                    },
+                    {
+                      label: "Diet",
+                      step: 4 as const,
+                      value: `${DIETARY_TYPE_LABELS[dietaryPreferences.dietaryType]}. Allergies: ${dietaryPreferences.allergies.length ? dietaryPreferences.allergies.join(", ") : "none reported"}`,
+                    },
+                  ].map((row) => (
+                    <div key={row.label} className="grid grid-cols-[1fr_auto] gap-x-4 border-b border-rule py-4 sm:grid-cols-[7rem_1fr_auto]">
+                      <dt className="text-sm text-content-muted">{row.label}</dt>
+                      <dd className="col-span-2 row-start-2 text-ink [overflow-wrap:anywhere] sm:col-span-1 sm:col-start-2 sm:row-start-1">{row.value}</dd>
+                      <dd className="col-start-2 row-start-1 sm:col-start-3">
+                        <button
+                          type="button"
+                          onClick={() => setCurrentStep(row.step)}
+                          className="-my-2 min-h-[44px] rounded px-2 text-sm font-semibold text-emerald-800 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800"
+                        >
+                          Edit<span className="sr-only"> {row.label.toLowerCase()}</span>
+                        </button>
+                      </dd>
                     </div>
-                    <span className="text-xl font-extrabold text-forest-900 tabular-nums">
-                      {inr(activePlan.monthlyPriceINR)}
-                    </span>
-                  </div>
+                  ))}
+                </dl>
 
-                  <div className="space-y-1.5 text-xs text-stone-600">
-                    <div className="flex justify-between">
-                      <span>Monthly Subscription Fee:</span>
-                      <span className="font-bold text-stone-800">{inr(activePlan.monthlyPriceINR)}</span>
-                    </div>
-                    <div className="flex justify-between text-forest-800">
-                      <span>Morning Delivery Fee:</span>
-                      <span className="font-bold">FREE (Complimentary)</span>
-                    </div>
-                    <div className="flex justify-between text-teal-800">
-                      <span>MedCity Smiles Membership &amp; Monthly Health Checkup:</span>
-                      <span className="font-bold">Included Free</span>
-                    </div>
-                    <div className="flex justify-between pt-2 border-t border-forest-900/10 text-sm font-extrabold text-forest-950">
-                      <span>Plan price:</span>
-                      <span className="text-base tabular-nums">{inr(activePlan.monthlyPriceINR)} / month</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                  <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50 space-y-1 relative">
-                    <div className="flex justify-between items-center">
-                      <span className="text-xs font-semibold text-stone-500">Contact</span>
-                      <button
-                        type="button"
-                        onClick={() => setCurrentStep(2)}
-                        className="-my-2 -mr-2 px-3 py-2 min-h-[44px] text-sm font-semibold text-forest-800 hover:underline underline-offset-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-600"
-                      >
-                        Edit<span className="sr-only"> contact details</span>
-                      </button>
-                    </div>
-                    <p className="font-bold text-stone-900 truncate">{customer.fullName || "—"}</p>
-                    <p className="text-stone-600">{customer.phone || "—"}</p>
-                    <p className="text-stone-500 truncate">{customer.email || "—"}</p>
-                  </div>
-
-                  <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50 space-y-1 relative">
-                    <div className="flex justify-between items-center">
-                      <span className="text-xs font-semibold text-stone-500">Delivery</span>
-                      <button
-                        type="button"
-                        onClick={() => setCurrentStep(3)}
-                        className="-my-2 -mr-2 px-3 py-2 min-h-[44px] text-sm font-semibold text-forest-800 hover:underline underline-offset-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-600"
-                      >
-                        Edit<span className="sr-only"> delivery address</span>
-                      </button>
-                    </div>
-                    <p className="font-bold text-stone-900 truncate">
-                      {deliveryAddress.buildingName || "—"}
-                    </p>
-                    <p className="text-stone-600 line-clamp-2">
-                      {deliveryAddress.flatNo}, {deliveryAddress.streetAddress}, {deliveryAddress.area}, {deliveryAddress.city} {deliveryAddress.pincode}
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50 space-y-1 relative">
-                    <div className="flex justify-between items-center">
-                      <span className="text-xs font-semibold text-stone-500">Diet Style</span>
-                      <button
-                        type="button"
-                        onClick={() => setCurrentStep(4)}
-                        className="-my-2 -mr-2 px-3 py-2 min-h-[44px] text-sm font-semibold text-forest-800 hover:underline underline-offset-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-600"
-                      >
-                        Edit<span className="sr-only"> diet preferences</span>
-                      </button>
-                    </div>
-                    <p className="font-bold text-stone-900">
-                      {DIETARY_TYPE_LABELS[dietaryPreferences.dietaryType]}
-                    </p>
-                    <p className="text-stone-600 line-clamp-2">
-                      Allergies: {dietaryPreferences.allergies.length ? dietaryPreferences.allergies.join(", ") : "None reported"}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-amber-900 flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-                  <div className="space-y-0.5">
-                    <span className="font-bold block">Registration with team confirmation</span>
-                    <p className="text-amber-800 leading-relaxed">
-                      No card charge today. Upon submission, you will receive a reference tracking code and a one-click WhatsApp link to coordinate delivery start date with our team at Berrybeats Cafe.
-                    </p>
-                  </div>
-                </div>
+                <p className="text-sm text-body">
+                  No payment today. We confirm your start date on WhatsApp. By submitting you agree to our{" "}
+                  <PolicyLink slug="terms" className="font-semibold text-emerald-800 underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
+                    terms
+                  </PolicyLink>{" "}
+                  and{" "}
+                  <PolicyLink slug="refund" className="font-semibold text-emerald-800 underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
+                    refund and pause policy
+                  </PolicyLink>
+                  . Confirmed payments are non-refundable.
+                </p>
 
                 {submitError && (
                   <div
@@ -1165,7 +913,7 @@ function SubscribeFormContent() {
                   href="/"
                   className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl text-sm font-semibold text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-600"
                 >
-                  <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Cancel &amp; Return
+                  Cancel
                 </Link>
               )}
 
@@ -1208,13 +956,13 @@ function SubscribeFormContent() {
                   size="lg"
                   className={cn(authButtonClass, "sm:w-auto px-6 h-auto min-h-12 py-3")}
                 >
-                  <span>Submit Registration &amp; Connect on WhatsApp</span>
+                  <span>Send registration</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </Button>
               )}
             </div>
           </form>
-        </Card>
+        </div>
       </div>
     </div>
   );
