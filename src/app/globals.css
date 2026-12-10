@@ -12,14 +12,14 @@
        ========================================================================== */
     --primary: #144518;        /* logo forest green */
     --primary-bright: #2E7301; /* logo leaf green */
-    --bg: #FBF8F0;             /* warm paper */
-    --mint: #F3EEDF;           /* deeper paper for bands */
+    --bg: #FFFFFF;
+    --mint: #F5F5F1;           /* quiet bands */
     --citrus: #F59E0B;         /* warm golden citrus accent */
     --berry: #F43F5E;          /* fresh raspberry pop */
     --sun: #FBBF24;            /* radiant morning sunshine */
     --aqua: #0EA5E9;           /* serene health & MedCity accent */
-    --ink: #17261A;            /* headings */
-    --body: #46503F;           /* body text */
+    --ink: #111A13;            /* headings */
+    --body: #4A524B;           /* body text */
     --radius: 20px;            /* consistent soft-corner border radius */
 
     /* Responsive Section Scroll Offsets (~45px viewport top clearance when smart navbar hides) */
@@ -35,13 +35,13 @@
     --bg-surface: #ffffff;
     --bg-surface-raised: #ffffff;
     --bg-muted: var(--mint);
-    --bg-subtle: #F7F3E7;
+    --bg-subtle: #F9F9F6;
 
     /* Brand Identity Tokens */
     --primary-brand: var(--primary);
     --primary-brand-hover: #0C2E10;
     --primary-brand-subtle: var(--mint);
-    --primary-brand-subtle-hover: #E9E2CC;
+    --primary-brand-subtle-hover: #E9EAE3;
     --primary-brand-text: #144518;  /* AAA contrast forest green on subtle mint */
     --primary-brand-contrast: #ffffff;
 
@@ -53,12 +53,12 @@
     /* Text & Typography Tokens */
     --text-primary: var(--ink);
     --text-secondary: var(--body);
-    --text-muted: #5F6A57;     /* WCAG AA on paper */
+    --text-muted: #626A63;     /* WCAG AA on white */
     --text-inverse: #ffffff;
 
     /* Borders & Dividers */
-    --border-subtle: #E4DDC8;
-    --border-strong: #CFC5A8;
+    --border-subtle: #E5E6DF;
+    --border-strong: #CBCDC2;
     --border-interactive: var(--primary);
 
     /* Accessibility Focus Rings */
@@ -368,5 +368,20 @@
   }
   .text-link {
     @apply inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-emerald-800 underline decoration-emerald-800/30 underline-offset-4 hover:decoration-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800;
+  }
+}
+
+/* Quiet scroll motion: content settles into place. Transform only, so text is always readable. */
+@keyframes settle {
+  from { transform: translateY(32px); }
+  to { transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .settle {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
   }
 }

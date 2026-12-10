@@ -23,8 +23,8 @@ const config: Config = {
           950: "#0a240c",
         },
         papaya: { DEFAULT: "#A5470B", hover: "#873A08", soft: "#FBEBDD" },
-        paper: { DEFAULT: "#FBF8F0", deep: "#F3EEDF" },
-        rule: "#E4DDC8",
+        paper: { DEFAULT: "#FFFFFF", deep: "#F5F5F1" },
+        rule: "#E5E6DF",
 
         /* ======================================================================
            Direct Brand Palettes (Preserved & Refined Foundation)
