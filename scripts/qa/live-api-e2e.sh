@@ -68,3 +68,4 @@ chk "content page filter q=test" "$(code -b $AJ "$B/admin/content?q=test&status=
 chk "content page garbage status" "$(code -b $AJ "$B/admin/content?status=zzz")" 200
 echo
 echo "RESULT: pass=$pass fail=$fail"
+[ "$fail" -eq 0 ] || exit 1
