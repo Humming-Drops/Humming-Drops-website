@@ -1,0 +1,188 @@
+name: CI
+
+# Every pull request and every push to main runs all checks. The final job,
+# "CI passed", succeeds only if every other job succeeded. Make it a required
+# status check, and turn on Railway's "Wait for CI", so nothing deploys unless
+# all checks pass. See docs/runbooks/ci-cd.md.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  # ---------------------------------------------------------------- shared
+  lint:
+    name: Lint (ESLint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+
+  typecheck:
+    name: Type check (tsc)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+
+  security:
+    name: Security (secrets + dependencies)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: No secrets or env files committed
+        run: bash scripts/ci/check-secrets.sh
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: Dependency audit (blocks on critical)
+        run: npm audit --omit=dev --audit-level=critical
+      - name: Dependency audit (high and below, informational)
+        continue-on-error: true
+        run: npm audit --omit=dev --audit-level=high
+
+  # --------------------------------------------------------------- backend
+  backend-tests:
+    name: Backend (unit tests, migrations, RLS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: Unit tests (server logic, API helpers, auth, payments)
+        env:
+          DATABASE_URL: "" # unit tests run without a database; the steps below use it
+        run: npx vitest run --no-cache tests/unit
+      - name: Migrations apply to an empty database
+        run: npm run db:migrate
+      - name: Migrations are repeatable
+        run: npm run db:migrate
+      - name: Schema matches migrations
+        run: npm run db:check
+      - name: Row Level Security is enabled on every table
+        run: |
+          missing=$(psql "$DATABASE_URL" -Atc "select tablename from pg_tables where schemaname='public' and not rowsecurity")
+          if [ -n "$missing" ]; then echo "Tables without RLS:"; echo "$missing"; exit 1; fi
+
+  backend-e2e:
+    name: Backend (API end-to-end on the Docker image)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - uses: ./.github/actions/stack
+      - name: Customer lifecycle, race and admin API checks
+        run: bash scripts/qa/live-api-e2e.sh
+      - name: App logs
+        if: failure()
+        run: docker compose logs app | tail -150
+
+  # -------------------------------------------------------------- frontend
+  frontend-build:
+    name: Frontend (production build + smoke tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      NEXT_PUBLIC_CHECKOUT_MODE: assisted_lead
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: Cache Next.js build
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**') }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+      - run: npm run build
+      - name: Smoke tests against the build
+        run: npx vitest run --no-cache tests/smoke
+
+  frontend-e2e:
+    name: Frontend (all pages - accessibility, layout, console errors)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - uses: ./.github/actions/stack
+      - name: Create a customer with an active subscription
+        run: echo "CI_CUSTOMER_EMAIL=$(node scripts/ci/seed-active-customer.mjs)" >> "$GITHUB_ENV"
+      - name: Sweep every page at 375, 768 and 1440 px (axe WCAG 2.1 A/AA)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          CHROME_NO_SANDBOX: "1"
+        run: |
+          mkdir -p sweep-output
+          node scripts/qa/viewport-axe-sweep.mjs sweep-output "$CI_CUSTOMER_EMAIL" "$CUSTOMER_PASSWORD"
+      - name: Upload screenshots and results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: page-sweep
+          path: sweep-output
+          retention-days: 7
+      - name: App logs
+        if: failure()
+        run: docker compose logs app | tail -150
+
+  # ------------------------------------------------------------------ gate
+  ci-passed:
+    name: CI passed
+    if: always()
+    needs: [lint, typecheck, security, backend-tests, backend-e2e, frontend-build, frontend-e2e]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every job to have succeeded
+        run: |
+          echo '${{ toJSON(needs) }}' | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          if [ "${{ needs.lint.result }}" != success ] || [ "${{ needs.typecheck.result }}" != success ] \
+            || [ "${{ needs.security.result }}" != success ] || [ "${{ needs.backend-tests.result }}" != success ] \
+            || [ "${{ needs.backend-e2e.result }}" != success ] || [ "${{ needs.frontend-build.result }}" != success ] \
+            || [ "${{ needs.frontend-e2e.result }}" != success ]; then
+            echo "A check failed or was skipped: do not deploy."; exit 1
+          fi
+          echo "All checks passed."

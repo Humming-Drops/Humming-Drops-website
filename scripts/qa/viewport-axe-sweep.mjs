@@ -21,7 +21,7 @@ const SETS = {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'cdp-'));
 const chrome = spawn(process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', [
-  '--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank',
+  '--headless=new', ...(process.env.CHROME_NO_SANDBOX ? ['--no-sandbox'] : []), `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank',
 ], { stdio: 'ignore' });
 
 async function wsUrl() {
@@ -91,4 +91,5 @@ console.log('total', results.length, 'with issues', bad.length);
 for (const r of bad) console.log(JSON.stringify({ l: r.label, vp: r.vp, route: r.route, err: r.error, iw: r.iw, ox: r.overflowX, sw: r.scrollW, wide: r.wide, viol: r.viol, errs: r.errs }));
 const tinyList = results.filter((r) => r.tiny).map((r) => `${r.vp}${r.route}:${r.tiny}`);
 console.log('small touch/click targets (<24px):', tinyList.join(' '));
-process.exit(0);
+// Non-zero exit lets CI block on any overflow, console error or accessibility violation.
+process.exit(bad.length ? 1 : 0);
