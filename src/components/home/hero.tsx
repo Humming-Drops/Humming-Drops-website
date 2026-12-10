@@ -4,37 +4,54 @@ import { OFFICIAL_PLANS } from "@/types/plans";
 
 export function Hero() {
   const from = OFFICIAL_PLANS.standard.monthlyPriceINR.toLocaleString("en-IN");
+  const facts = [
+    { value: "7:30 AM", label: "At your door by" },
+    { value: "Mon to Sat", label: "Delivered" },
+    { value: "Free", label: "Monthly health checkup" },
+    { value: `₹${from}`, label: "A month, from" },
+  ];
 
   return (
-    <section aria-label="Welcome to Humming Drops" className="bg-emerald-800 text-white">
-      <div className="grid lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-        <div className="flex flex-col justify-center px-5 py-14 sm:px-8 lg:py-16 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-12">
-          <h1 className="max-w-[11ch] break-words font-display text-[clamp(3rem,7.4vw,6.25rem)] leading-[0.98]">
-            Breakfast, fresh at your door
+    <section aria-label="Welcome to Humming Drops">
+      <div className="relative isolate flex min-h-[560px] items-end lg:h-[calc(100svh-5rem-7rem)] lg:max-h-[760px]">
+        <Image
+          src="/images/stock/hero-breakfast.jpg"
+          alt="Bowls of oats topped with fresh berries and kiwi on a breakfast table"
+          fill
+          priority
+          sizes="100vw"
+          className="-z-10 object-cover"
+        />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/75 via-black/45 to-black/5" />
+        <div className="mx-auto w-full max-w-7xl px-5 pb-12 pt-24 sm:px-8 lg:pb-16">
+          <h1 className="max-w-[12ch] font-display text-[clamp(3rem,6.6vw,5.5rem)] leading-[1] text-white">
+            Breakfast, made this morning
           </h1>
-          <p className="mt-6 max-w-sm text-lg leading-relaxed text-emerald-50">
-            Cooked each morning in Bangalore and delivered by 7:30.
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-white">
+            Fresh bowls and oats, cooked in Bangalore and brought to your door.
           </p>
-          <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-7">
-            <Link href="/subscribe" className="btn-papaya !min-h-[56px] !px-8 !text-base focus-visible:ring-white focus-visible:ring-offset-emerald-800">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/subscribe" className="btn-papaya !min-h-[52px] !px-8 focus-visible:ring-white focus-visible:ring-offset-black">
               Choose your plan
             </Link>
-            <p className="text-emerald-50">
-              From <span className="font-display text-2xl text-white">₹{from}</span> a month
-            </p>
+            <a
+              href="#menu"
+              className="inline-flex min-h-[52px] items-center justify-center rounded-lg bg-white px-8 text-[15px] font-semibold text-ink transition-colors hover:bg-paper-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            >
+              See the menu
+            </a>
           </div>
         </div>
-        <div className="relative min-h-[320px] sm:min-h-[420px]">
-          <Image
-            src="/images/stock/hero-breakfast.jpg"
-            alt="Bowls of oats topped with fresh berries and kiwi on a breakfast table"
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
-          />
-        </div>
       </div>
+
+      <dl className="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 lg:h-28 lg:grid-cols-4">
+        {facts.map((fact) => (
+          <div key={fact.label} className="flex flex-col-reverse justify-center border-b border-rule py-5 lg:border-b-0 lg:border-l lg:pl-8 lg:first:border-l-0 lg:first:pl-0">
+            <dt className="text-sm text-content-muted">{fact.label}</dt>
+            <dd className="text-2xl font-semibold tracking-tight text-ink">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

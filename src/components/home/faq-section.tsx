@@ -29,12 +29,17 @@ const FAQS = [
 
 export function FAQSection() {
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="border-t border-rule bg-paper py-16 lg:py-24">
-      <div className="mx-auto max-w-3xl px-5 sm:px-8">
-        <h2 id="faq-heading" className="font-display text-[clamp(1.9rem,3.6vw,2.75rem)] leading-tight text-ink">
-          Common questions
-        </h2>
-        <div className="mt-8 border-t border-rule">
+    <section id="faq" aria-labelledby="faq-heading" className="border-t border-rule bg-paper py-20 lg:py-28">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)]">
+        <div>
+          <h2 id="faq-heading" className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.05] text-ink">
+            Good to know
+          </h2>
+          <PolicyLink slug="refund" className="text-link mt-4">
+            Refund and pause policy
+          </PolicyLink>
+        </div>
+        <div className="border-t border-rule">
           {FAQS.map((faq) => (
             <details key={faq.q} className="group border-b border-rule">
               <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 [&::-webkit-details-marker]:hidden">
@@ -45,9 +50,6 @@ export function FAQSection() {
             </details>
           ))}
         </div>
-        <PolicyLink slug="refund" className="text-link mt-4">
-          Read the refund and pause policy
-        </PolicyLink>
       </div>
     </section>
   );
