@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { PhotoHero } from "@/components/layout/photo-hero";
 import { OFFICIAL_CONTACT } from "@/lib/checkout-config";
 
 export const metadata: Metadata = {
@@ -9,45 +10,61 @@ export const metadata: Metadata = {
     "Humming Drops is a Bangalore breakfast subscription, cooked at Berrybeats Cafe, with MedCity Smiles wellbeing and monthly health checks.",
 };
 
+const BELIEFS = [
+  { title: "Nourishing the body", copy: "A breakfast cooked fresh each morning, so eating well is the easy choice." },
+  { title: "Uplifting the mind", copy: "Mindfulness, meditation and emotional wellbeing through MedCity Smiles." },
+  { title: "Building community", copy: "Members, doctors and clinical nutritionists looking out for each other." },
+];
+
 export default function AboutPage() {
   return (
-    <div className="bg-paper">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:py-20">
-        <div>
-          <h1 className="font-display text-[clamp(2.5rem,5vw,4rem)] leading-[1.05] text-ink">
-            Looking after yourself shouldn&apos;t be a struggle
-          </h1>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-body">
-            That belief started Humming Drops in Bangalore. We began with a fresh breakfast each morning, and added care
-            for your mind and a monthly health check, so all three come in one plan.
-          </p>
-          <p className="mt-4 max-w-lg leading-relaxed text-body">
-            Breakfast is cooked at {OFFICIAL_CONTACT.kitchenLocation}. Health checks and the MedCity Smiles community
-            come from our partner, {OFFICIAL_CONTACT.partners.medCityLabs}.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/subscribe" className="btn-papaya">
-              Choose your plan
-            </Link>
-            <Link href="/contact" className="btn-line">
-              Talk to us
-            </Link>
+    <div>
+      <PhotoHero
+        compact
+        title="Good mornings, made easy"
+        text="We started in Bangalore because looking after yourself shouldn't be a struggle."
+        image="/images/stock/about-meal.jpg"
+        alt="A wholesome bowl of greens, grains, chickpeas and vegetables (representative photo)"
+      />
+
+      <section aria-labelledby="story-heading" className="mx-auto max-w-[90rem] px-5 py-24 sm:px-8 lg:py-32">
+        <h2 id="story-heading" className="max-w-4xl font-display text-[clamp(2.25rem,4.6vw,4rem)] leading-[1.04] text-ink">
+          We began with breakfast, then added care for your mind and a monthly health check.
+        </h2>
+        <ul className="mt-16 grid gap-x-8 gap-y-10 md:grid-cols-3">
+          {BELIEFS.map((b) => (
+            <li key={b.title} className="settle border-t border-ink/20 pt-6">
+              <h3 className="font-display text-2xl text-ink">{b.title}</h3>
+              <p className="mt-2 max-w-sm leading-relaxed text-body">{b.copy}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="kitchen-heading" className="bg-sage">
+        <div className="mx-auto grid max-w-[90rem] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:py-28">
+          <div>
+            <h2 id="kitchen-heading" className="max-w-lg font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] text-ink">
+              Our kitchen and partners
+            </h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-body">
+              Every breakfast is cooked at {OFFICIAL_CONTACT.kitchenLocation}. Health checks and the MedCity Smiles
+              community come from our partner, {OFFICIAL_CONTACT.partners.medCityLabs}.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link href="/subscribe" className="btn-papaya !min-h-[52px] !px-8">
+                Choose your plan
+              </Link>
+              <Link href="/contact" className="btn-line !min-h-[52px] !px-8">
+                Talk to us
+              </Link>
+            </div>
+          </div>
+          <div className="settle relative aspect-[5/4] w-full overflow-hidden rounded-3xl">
+            <Image src="/images/stock/olive-oil.jpg" alt="A glass bottle of olive oil beside fresh olives" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           </div>
         </div>
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-[999px] rounded-b-2xl bg-paper-deep lg:aspect-[5/6] lg:max-h-[620px]">
-          <Image
-            src="/images/stock/about-meal.jpg"
-            alt="A wholesome bowl of greens, grains, chickpeas and vegetables (representative photo)"
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
-          />
-        </div>
-      </div>
-      <p className="border-y border-rule bg-paper-deep px-5 py-10 text-center font-display text-2xl text-emerald-800 sm:text-3xl">
-        Nourishing the body, uplifting the mind, building a happier community
-      </p>
+      </section>
     </div>
   );
 }
