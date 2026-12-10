@@ -1,0 +1,38 @@
+name: Start the app stack
+description: Builds the real Docker image, starts it with Postgres, waits until the database is reachable, and creates a throwaway admin.
+runs:
+  using: composite
+  steps:
+    - name: Write throwaway environment
+      shell: bash
+      run: |
+        cp .env.example .env.local
+        {
+          echo "SESSION_SECRET=$(openssl rand -base64 48 | tr -d '\n')"
+          echo "CHECKOUT_MODE=assisted_lead"
+          echo "NEXT_PUBLIC_CHECKOUT_MODE=assisted_lead"
+          echo "NEXT_PUBLIC_APP_URL=http://localhost:3000"
+        } >> .env.local
+        # later lines win for docker compose env_file
+        PW="Ci-$(openssl rand -hex 10)!a1"
+        echo "BASE_URL=http://localhost:3000" >> "$GITHUB_ENV"
+        echo "ADMIN_EMAIL=ci-admin@example.invalid" >> "$GITHUB_ENV"
+        echo "ADMIN_PASSWORD=$PW" >> "$GITHUB_ENV"
+        echo "CUSTOMER_PASSWORD=$PW" >> "$GITHUB_ENV"
+    - name: Build image and start services
+      shell: bash
+      run: docker compose up -d --build
+    - name: Wait for a healthy app with a working database
+      shell: bash
+      run: |
+        for i in $(seq 1 60); do
+          if curl -fsS http://localhost:3000/api/health | grep -q '"database":"operational"'; then echo "App is up (attempt $i)"; exit 0; fi
+          sleep 3
+        done
+        echo "App did not become healthy"; docker compose logs app | tail -60; exit 1
+    - name: Apply migrations (a no-op once the image migrates on start)
+      shell: bash
+      run: npm run db:migrate
+    - name: Create throwaway admin
+      shell: bash
+      run: npm run db:seed-admin -- "$ADMIN_EMAIL" "$ADMIN_PASSWORD" | grep -i success
