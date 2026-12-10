@@ -1,27 +1,24 @@
 # CI/CD pipeline
 
-Workflow: `.github/workflows/ci.yml`, on every pull request to `main` and every push to `main`.
+Workflow: `.github/workflows/deploy.yml`.
 
-| Job | Blocks on |
+```
+checks-frontend ─┐
+                 ├─> deploy
+checks-backend  ─┘
+```
+
+| Job | What it checks |
 |---|---|
-| Lint | any ESLint error |
-| Type check | any TypeScript error |
-| Security | committed secrets or env files; critical dependency advisories (high ones are only reported) |
-| Backend: unit tests | failing test, migration that does not apply, schema drift, table without Row Level Security |
-| Backend: API end-to-end | any failed check against the real Docker image with Postgres |
-| Frontend: build | failed production build or smoke test |
-| Frontend: page sweep | accessibility violation, horizontal overflow or console error on any page at 375/768/1440 px |
-| **CI passed** | any job above not succeeding |
+| `checks-frontend` | lint, type check, production build, smoke tests, every page at 375/768/1440 px (accessibility, overflow, console errors) |
+| `checks-backend` | committed secrets, critical dependency advisories, unit tests, schema, migrations, Row Level Security, API end-to-end |
+| `deploy` | runs only on `main`, only when both checks pass |
 
-## Blocking merges and deploys
+Pull requests run the two checks and never deploy.
 
-The workflow reports results; these two settings enforce them. Both are one-time, in a web dashboard.
+## One-time setup
 
-1. **GitHub** → Settings → Branches → add a rule for `main`: require a pull request, and require the status check **CI passed**.
-2. **Railway** → website service → Settings → enable **Wait for CI**. Railway then deploys a commit only after its GitHub checks succeed.
+1. **Deploying:** after the Railway project exists (`railway-deployment.md`), create a Railway project token, then in GitHub → Settings → Secrets and variables → Actions add the secret `RAILWAY_TOKEN` and the variable `RAILWAY_SERVICE` (the website service name). Turn off Railway's automatic GitHub deploys so only this workflow deploys. Until then the deploy job shows a warning and deploys nothing.
+2. **Block bad merges:** GitHub → Settings → Branches → rule for `main`: require status checks `checks-frontend` and `checks-backend`.
 
-Vercel deploys on every push regardless of these checks. Disconnect it once Railway is live.
-
-## When a job fails
-
-Open the run in the Actions tab. The end-to-end jobs print app logs, and the page sweep uploads screenshots as the `page-sweep` artifact.
+Vercel still deploys on every push, whatever these checks say. Disconnect it once Railway is live.
