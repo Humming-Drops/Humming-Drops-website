@@ -44,8 +44,24 @@ export function Navbar() {
       {medcity ? (
         <Image src="/images/medcity-smiles-logo.png" alt="MedCity Smiles" width={132} height={64} className="h-14 w-auto object-contain" priority />
       ) : (
-        <Image src="/images/humming-drops-wordmark.png" alt="Humming Drops" width={441} height={240} sizes="120px" className="h-14 w-auto" priority />
+        <Image src="/images/humming-drops-wordmark.png" alt="Humming Drops" width={441} height={240} sizes="120px" className="h-12 w-auto sm:h-14" priority />
       )}
+    </Link>
+  );
+
+  const navLink = (item: { label: string; href: string }) => (
+    <Link
+      key={item.href}
+      href={item.href}
+      onClick={(e) => handleSamePageHashClick(e, item.href)}
+      aria-current={pathname === item.href ? "page" : undefined}
+      className={cn(
+        "whitespace-nowrap py-2 text-[15px] font-medium text-ink underline-offset-8 hover:underline hover:decoration-2",
+        pathname === item.href && "underline decoration-2",
+        focusRing
+      )}
+    >
+      {item.label}
     </Link>
   );
 
@@ -57,32 +73,32 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-paper">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+      <div className="mx-auto grid h-20 max-w-[90rem] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8">
+        <div className="flex items-center">
+          <button
+            type="button"
+            onClick={() => menu.current?.showModal()}
+            aria-label="Open navigation menu"
+            aria-controls="mobile-navigation-drawer"
+            className={cn("-ml-2 flex h-11 w-11 items-center justify-center text-ink lg:hidden", focusRing)}
+          >
+            <Menu className="h-6 w-6" aria-hidden="true" />
+          </button>
+          <nav aria-label="Main Navigation" className="hidden items-center gap-8 lg:flex">
+            {nav.navItems.slice(0, 3).map(navLink)}
+          </nav>
+        </div>
+
         {logo}
 
-        <nav aria-label="Main Navigation" className="hidden items-center gap-8 lg:flex">
-          {nav.navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={(e) => handleSamePageHashClick(e, item.href)}
-              aria-current={pathname === item.href ? "page" : undefined}
-              className={cn(
-                "py-2 text-[15px] font-medium text-ink underline-offset-8 hover:underline hover:decoration-2",
-                pathname === item.href && "underline decoration-papaya decoration-2",
-                focusRing
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-4">
+        <div className="flex items-center justify-end gap-8">
+          <nav aria-label="Secondary Navigation" className="hidden items-center gap-8 lg:flex">
+            {nav.navItems.slice(3).map(navLink)}
+          </nav>
           {isLoaded &&
             (isSignedIn ? (
               <>
-                <Link href="/dashboard" className={cn("hidden text-[15px] font-medium text-ink hover:underline sm:inline", focusRing)}>
+                <Link href="/dashboard" className={cn("hidden text-[15px] font-medium text-ink hover:underline xl:inline", focusRing)}>
                   Dashboard
                 </Link>
                 <UserNav />
@@ -93,15 +109,6 @@ export function Navbar() {
               </Link>
             ))}
           <span className="hidden sm:block">{cta}</span>
-          <button
-            type="button"
-            onClick={() => menu.current?.showModal()}
-            aria-label="Open navigation menu"
-            aria-controls="mobile-navigation-drawer"
-            className={cn("flex h-11 w-11 items-center justify-center text-ink lg:hidden", focusRing)}
-          >
-            <Menu className="h-6 w-6" aria-hidden="true" />
-          </button>
         </div>
       </div>
 
