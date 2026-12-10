@@ -1,0 +1,104 @@
+name: Deploy
+
+# checks-frontend ─┐
+#                  ├─> deploy   (only on main, only if both checks pass)
+# checks-backend  ─┘
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  checks-frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Production build
+        run: npm run build
+      - name: Smoke tests
+        run: npx vitest run --no-cache tests/smoke
+      - name: Start the app
+        uses: ./.github/actions/stack
+      - name: Create a customer with an active subscription
+        run: echo "CI_CUSTOMER_EMAIL=$(node scripts/ci/seed-active-customer.mjs)" >> "$GITHUB_ENV"
+      - name: Check every page (accessibility, layout, console errors)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          CHROME_NO_SANDBOX: "1"
+        run: |
+          mkdir -p sweep-output
+          node scripts/qa/viewport-axe-sweep.mjs sweep-output "$CI_CUSTOMER_EMAIL" "$CUSTOMER_PASSWORD"
+      - name: Upload screenshots
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: page-sweep
+          path: sweep-output
+          retention-days: 7
+
+  checks-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - name: No secrets committed
+        run: bash scripts/ci/check-secrets.sh
+      - uses: actions/setup-node@v7
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: Dependency audit (blocks on critical)
+        run: npm audit --omit=dev --audit-level=critical
+      - name: Unit tests
+        run: npx vitest run --no-cache tests/unit
+      - name: Schema matches migrations
+        run: npm run db:check
+      - name: Start the app and database (runs all migrations)
+        uses: ./.github/actions/stack
+      - name: Row Level Security is enabled on every table
+        run: |
+          missing=$(docker compose exec -T postgres psql -U postgres -d hummingdrops_dev -Atc "select tablename from pg_tables where schemaname='public' and not rowsecurity")
+          if [ -n "$missing" ]; then echo "Tables without RLS:"; echo "$missing"; exit 1; fi
+      - name: API end-to-end tests
+        run: bash scripts/qa/live-api-e2e.sh
+      - name: App logs
+        if: failure()
+        run: docker compose logs app | tail -150
+
+  deploy:
+    needs: [checks-frontend, checks-backend]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      RAILWAY_SERVICE: ${{ vars.RAILWAY_SERVICE }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Deploy not configured yet
+        if: env.RAILWAY_TOKEN == ''
+        run: echo "::warning::All checks passed, but nothing was deployed. Add the RAILWAY_TOKEN secret and RAILWAY_SERVICE variable (docs/runbooks/ci-cd.md)."
+      - name: Deploy to Railway
+        if: env.RAILWAY_TOKEN != ''
+        run: npx --yes @railway/cli@4 up --ci --service "$RAILWAY_SERVICE"
