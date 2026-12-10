@@ -86,6 +86,8 @@ jobs:
         with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
       - run: npm ci --no-audit --no-fund
       - name: Unit tests (server logic, API helpers, auth, payments)
+        env:
+          DATABASE_URL: "" # unit tests run without a database; the steps below use it
         run: npx vitest run --no-cache tests/unit
       - name: Migrations apply to an empty database
         run: npm run db:migrate
