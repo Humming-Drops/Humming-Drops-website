@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function RegisterPage() {
   return (
-    <AuthSplit line="A good breakfast, at your door every morning">
+    <AuthSplit line="Breakfast, made this morning">
       <CustomerSignUpForm />
     </AuthSplit>
   );

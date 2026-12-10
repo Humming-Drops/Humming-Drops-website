@@ -48,7 +48,7 @@ export function AuthCard({ children, className }: { children: React.ReactNode; c
   return (
     <div
       className={cn(
-        "w-full max-w-md bg-white border border-rule rounded-2xl p-6 sm:p-8",
+        "w-full max-w-md bg-white border border-rule rounded-3xl p-6 sm:p-10",
         className
       )}
     >
@@ -68,7 +68,7 @@ export function AuthHeader({
 }) {
   return (
     <div className={cn("mb-6", className)}>
-      <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-forest-950 tracking-tight">
+      <h1 className="font-display text-3xl sm:text-4xl text-ink">
         {title}
       </h1>
       {description ? <p className="mt-2 text-sm text-stone-600 leading-relaxed">{description}</p> : null}

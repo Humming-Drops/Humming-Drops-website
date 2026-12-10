@@ -32,7 +32,7 @@ export function LegalPlaceholder({ title, topics, inDialog = false }: LegalPlace
 
   return (
     <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 space-y-6">
-      <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-content-primary tracking-tight">{title}</h1>
+      <h1 className="font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] text-content-primary">{title}</h1>
 
       <div role="note" className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 text-sm text-amber-950 space-y-2">
         <p className="font-bold">PLACEHOLDER — CLIENT CONTENT REQUIRED</p>

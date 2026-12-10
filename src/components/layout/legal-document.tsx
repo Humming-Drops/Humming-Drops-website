@@ -61,7 +61,7 @@ export function LegalDocument({ title, intro, sections, supportText, inDialog = 
   return (
     <div className="bg-canvas border-b border-line-subtle">
       <article className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-        <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-content-primary tracking-tight">
+        <h1 className="font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] text-content-primary">
           {title}
         </h1>
         {intro && <p className="mt-5 text-base sm:text-lg text-content-secondary leading-relaxed">{intro}</p>}
@@ -85,7 +85,7 @@ export function LegalDocument({ title, intro, sections, supportText, inDialog = 
           ))}
         </div>
 
-        <section aria-labelledby="support-heading" className="mt-10 rounded-3xl bg-surface border border-line-subtle p-6 sm:p-7">
+        <section aria-labelledby="support-heading" className="mt-12 rounded-3xl bg-sage p-6 sm:p-8">
           <h2 id="support-heading" className="font-display text-lg font-bold text-content-primary">
             Contact customer support
           </h2>
