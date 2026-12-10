@@ -38,7 +38,7 @@ export const adminInput =
 export const adminHelpText = "text-xs text-content-secondary";
 export const adminErrorText = "text-xs text-red-700";
 
-export const adminCard = "rounded-2xl border border-line-subtle bg-surface shadow-card";
+export const adminCard = "rounded-3xl border border-line-subtle bg-surface";
 
 export const adminTable = {
   shell: cn(
@@ -48,7 +48,7 @@ export const adminTable = {
     "relative overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
   ),
   table: "min-w-full whitespace-nowrap text-left text-sm",
-  head: "border-b border-line-subtle bg-muted/40 text-xs font-semibold text-content-secondary",
+  head: "border-b border-line-subtle bg-sage/60 text-xs font-semibold text-content-secondary",
   th: "px-4 py-3 font-semibold",
   row: "border-b border-line-subtle last:border-0 transition-colors hover:bg-muted/20",
   td: "px-4 py-3",
@@ -70,7 +70,7 @@ export function AdminPageHeader({
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
         {eyebrow && <p className="text-sm text-content-secondary">{eyebrow}</p>}
-        <h2 className="font-display text-2xl font-extrabold text-content-primary sm:text-3xl">{title}</h2>
+        <h2 className="font-display text-3xl text-content-primary sm:text-5xl">{title}</h2>
         {description && <div className="mt-1 max-w-2xl text-sm text-content-secondary">{description}</div>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap items-end gap-3">{actions}</div>}
