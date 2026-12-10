@@ -23,7 +23,7 @@
     --radius: 20px;            /* consistent soft-corner border radius */
 
     /* Responsive Section Scroll Offsets (~45px viewport top clearance when smart navbar hides) */
-    --navbar-height: 4rem;
+    --navbar-height: 5rem;
     --scroll-offset-anchor: 2.8125rem;                  /* 45px default fallback */
     --scroll-offset-band-14: calc(2.8125rem - 3.5rem);  /* py-14 (56px) -> 45px to heading */
     --scroll-offset-band-16: calc(2.8125rem - 4rem);    /* py-16 (64px) -> 45px to heading */

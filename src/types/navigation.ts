@@ -29,9 +29,8 @@ export const HUMMING_DROPS_NAV: BrandNavConfig = {
   logoAlt: "Humming Drops Official Logo",
   navItems: [
     { label: "Menu", href: "/#menu" },
-    { label: "How it works", href: "/#journey" },
     { label: "Plans", href: "/plans" },
-    { label: "MedCity Smiles", href: "/medcity-smiles" },
+    { label: "Wellbeing", href: "/medcity-smiles" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
