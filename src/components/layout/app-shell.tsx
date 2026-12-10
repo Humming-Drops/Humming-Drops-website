@@ -4,6 +4,7 @@ import React from "react";
 import { usePathname } from "next/navigation";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { CookieBanner } from "@/components/layout/cookie-banner";
 import { SmoothScrollManager } from "@/components/layout/smooth-scroll-manager";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -39,6 +40,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Shared Footer on Public Routes */}
       {!isDashboard && !isAdmin && <Footer />}
+
+      {!isAdmin && <CookieBanner />}
     </div>
   );
 }

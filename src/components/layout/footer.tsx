@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SHARED_FOOTER_CONFIG } from "@/types/navigation";
 import { PolicyLink } from "@/components/layout/policy-link";
+import { CookieSettingsButton } from "@/components/layout/cookie-banner";
 
 const linkClass =
   "inline-flex min-h-[32px] items-center rounded underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white";
@@ -32,6 +33,10 @@ export function Footer() {
           <PolicyLink slug="privacy" className={linkClass}>
             Privacy
           </PolicyLink>
+          <PolicyLink slug="cookies" className={linkClass}>
+            Cookies
+          </PolicyLink>
+          <CookieSettingsButton className={linkClass} />
         </nav>
       </div>
     </footer>

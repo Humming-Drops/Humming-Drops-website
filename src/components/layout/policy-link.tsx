@@ -6,11 +6,13 @@ import { X } from "lucide-react";
 import { Terms } from "@/content/legal/terms";
 import { RefundPolicy } from "@/content/legal/refund";
 import { Privacy } from "@/content/legal/privacy";
+import { Cookies } from "@/content/legal/cookies";
 
 const POLICIES = {
   terms: { href: "/terms", title: "Terms and conditions", Body: Terms },
   refund: { href: "/refund-policy", title: "Refund and pause policy", Body: RefundPolicy },
   privacy: { href: "/privacy", title: "Privacy policy", Body: Privacy },
+  cookies: { href: "/cookie-policy", title: "Cookie policy", Body: Cookies },
 } as const;
 
 export type PolicySlug = keyof typeof POLICIES;
