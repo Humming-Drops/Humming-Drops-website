@@ -19,14 +19,14 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
           return "bg-subtle border border-brand-primary/15";
         case "default":
         default:
-          return "bg-surface border border-line-subtle shadow-card";
+          return "bg-surface border border-line-subtle";
       }
     };
 
     return (
       <div
         ref={ref}
-        className={cn("rounded-2xl overflow-hidden transition-brand", getVariantClasses(), className)}
+        className={cn("rounded-3xl overflow-hidden transition-brand", getVariantClasses(), className)}
         {...props}
       />
     );

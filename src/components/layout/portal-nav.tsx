@@ -49,7 +49,7 @@ export function PortalNav({ items, ariaLabel }: PortalNavProps) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex items-center px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 min-h-[44px] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1",
+                  "inline-flex items-center px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap shrink-0 min-h-[44px] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1",
                   isTeal
                     ? "focus-visible:ring-teal-700"
                     : "focus-visible:ring-brand-primary",
@@ -67,7 +67,7 @@ export function PortalNav({ items, ariaLabel }: PortalNavProps) {
         </div>
 
         {/* Desktop: Vertical sidebar */}
-        <div className="hidden lg:flex flex-col space-y-1 text-sm font-medium">
+        <div className="hidden lg:flex flex-col space-y-1 text-[15px] font-medium">
           {items.map((item) => {
             const active = isItemActive(item.href);
             const isTeal = item.accent === "teal";
@@ -77,17 +77,17 @@ export function PortalNav({ items, ariaLabel }: PortalNavProps) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "block px-3.5 py-2.5 rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2",
+                  "block px-5 py-3 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2",
                   isTeal
                     ? "focus-visible:ring-teal-700"
                     : "focus-visible:ring-brand-primary",
                   active
                     ? isTeal
-                      ? "bg-surface text-teal-900 font-bold shadow-2xs border border-teal-200"
-                      : "bg-surface text-brand-primary font-bold shadow-2xs border border-line-subtle"
+                      ? "bg-teal-800 text-white"
+                      : "bg-emerald-800 text-white"
                     : isTeal
-                    ? "text-content-secondary hover:bg-surface hover:text-teal-900"
-                    : "text-content-secondary hover:bg-surface hover:text-brand-primary"
+                    ? "text-content-secondary hover:bg-sage hover:text-teal-900"
+                    : "text-content-secondary hover:bg-sage hover:text-ink"
                 )}
               >
                 {item.label}
