@@ -22,9 +22,11 @@ const config: Config = {
           900: "#103813",
           950: "#0a240c",
         },
-        papaya: { DEFAULT: "#A5470B", hover: "#873A08", soft: "#FBEBDD" },
-        paper: { DEFAULT: "#FFFFFF", deep: "#F5F5F1" },
-        rule: "#E5E6DF",
+        papaya: { DEFAULT: "#144518", hover: "#0B2E0F", soft: "#E1ECD8" }, // primary action colour
+        lime: { DEFAULT: "#DDF25B", hover: "#CFE644" }, // the one bright accent, on dark only
+        sage: "#DBE5D5",
+        paper: { DEFAULT: "#F4F3EA", deep: "#EAE9DC" },
+        rule: "#DAD9C9",
 
         /* ======================================================================
            Direct Brand Palettes (Preserved & Refined Foundation)

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Instrument_Sans, Inter } from "next/font/google";
 import { BrandThemeProvider } from "@/components/theme/brand-provider";
 import { AuthProvider } from "@/lib/auth/client";
 import { AppShell } from "@/components/layout/app-shell";
@@ -11,18 +11,17 @@ const inter = Inter({
   display: "swap",
 });
 
-// Soft serif chosen to sit with the curved lettering of the logo.
-const fraunces = Fraunces({
+// Open, modern grotesque for large, light headlines.
+const display = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
-  axes: ["SOFT", "opsz"],
 });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FBF8F0",
+  themeColor: "#F4F3EA",
 };
 
 export const metadata: Metadata = {
@@ -61,7 +60,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="humming" className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang="en" data-theme="humming" className={`${inter.variable} ${display.variable}`}>
       <body className="min-h-screen bg-canvas text-content-primary antialiased transition-brand">
         <AuthProvider>
           <BrandThemeProvider>

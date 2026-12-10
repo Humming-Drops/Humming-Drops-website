@@ -12,14 +12,14 @@
        ========================================================================== */
     --primary: #144518;        /* logo forest green */
     --primary-bright: #2E7301; /* logo leaf green */
-    --bg: #FFFFFF;
-    --mint: #F5F5F1;           /* quiet bands */
+    --bg: #F4F3EA;             /* warm tinted canvas */
+    --mint: #EAE9DC;           /* quiet bands */
     --citrus: #F59E0B;         /* warm golden citrus accent */
     --berry: #F43F5E;          /* fresh raspberry pop */
     --sun: #FBBF24;            /* radiant morning sunshine */
     --aqua: #0EA5E9;           /* serene health & MedCity accent */
-    --ink: #111A13;            /* headings */
-    --body: #4A524B;           /* body text */
+    --ink: #0E2412;            /* headings */
+    --body: #3D4A3F;           /* body text */
     --radius: 20px;            /* consistent soft-corner border radius */
 
     /* Responsive Section Scroll Offsets (~45px viewport top clearance when smart navbar hides) */
@@ -53,12 +53,12 @@
     /* Text & Typography Tokens */
     --text-primary: var(--ink);
     --text-secondary: var(--body);
-    --text-muted: #626A63;     /* WCAG AA on white */
+    --text-muted: #566257;     /* WCAG AA on the canvas */
     --text-inverse: #ffffff;
 
     /* Borders & Dividers */
-    --border-subtle: #E5E6DF;
-    --border-strong: #CBCDC2;
+    --border-subtle: #DAD9C9;
+    --border-strong: #C2C1AE;
     --border-interactive: var(--primary);
 
     /* Accessibility Focus Rings */
@@ -353,18 +353,20 @@
 /* Brand type: the serif carries headings at a calmer weight than the old sans. */
 @layer utilities {
   .font-display {
-    font-weight: 560 !important;
-    font-variation-settings: "SOFT" 100;
-    letter-spacing: -0.012em !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.035em !important;
   }
 }
 
 @layer components {
+  .btn-lime {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-lime px-8 text-[15px] font-semibold text-emerald-950 transition-colors hover:bg-lime-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-950;
+  }
   .btn-papaya {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-papaya px-6 text-[15px] font-semibold text-white transition-colors hover:bg-papaya-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-papaya focus-visible:ring-offset-2;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-papaya px-6 text-[15px] font-semibold text-white transition-colors hover:bg-papaya-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-papaya focus-visible:ring-offset-2;
   }
   .btn-line {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-emerald-800/30 px-6 text-[15px] font-semibold text-emerald-800 transition-colors hover:border-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-2;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-emerald-800/40 px-6 text-[15px] font-semibold text-emerald-800 transition-colors hover:border-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-2;
   }
   .text-link {
     @apply inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-emerald-800 underline decoration-emerald-800/30 underline-offset-4 hover:decoration-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800;

@@ -21,7 +21,7 @@ export const authHintClass = "mt-1.5 text-xs text-stone-500";
 export const authFieldErrorClass = "mt-1.5 text-xs font-medium text-red-700";
 
 export const authButtonClass =
-  "w-full h-12 !rounded-lg !bg-papaya hover:!bg-papaya-hover text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2 hover:translate-y-0 focus-visible:ring-forest-600";
+  "w-full h-12 !rounded-full !bg-papaya hover:!bg-papaya-hover text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2 hover:translate-y-0 focus-visible:ring-forest-600";
 
 export const authLinkClass =
   "font-semibold text-forest-800 hover:text-forest-950 hover:underline underline-offset-4 transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-600";
