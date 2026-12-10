@@ -26,7 +26,7 @@ export default function AboutPage() {
         title="Good mornings, made easy"
         text="We started in Bangalore because looking after yourself shouldn't be a struggle."
         image="/images/stock/about-meal.jpg"
-        alt="A wholesome bowl of greens, grains, chickpeas and vegetables (representative photo)"
+        alt="An open breakfast box with upma, cut fruit, sprouts and oats (illustration)"
       />
 
       <section aria-labelledby="story-heading" className="mx-auto max-w-[90rem] px-5 py-24 sm:px-8 lg:py-32">

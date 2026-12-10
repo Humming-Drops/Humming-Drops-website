@@ -30,7 +30,7 @@ export function MorningJourney() {
         <div className="settle relative aspect-[4/5] max-h-[720px] w-full overflow-hidden rounded-3xl">
           <Image
             src="/images/stock/about-meal.jpg"
-            alt="A wholesome bowl of greens, grains, chickpeas and vegetables (representative photo)"
+            alt="An open breakfast box with upma, cut fruit, sprouts and oats (illustration)"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover"

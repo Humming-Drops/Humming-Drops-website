@@ -12,7 +12,7 @@ export function MedCitySmilesSection() {
         <div className="settle relative order-2 aspect-[5/4] w-full overflow-hidden rounded-3xl lg:order-1">
           <Image
             src="/images/stock/wellness-meditation.jpg"
-            alt="A person meditating cross-legged on a mat outdoors (representative photo)"
+            alt="A woman meditating cross-legged on a mat in a park (illustration)"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover object-[50%_60%]"

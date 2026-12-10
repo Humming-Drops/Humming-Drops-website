@@ -27,7 +27,7 @@ export default function MedCitySmilesPage() {
         title="Care for your mind"
         text="MedCity Smiles is our wellbeing community, run with MedCity Health Labs. It comes free with every plan."
         image="/images/stock/wellness-meditation.jpg"
-        alt="A person meditating cross-legged on a mat outdoors (representative photo)"
+        alt="A woman meditating cross-legged on a mat in a park (illustration)"
         position="object-[50%_55%]"
       >
         <Link href="/subscribe" className="btn-lime w-full sm:w-auto">
@@ -45,7 +45,7 @@ export default function MedCitySmilesPage() {
             <div className="settle relative mt-10 aspect-[5/4] overflow-hidden rounded-3xl">
               <Image
                 src="/images/stock/wellness-session.jpg"
-                alt="Two people in a calm one-to-one wellbeing conversation (representative photo)"
+                alt="Two people talking over tea in a cafe (illustration)"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
