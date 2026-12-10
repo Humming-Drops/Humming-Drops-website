@@ -259,4 +259,3 @@ For in-depth architectural and operational guides, explore the [`docs/`](docs/) 
 ## License
 
 This software and related documentation are proprietary and confidential to **Humming Drops & MedCity Smiles**. Unauthorized copying, modification, distribution, or use is strictly prohibited.
-
