@@ -4,6 +4,9 @@ import { OFFICIAL_CONTACT } from "@/lib/checkout-config";
 import { FAQSection } from "@/components/home/faq-section";
 import { MessageForm } from "./message-form";
 
+// Picks up edited website text; saving in the admin also refreshes it at once.
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Contact Us & Bangalore Kitchen",
   description: "Message, call or email Humming Drops and MedCity Smiles in Bangalore.",

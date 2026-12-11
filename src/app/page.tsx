@@ -12,6 +12,9 @@ import { Vitals } from "@/components/sections/vitals";
 const DESCRIPTION =
   "Your daily nutrition and wellness partner in Bangalore: freshly prepared breakfast bowls and oats meals at your door, MedCity Smiles mental wellness, and a free monthly health checkup.";
 
+// Picks up edited website text; saving in the admin also refreshes it at once.
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Humming Drops | Healthy Drops, Healthier you",
   description: DESCRIPTION,
