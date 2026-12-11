@@ -74,8 +74,8 @@ function EditorToolbar() {
   }, [history]);
 
   return (
-    <div className="border-b border-line-subtle bg-white px-4 py-1.5">
-    <div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Editing tools">
+    <div className="border-b border-line-subtle bg-white px-3 py-1.5 md:px-4">
+    <div className="no-scrollbar flex items-center gap-2 overflow-x-auto whitespace-nowrap md:flex-wrap md:overflow-visible" role="toolbar" aria-label="Editing tools">
       <button type="button" onClick={history.back} disabled={!canUndo} title="Undo (Ctrl+Z)" className={adminButton("secondary", "sm")}>
         ↶ Undo
       </button>
@@ -91,7 +91,7 @@ function EditorToolbar() {
       <button type="button" aria-expanded={checksOpen} onClick={() => setChecksOpen((v) => !v)} className={adminButton(warnings.length ? "secondary" : "ghost", "sm")}>
         {warnings.length ? `${warnings.length} thing${warnings.length === 1 ? "" : "s"} to check` : "Checks: all good"}
       </button>
-      <span role="status" className="text-xs text-content-secondary">
+      <span role="status" className={`text-xs text-content-secondary ${note ? "" : "hidden md:inline"}`}>
         {note || "Steps are remembered while this page is open."}
       </span>
     </div>
@@ -225,7 +225,7 @@ export function VisualEditor({
 
   return (
     <div className="fixed inset-0 z-[60] flex flex-col bg-white">
-      <div className="flex flex-wrap items-center gap-3 border-b border-line-subtle px-4 py-2">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line-subtle px-3 py-2 md:px-4">
         <Link
           href={backHref}
           onClick={(e) => {
@@ -235,11 +235,11 @@ export function VisualEditor({
         >
           ← Back
         </Link>
-        <h1 className="!text-base font-semibold text-content-primary">{title}</h1>
-        <p role="status" className={`text-xs ${message && !message.ok ? "font-semibold text-red-700" : "text-content-secondary"}`}>
+        <h1 className="max-w-[45vw] truncate !text-base font-semibold text-content-primary md:max-w-none">{title}</h1>
+        <p role="status" className={`${message || dirty ? "" : "hidden md:block"} text-xs ${message && !message.ok ? "font-semibold text-red-700" : "text-content-secondary"}`}>
           {message ? message.text : dirty ? "Unsaved changes" : "Drag blocks from the left. Click a block to edit it."}
         </p>
-        <div className="ml-auto flex flex-wrap gap-2">
+        <div className="no-scrollbar order-last flex w-full gap-2 overflow-x-auto whitespace-nowrap md:order-none md:ml-auto md:w-auto md:flex-wrap md:overflow-visible">
           {previewHref && (
             <a href={previewHref} target="_blank" rel="noopener noreferrer" className={adminButton("ghost", "sm")} title="Opens your last saved draft the way visitors will see it">
               Preview
@@ -260,6 +260,8 @@ export function VisualEditor({
               Reset to original
             </button>
           )}
+        </div>
+        <div className="ml-auto flex gap-2 md:ml-0">
           {canSaveDraft && (
             <button type="button" disabled={busy} onClick={() => save(false)} className={adminButton("secondary", "sm")}>
               Save draft
