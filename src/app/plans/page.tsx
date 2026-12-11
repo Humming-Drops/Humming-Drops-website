@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import { PricingSection } from "@/components/home/pricing-section";
-import { FAQSection } from "@/components/home/faq-section";
-import { PlanComparison } from "@/components/sections/plan-comparison";
-import { NextSteps } from "@/components/sections/next-steps";
+import { SitePage } from "@/components/builder/site-page";
 
-// Picks up edited website text; saving in the admin also refreshes it at once.
+// Picks up changes from the editor; publishing also refreshes the page at once.
 export const revalidate = 60;
 
 export const metadata: Metadata = {
@@ -13,12 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function PlansPage() {
-  return (
-    <>
-      <PricingSection pageTitle />
-      <PlanComparison />
-      <NextSteps />
-      <FAQSection />
-    </>
-  );
+  return <SitePage page="plans" />;
 }
