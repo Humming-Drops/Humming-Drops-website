@@ -1,143 +1,124 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Plus } from "lucide-react";
 import { hasPermission } from "@/lib/auth/server";
 import { listContentPages } from "@/lib/content-storage";
-import { EmptyTableState, StatusBadge } from "@/components/admin/status-badge";
+import { SITE_PAGES, type SitePageId } from "@/lib/layout";
+import { getEditorLayout } from "@/lib/layout-storage";
+import { kindOf, PAGE_KINDS } from "@/lib/page-kinds";
 import { PageActions } from "@/components/content/page-actions";
-import {
-  AdminPageHeader,
-  adminButton,
-  adminInput,
-  adminLabel,
-  adminTable,
-} from "@/components/admin/admin-ui";
+import { StatusBadge } from "@/components/admin/status-badge";
+import { AdminNotice, AdminPageHeader, AdminSectionHeading, adminButton, adminCard, adminInput, adminLabel } from "@/components/admin/admin-ui";
+import { NewPageForm } from "./new-page-form";
 
-export default async function AdminContentPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ q?: string; status?: string }>;
-}) {
-  const canWrite = await hasPermission("content:write");
+export const metadata: Metadata = { title: "Admin Website" };
+export const dynamic = "force-dynamic";
 
-  if (!canWrite) {
-    return (
-      <div className="rounded-2xl border border-line-subtle bg-surface p-6 text-sm text-content-secondary">
-        You don&apos;t have permission to manage website content.
-      </div>
-    );
-  }
+export default async function WebsitePage({ searchParams }: { searchParams: Promise<{ q?: string; status?: string }> }) {
+  if (!(await hasPermission("content:write"))) return <AdminNotice>You don&apos;t have access to the website editor.</AdminNotice>;
+  const { q = "", status = "" } = await searchParams;
+  const canPublish = await hasPermission("content:publish");
 
-  const params = await searchParams;
-  // A repeated ?q= arrives as an array.
-  const q = String(params.q ?? "").trim().toLowerCase().slice(0, 80);
-  const status = ["draft", "published", "archived"].includes(params.status ?? "") ? (params.status as string) : "";
-  const allRows = await listContentPages();
-  const rows = allRows.filter(
-    ({ page }) =>
-      (!status || page.status === status) &&
-      (!q || page.title.toLowerCase().includes(q) || page.slug.toLowerCase().includes(q))
+  const sitePages = await Promise.all(
+    (Object.keys(SITE_PAGES) as SitePageId[]).map(async (id) => ({ id, ...SITE_PAGES[id], ...(await getEditorLayout(id)) }))
   );
+  const all = await listContentPages();
+  const needle = q.trim().toLowerCase();
+  const rows = all.filter(
+    ({ page }) => (!status || page.status === status) && (!needle || `${page.title} ${page.slug}`.toLowerCase().includes(needle))
+  );
+  const now = new Date();
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <AdminPageHeader
-        title="Website content"
+        title="Website"
+        description={<p>Drag, drop and edit your website. Nothing changes for visitors until you publish.</p>}
         actions={
-          <>
-            <Link href="/admin/content/site-text" className={adminButton("secondary")}>
-              Edit home page text
+          canPublish ? (
+            <Link href="/admin/design/theme" className={adminButton("secondary")}>
+              Theme: colours, logo, menu
             </Link>
-            <Link href="/admin/content/new" className={adminButton("primary")}>
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              New page
-            </Link>
-          </>
+          ) : null
         }
       />
 
-      <form method="get" className="flex flex-wrap items-end gap-3">
-        <div className="w-full space-y-1.5 sm:w-56">
-          <label htmlFor="content-search" className={adminLabel}>
-            Search title or slug
-          </label>
-          <input id="content-search" name="q" type="search" defaultValue={params.q ?? ""} className={adminInput} />
-        </div>
-        <div className="min-w-0 flex-1 space-y-1.5 sm:w-40 sm:flex-none">
-          <label htmlFor="content-status" className={adminLabel}>
-            Status
-          </label>
-          <select id="content-status" name="status" defaultValue={status} className={adminInput}>
-            <option value="">All</option>
-            <option value="draft">Draft</option>
-            <option value="published">Published</option>
-            <option value="archived">Archived</option>
-          </select>
-        </div>
-        <button type="submit" className={adminButton("secondary")}>
-          Apply
-        </button>
-      </form>
+      <section className="space-y-3">
+        <AdminSectionHeading>Main pages</AdminSectionHeading>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {sitePages.map((page) => (
+            <li key={page.id} className={`${adminCard} flex items-center justify-between gap-3 p-4`}>
+              <div>
+                <h3 className="!text-base font-semibold text-content-primary">{page.label}</h3>
+                <p className="text-xs text-content-secondary">
+                  {page.hasDraft ? "Unpublished draft" : page.customised ? "Customised" : "Original design"}
+                </p>
+              </div>
+              <div className="flex gap-2">
+                <Link href={`/admin/design/${page.id}`} className={adminButton("primary", "sm")} aria-label={`Edit ${page.label} page`}>
+                  Edit
+                </Link>
+                <a href={page.path} target="_blank" rel="noopener noreferrer" className={adminButton("secondary", "sm")} aria-label={`View ${page.label} page`}>
+                  View
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      <div tabIndex={0} role="region" aria-label="Content pages table (scrollable)" className={adminTable.shell}>
-        <table className={adminTable.table}>
-          <thead className={adminTable.head}>
-            <tr>
-              <th className={adminTable.th}>Title</th>
-              <th className={adminTable.th}>Slug</th>
-              <th className={adminTable.th}>Template</th>
-              <th className={adminTable.th}>Status</th>
-              <th className={adminTable.th}>Updated</th>
-              <th className={adminTable.th}>
-                <span className="sr-only">Actions</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(({ page, templateName }) => (
-              <tr key={page.id} className={adminTable.row}>
-                <td className={`${adminTable.td} font-medium text-content-primary`}>{page.title}</td>
-                <td className={`${adminTable.mono} text-content-secondary`}>/content/{page.slug}</td>
-                <td className={adminTable.td}>{templateName}</td>
-                <td className={adminTable.td}>
-                  <StatusBadge status={page.status} />
-                  {page.status === "published" && page.publishAt && page.publishAt > new Date() && (
-                    <span className="ml-2 text-xs text-content-secondary">Scheduled</span>
-                  )}
-                  {page.status === "published" && page.unpublishAt && page.unpublishAt <= new Date() && (
-                    <span className="ml-2 text-xs text-content-secondary">Ended</span>
-                  )}
-                </td>
-                <td className={`${adminTable.td} text-content-secondary`}>
-                  {new Date(page.updatedAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}
-                </td>
-                <td className={`${adminTable.td} text-right`}>
-                  <div className="flex justify-end gap-2">
-                    <Link
-                      href={`/admin/content/${page.id}`}
-                      className={adminButton("secondary", "sm")}
-                      aria-label={`Edit ${page.title}`}
-                    >
-                      Edit
-                    </Link>
-                    <PageActions id={page.id} title={page.title} />
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {rows.length === 0 && (
-          <EmptyTableState
-            title={allRows.length === 0 ? "No content pages yet" : "No pages match your filter"}
-            description={allRows.length === 0 ? "Create your first page from a template to get started." : "Try a different search or status."}
-          />
+      <section className="space-y-3">
+        <AdminSectionHeading>Your pages</AdminSectionHeading>
+        <div className={`${adminCard} p-4`}>
+          <NewPageForm />
+        </div>
+
+        {all.length > 0 && (
+          <form method="get" className="flex flex-wrap items-end gap-3">
+            <label className={`${adminLabel} block`}>
+              Search name or address
+              <input name="q" defaultValue={q} className={`${adminInput} mt-1.5`} />
+            </label>
+            <label className={`${adminLabel} block`}>
+              Status
+              <select name="status" defaultValue={status} className={`${adminInput} mt-1.5`}>
+                <option value="">All</option>
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+              </select>
+            </label>
+            <button type="submit" className={adminButton("secondary")}>
+              Apply
+            </button>
+          </form>
         )}
-      </div>
+
+        {rows.length === 0 ? (
+          <p className="text-sm text-content-secondary">{all.length === 0 ? "No pages yet. Create your first one above." : "No pages match."}</p>
+        ) : (
+          <ul className={`${adminCard} divide-y divide-line-subtle`}>
+            {rows.map(({ page, templateSlug }) => (
+              <li key={page.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
+                <div className="min-w-0">
+                  <p className="font-semibold text-content-primary">{page.title}</p>
+                  <p className="flex flex-wrap items-center gap-2 text-xs text-content-secondary">
+                    {PAGE_KINDS[kindOf(templateSlug, page.data as Record<string, unknown>)].label}
+                    <span className="font-mono">/content/{page.slug}</span>
+                    <StatusBadge status={page.status} />
+                    {page.status === "published" && page.publishAt && page.publishAt > now && <span>Scheduled</span>}
+                    {page.status === "published" && page.unpublishAt && page.unpublishAt <= now && <span>Ended</span>}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Link href={`/admin/design/content/${page.id}`} className={adminButton("primary", "sm")} aria-label={`Edit ${page.title}`}>
+                    Edit
+                  </Link>
+                  <PageActions id={page.id} title={page.title} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }
-
-export const metadata: Metadata = {
-  title: "Admin Content",
-};

@@ -4,7 +4,7 @@ export const ADMIN_SECTIONS = [
   { label: "Leads", href: "/admin/leads", action: "Review registrations", permission: "leads:read" },
   { label: "Subscriptions", href: "/admin/subscriptions", action: "Manage subscriptions", permission: "subscriptions:manage" },
   { label: "Payments", href: "/admin/payments", action: "View payments", permission: "payments:read" },
-  { label: "Content", href: "/admin/content", action: "Manage website content", permission: "content:write" },
+  { label: "Website", href: "/admin/content", action: "Edit pages and design", permission: "content:write" },
   { label: "Staff", href: "/admin/staff", action: "Manage staff roles", permission: "staff:manage" },
   { label: "Audit log", href: "/admin/audit-log", action: null, permission: "audit:read" },
 ] as const;
