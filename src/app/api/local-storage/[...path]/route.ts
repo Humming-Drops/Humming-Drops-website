@@ -24,8 +24,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
 
   try {
     const data = await readFile(resolved);
+    const image = /-(jpg|png|webp)$/.exec(resolved)?.[1];
     return new NextResponse(data, {
-      headers: { "Content-Type": "application/octet-stream" },
+      headers: { "Content-Type": image ? `image/${image === "jpg" ? "jpeg" : image}` : "application/octet-stream" },
     });
   } catch {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
