@@ -10,9 +10,9 @@
     /* ==========================================================================
        Design Tokens - Radiant & Fresh Morning Wellness Palette
        ========================================================================== */
-    --primary: #144518;        /* logo forest green */
+    --primary: rgb(var(--c-primary, 20 69 24));        /* logo forest green */
     --primary-bright: #2E7301; /* logo leaf green */
-    --bg: #F4F3EA;             /* warm tinted canvas */
+    --bg: rgb(var(--c-background, 244 243 234));       /* warm tinted canvas */
     --mint: #EAE9DC;           /* quiet bands */
     --citrus: #F59E0B;         /* warm golden citrus accent */
     --berry: #F43F5E;          /* fresh raspberry pop */

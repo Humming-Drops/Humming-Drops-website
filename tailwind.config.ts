@@ -18,14 +18,15 @@ const config: Config = {
           500: "#447a37",
           600: "#2e6325",
           700: "#1f5420",
-          800: "#144518",
+          800: "rgb(var(--c-primary, 20 69 24) / <alpha-value>)",
           900: "#103813",
-          950: "#0a240c",
+          950: "rgb(var(--c-dark, 10 36 12) / <alpha-value>)",
         },
-        papaya: { DEFAULT: "#144518", hover: "#0B2E0F", soft: "#E1ECD8" }, // primary action colour
-        lime: { DEFAULT: "#DDF25B", hover: "#CFE644" }, // the one bright accent, on dark only
-        sage: "#DBE5D5",
-        paper: { DEFAULT: "#F4F3EA", deep: "#EAE9DC" },
+        // The --c-* variables are set only when staff change the theme; the fallbacks are the original colours.
+        papaya: { DEFAULT: "rgb(var(--c-primary, 20 69 24) / <alpha-value>)", hover: "rgb(var(--c-primary-hover, 11 46 15) / <alpha-value>)", soft: "#E1ECD8" }, // primary action colour
+        lime: { DEFAULT: "rgb(var(--c-accent, 221 242 91) / <alpha-value>)", hover: "rgb(var(--c-accent-hover, 207 230 68) / <alpha-value>)" }, // the one bright accent, on dark only
+        sage: "rgb(var(--c-tint, 219 229 213) / <alpha-value>)",
+        paper: { DEFAULT: "rgb(var(--c-background, 244 243 234) / <alpha-value>)", deep: "#EAE9DC" },
         rule: "#DAD9C9",
 
         /* ======================================================================
@@ -97,8 +98,8 @@ const config: Config = {
         },
         sun: "#FFD84D",
         aqua: "#2BB3B1",
-        ink: "#1E2B24",
-        body: "#4A5A52",
+        ink: "rgb(var(--c-ink, 30 43 36) / <alpha-value>)",
+        body: "rgb(var(--c-body, 74 90 82) / <alpha-value>)",
 
         /* Semantic Color Tokens (Mapped to Active Theme CSS Variables) */
         canvas: "var(--bg-canvas)",

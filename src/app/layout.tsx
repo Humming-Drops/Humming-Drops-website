@@ -3,6 +3,9 @@ import { Instrument_Sans, Inter } from "next/font/google";
 import { BrandThemeProvider } from "@/components/theme/brand-provider";
 import { AuthProvider } from "@/lib/auth/client";
 import { AppShell } from "@/components/layout/app-shell";
+import { SiteThemeProvider } from "@/components/theme/site-theme";
+import { themeCss } from "@/lib/theme";
+import { getTheme } from "@/lib/theme-storage";
 import "./globals.css";
 
 const inter = Inter({
@@ -54,19 +57,25 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const theme = await getTheme();
+  const css = themeCss(theme);
+
   return (
     <html lang="en" data-theme="humming" className={`${inter.variable} ${display.variable}`}>
       <body className="min-h-screen bg-canvas text-content-primary antialiased transition-brand">
-        <AuthProvider>
-          <BrandThemeProvider>
-            <AppShell>{children}</AppShell>
-          </BrandThemeProvider>
-        </AuthProvider>
+        {css && <style>{css}</style>}
+        <SiteThemeProvider theme={theme}>
+          <AuthProvider>
+            <BrandThemeProvider>
+              <AppShell>{children}</AppShell>
+            </BrandThemeProvider>
+          </AuthProvider>
+        </SiteThemeProvider>
       </body>
     </html>
   );

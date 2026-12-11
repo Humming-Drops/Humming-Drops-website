@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useSiteTheme } from "@/components/theme/site-theme";
 import { SHARED_FOOTER_CONFIG } from "@/types/navigation";
 import { PolicyLink } from "@/components/layout/policy-link";
 import { CookieSettingsButton } from "@/components/layout/cookie-banner";
@@ -9,11 +12,12 @@ const linkClass =
 /** One slim line: copyright, contact, policies. */
 export function Footer() {
   const { phone, email } = SHARED_FOOTER_CONFIG;
+  const { footerName } = useSiteTheme();
 
   return (
     <footer className="mt-auto bg-emerald-950 text-[13px] text-emerald-50">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-x-6 px-5 py-2 sm:px-8 md:flex-row md:justify-between">
-        <p className="py-1">© {new Date().getFullYear()} Humming Drops</p>
+        <p className="py-1">© {new Date().getFullYear()} {footerName}</p>
         <nav aria-label="Footer Navigation" className="flex flex-wrap justify-center gap-x-5">
           <a href={`tel:+91${phone}`} className={linkClass}>
             +91 {phone}

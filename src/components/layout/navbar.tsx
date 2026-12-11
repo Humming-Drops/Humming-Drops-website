@@ -10,6 +10,8 @@ import { HUMMING_DROPS_NAV, MEDCITY_SMILES_NAV } from "@/types/navigation";
 import { handleSamePageHashClick } from "@/lib/scroll-navigation";
 import { useAuth } from "@/lib/auth/client";
 import { UserNav } from "@/components/layout/user-nav";
+import { useSiteTheme } from "@/components/theme/site-theme";
+import { Pic } from "@/components/builder/media";
 import { cn } from "@/lib/utils";
 
 const focusRing = "rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary";
@@ -20,7 +22,8 @@ export function Navbar() {
   const pathname = usePathname();
   const menu = useRef<HTMLDialogElement>(null);
   const medcity = theme === "medcity";
-  const nav = medcity ? MEDCITY_SMILES_NAV : HUMMING_DROPS_NAV;
+  const site = useSiteTheme();
+  const nav = medcity ? MEDCITY_SMILES_NAV : { ...HUMMING_DROPS_NAV, navItems: site.menu };
 
   // No "Subscribe" prompt for someone who already has a pending or active subscription.
   const hideCta = Boolean(isSignedIn && user?.hasOpenSubscription && /subscribe/i.test(nav.primaryCTA.label));
@@ -44,7 +47,9 @@ export function Navbar() {
       {medcity ? (
         <Image src="/images/medcity-smiles-logo.png" alt="MedCity Smiles" width={132} height={64} className="h-14 w-auto object-contain" priority />
       ) : (
-        <Image src="/images/humming-drops-wordmark.png" alt="Humming Drops" width={441} height={240} sizes="120px" className="h-12 w-auto sm:h-14" priority />
+        <span className="relative block h-12 w-[88px] sm:h-14 sm:w-[103px]">
+          <Pic src={site.logo} alt={site.footerName} sizes="120px" className="object-contain" priority />
+        </span>
       )}
     </Link>
   );
@@ -67,7 +72,7 @@ export function Navbar() {
 
   const cta = !hideCta && (
     <Link href={nav.primaryCTA.href} onClick={closeMenu} className={cn("btn-papaya !min-h-[44px] !px-5", !isLoaded && "invisible")}>
-      {medcity ? "Join us" : "Subscribe"}
+      {medcity ? "Join us" : site.buttonLabel}
     </Link>
   );
 
