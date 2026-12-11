@@ -1,3 +1,5 @@
+import { layoutError } from "./layout";
+
 /**
  * Template-driven CMS field validation.
  *
@@ -13,7 +15,8 @@ export type ContentFieldType =
   | "image_url"
   | "number"
   | "boolean"
-  | "blocks";
+  | "blocks"
+  | "layout";
 
 export const BLOCK_TYPES = ["heading", "text", "image", "button", "quote", "question"] as const;
 export type BlockType = (typeof BLOCK_TYPES)[number];
@@ -124,6 +127,11 @@ export function validateContentData(
           });
         }
         break;
+      case "layout": {
+        const problem = layoutError(value);
+        if (problem) errors.push({ field: field.key, message: problem });
+        break;
+      }
       case "blocks": {
         if (!Array.isArray(value) || value.length > MAX_BLOCKS) {
           errors.push({ field: field.key, message: `Use up to ${MAX_BLOCKS} blocks.` });

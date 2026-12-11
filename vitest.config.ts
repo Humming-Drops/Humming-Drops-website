@@ -2,6 +2,8 @@ import { defineConfig } from "vitest/config";
 import path from "path";
 
 export default defineConfig({
+  // Same JSX transform as Next.js, so tests can load components.
+  esbuild: { jsx: "automatic" },
   test: {
     environment: "node",
     // First imports can take several seconds on a low-memory machine.
