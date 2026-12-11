@@ -33,6 +33,9 @@ export function Footer() {
           <PolicyLink slug="privacy" className={linkClass}>
             Privacy
           </PolicyLink>
+          <Link href="/journal" className={linkClass}>
+            Journal
+          </Link>
           <PolicyLink slug="cookies" className={linkClass}>
             Cookies
           </PolicyLink>
