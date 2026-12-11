@@ -4,6 +4,7 @@ import { Plus } from "lucide-react";
 import { hasPermission } from "@/lib/auth/server";
 import { listContentPages } from "@/lib/content-storage";
 import { EmptyTableState, StatusBadge } from "@/components/admin/status-badge";
+import { PageActions } from "@/components/content/page-actions";
 import {
   AdminPageHeader,
   adminButton,
@@ -41,13 +42,17 @@ export default async function AdminContentPage({
   return (
     <div className="space-y-6">
       <AdminPageHeader
-        eyebrow="Template-driven CMS"
         title="Website content"
         actions={
-          <Link href="/admin/content/new" className={adminButton("primary")}>
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            New page
-          </Link>
+          <>
+            <Link href="/admin/content/site-text" className={adminButton("secondary")}>
+              Edit home page text
+            </Link>
+            <Link href="/admin/content/new" className={adminButton("primary")}>
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              New page
+            </Link>
+          </>
         }
       />
 
@@ -96,18 +101,27 @@ export default async function AdminContentPage({
                 <td className={adminTable.td}>{templateName}</td>
                 <td className={adminTable.td}>
                   <StatusBadge status={page.status} />
+                  {page.status === "published" && page.publishAt && page.publishAt > new Date() && (
+                    <span className="ml-2 text-xs text-content-secondary">Scheduled</span>
+                  )}
+                  {page.status === "published" && page.unpublishAt && page.unpublishAt <= new Date() && (
+                    <span className="ml-2 text-xs text-content-secondary">Ended</span>
+                  )}
                 </td>
                 <td className={`${adminTable.td} text-content-secondary`}>
                   {new Date(page.updatedAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}
                 </td>
                 <td className={`${adminTable.td} text-right`}>
-                  <Link
-                    href={`/admin/content/${page.id}`}
-                    className={adminButton("secondary", "sm")}
-                    aria-label={`Edit ${page.title}`}
-                  >
-                    Edit
-                  </Link>
+                  <div className="flex justify-end gap-2">
+                    <Link
+                      href={`/admin/content/${page.id}`}
+                      className={adminButton("secondary", "sm")}
+                      aria-label={`Edit ${page.title}`}
+                    >
+                      Edit
+                    </Link>
+                    <PageActions id={page.id} title={page.title} />
+                  </div>
                 </td>
               </tr>
             ))}

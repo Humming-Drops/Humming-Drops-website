@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ContentFieldEditor } from "@/components/content/content-field-editor";
 import { PreviewPanel } from "@/components/content/preview-panel";
+import { SchedulePanel } from "@/components/content/schedule-panel";
 import type { ContentTemplateSchema } from "@/lib/content-validation";
 import { StatusBadge } from "@/components/admin/status-badge";
 import {
@@ -25,6 +26,8 @@ interface PageState {
   title: string;
   status: "draft" | "published" | "archived";
   data: Record<string, unknown>;
+  publishAt?: string | null;
+  unpublishAt?: string | null;
 }
 
 interface TemplateState {
@@ -38,6 +41,7 @@ interface AuditLogEntry {
   action: string;
   createdAt: string;
   actorEmail?: string | null;
+  snapshot?: { title?: string; data?: Record<string, unknown> } | null;
 }
 
 export default function EditContentPage() {
@@ -304,15 +308,44 @@ export default function EditContentPage() {
         </div>
       )}
 
+      <SchedulePanel
+        pageId={page.id}
+        publishAt={page.publishAt ?? null}
+        unpublishAt={page.unpublishAt ?? null}
+        onSaved={(updated) => {
+          setPage((prev) => (prev ? { ...prev, ...updated } : prev));
+          void refreshAuditLogs();
+        }}
+      />
+
       <div className={`${adminCard} p-4 sm:p-5`}>
-        <AdminSectionHeading>Audit trail</AdminSectionHeading>
+        <AdminSectionHeading>History</AdminSectionHeading>
+        <p className="mt-1 text-xs text-content-secondary">
+          Restore brings an earlier version into the editor. Nothing changes until you save.
+        </p>
         {auditLogs.length === 0 ? (
           <p className="mt-2 text-xs text-content-secondary">No changes recorded yet.</p>
         ) : (
-          <ul className="mt-2 space-y-1 text-xs text-content-secondary">
+          <ul className="mt-2 text-xs text-content-secondary">
             {auditLogs.map((log) => (
-              <li key={log.id}>
-                {log.action} by {log.actorEmail ?? "system"} — {new Date(log.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}
+              <li key={log.id} className="flex flex-wrap items-center justify-between gap-2 border-t border-line-subtle py-2">
+                <span>
+                  {log.action} by {log.actorEmail ?? "system"}, {new Date(log.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}
+                </span>
+                {log.snapshot?.data && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTitle(log.snapshot?.title ?? title);
+                      setData(log.snapshot?.data ?? {});
+                      setMode("edit");
+                      setNotice("Earlier version loaded. Check it, then save to keep it.");
+                    }}
+                    className={adminButton("secondary", "sm")}
+                  >
+                    Restore
+                  </button>
+                )}
               </li>
             ))}
           </ul>
