@@ -56,9 +56,9 @@ export function CookieBanner() {
   return (
     <section
       aria-labelledby="cookie-heading"
-      className="fixed inset-x-3 bottom-3 z-50 max-h-[80dvh] overflow-y-auto rounded-3xl border border-rule bg-white p-6 shadow-floating sm:left-auto sm:right-5 sm:bottom-5 sm:w-[22rem]"
+      className="fixed inset-x-3 bottom-3 z-50 max-h-[80dvh] overflow-y-auto rounded-3xl border border-rule bg-white p-4 shadow-floating sm:p-6 sm:left-auto sm:right-5 sm:bottom-5 sm:w-[22rem]"
     >
-      <h2 id="cookie-heading" className="font-display text-xl text-ink">
+      <h2 id="cookie-heading" className="font-display text-lg text-ink sm:text-xl">
         Cookie preferences
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-body">
@@ -89,7 +89,7 @@ export function CookieBanner() {
         </fieldset>
       )}
 
-      <div className="mt-5 space-y-2">
+      <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-5 sm:grid-cols-1">
         <button type="button" onClick={() => save(true)} className={`${button} bg-emerald-800 text-white hover:bg-emerald-900`}>
           Accept all
         </button>
@@ -99,7 +99,7 @@ export function CookieBanner() {
         <button
           type="button"
           onClick={() => (manage ? save(analytics) : setManage(true))}
-          className={`${button} border border-emerald-800/40 text-emerald-800 hover:border-emerald-800`}
+          className={`${button} col-span-2 border border-emerald-800/40 text-emerald-800 hover:border-emerald-800 sm:col-span-1`}
         >
           {manage ? "Save my choice" : "Manage"}
         </button>
