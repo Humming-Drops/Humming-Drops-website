@@ -4,12 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ContentFieldEditor } from "@/components/content/content-field-editor";
+import { PreviewPanel } from "@/components/content/preview-panel";
+import { SAMPLE_CONTENT } from "@/lib/content-templates";
 import { isValidContentSlug, validateContentData, type ContentTemplateSchema } from "@/lib/content-validation";
 import {
   AdminLoadingState,
   AdminNotice,
   AdminPageHeader,
   adminButton,
+  adminCard,
   adminErrorText,
   adminHelpText,
   adminInput,
@@ -67,6 +70,19 @@ export default function NewContentPage() {
   }, []);
 
   const selectedTemplate = templates?.find((t) => t.id === templateId) ?? null;
+  const sample = selectedTemplate ? SAMPLE_CONTENT[selectedTemplate.slug] : undefined;
+  const hasContent = Object.values(data).some((v) => typeof v === "string" && v.trim() !== "");
+  // Before anything is typed, preview the sample so staff can see what the template looks like.
+  const previewData = hasContent ? data : (sample ?? {});
+
+  const chooseTemplate = (id: string) => {
+    const next = templates?.find((t) => t.id === id);
+    setTemplateId(id);
+    // Keep values for fields the new template also has (e.g. Body).
+    const keep = new Set(next?.schema.fields.map((f) => f.key) ?? []);
+    setData((prev) => Object.fromEntries(Object.entries(prev).filter(([k]) => keep.has(k))));
+    setFieldErrors({});
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -141,40 +157,58 @@ export default function NewContentPage() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-2xl space-y-6">
-      <AdminPageHeader eyebrow="Template-driven CMS" title="New page" />
+    <div className="space-y-6">
+      <AdminPageHeader
+        title="New page"
+        description={<p>Pick a template, fill it in and watch the preview. Nothing is public until you publish.</p>}
+      />
+
+      <fieldset>
+        <legend className={adminLabel}>Template</legend>
+        <div className="mt-2 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {templates.map((t) => (
+            <label
+              key={t.id}
+              className={`${adminCard} cursor-pointer p-4 transition-colors focus-within:ring-2 focus-within:ring-brand-primary ${
+                t.id === templateId ? "!border-brand-primary ring-1 ring-brand-primary" : "hover:border-brand-primary/50"
+              }`}
+            >
+              <input
+                type="radio"
+                name="template"
+                value={t.id}
+                checked={t.id === templateId}
+                onChange={() => chooseTemplate(t.id)}
+                className="sr-only"
+              />
+              <span className="block font-semibold text-content-primary">{t.name}</span>
+              <span className="mt-1 block text-xs text-content-secondary">{t.description}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="grid items-start gap-6 xl:grid-cols-2">
+    <form onSubmit={handleSubmit} noValidate className="space-y-6">
+      {sample && (
+        <button
+          type="button"
+          onClick={() => {
+            setData(sample);
+            setFieldErrors({});
+          }}
+          disabled={hasContent}
+          className={adminButton("secondary")}
+        >
+          Start from sample text
+        </button>
+      )}
 
       {formError && (
         <div ref={formErrorRef}>
           <AdminNotice tone="error">{formError}</AdminNotice>
         </div>
       )}
-
-      <div className="space-y-1.5">
-        <label htmlFor="content-template" className={adminLabel}>
-          Template
-        </label>
-        <select
-          id="content-template"
-          value={templateId}
-          onChange={(e) => {
-            const next = templates.find((t) => t.id === e.target.value);
-            setTemplateId(e.target.value);
-            // Keep values for fields the new template also has (e.g. Body).
-            const keep = new Set(next?.schema.fields.map((f) => f.key) ?? []);
-            setData((prev) => Object.fromEntries(Object.entries(prev).filter(([k]) => keep.has(k))));
-            setFieldErrors({});
-          }}
-          className={adminInput}
-        >
-          {templates.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.name}
-            </option>
-          ))}
-        </select>
-        {selectedTemplate && <p className={adminHelpText}>{selectedTemplate.description}</p>}
-      </div>
 
       <div className="space-y-1.5">
         <label htmlFor="content-title" className={adminLabel}>
@@ -271,6 +305,17 @@ export default function NewContentPage() {
         )}
       </div>
     </form>
+
+        {selectedTemplate && (
+          <div className="xl:sticky xl:top-4">
+            <PreviewPanel templateSlug={selectedTemplate.slug} data={previewData} />
+            {!hasContent && (
+              <p className={`${adminHelpText} mt-2`}>Showing sample text. Words in [brackets] are for you to replace.</p>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 

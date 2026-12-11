@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ContentFieldEditor } from "@/components/content/content-field-editor";
-import { ContentRenderer } from "@/components/content/content-renderer";
+import { PreviewPanel } from "@/components/content/preview-panel";
 import type { ContentTemplateSchema } from "@/lib/content-validation";
 import { StatusBadge } from "@/components/admin/status-badge";
 import {
@@ -238,9 +238,7 @@ export default function EditContentPage() {
       </div>
 
       {mode === "preview" ? (
-        <div className="rounded-2xl border border-line-subtle bg-canvas p-4 sm:p-6">
-          <ContentRenderer templateSlug={template.slug} data={data} />
-        </div>
+        <PreviewPanel templateSlug={template.slug} data={data} />
       ) : (
         <div className="space-y-5">
           <div className="space-y-1.5">
