@@ -107,6 +107,8 @@ export function ContentPageEditor(props: {
       initial={props.initial}
       backHref="/admin/content"
       viewHref={live ? `/content/${slug}` : undefined}
+      previewHref={`/preview/content/${id}`}
+      draftKey={`page:${id}`}
       canPublish={canPublish}
       // A live page has no separate draft: saving it changes what visitors see.
       canSaveDraft={!live}

@@ -31,6 +31,8 @@ export function SitePageEditor({ page, initial, canPublish }: { page: SitePageId
       initial={initial}
       backHref="/admin/content"
       viewHref={SITE_PAGES[page].path}
+      previewHref={`/preview/${page}`}
+      draftKey={`site:${page}`}
       theme={page === "medcity-smiles" ? "medcity" : undefined}
       canPublish={canPublish}
       onSave={async (layout, publish) => {
