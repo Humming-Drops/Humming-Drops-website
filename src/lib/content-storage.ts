@@ -1,6 +1,6 @@
 import { and, desc, eq, gt, inArray, isNull, lte, or, sql } from "drizzle-orm";
 import { db, isDatabaseConfigured } from "@/lib/db";
-import { contentAuditLogs, contentPages, contentTemplates, administrativeAuditLogs, users } from "@/lib/db/schema";
+import { contentAuditLogs, contentPages, contentTemplates, administrativeAuditLogs, pageRedirects, users } from "@/lib/db/schema";
 import {
   isContentTemplateSchema,
   isValidContentSlug,
@@ -75,6 +75,9 @@ const DEFAULT_CONTENT_TEMPLATES = [
         { key: "date", label: "Date", type: "text" as const, required: false, maxLength: 60 },
         { key: "time", label: "Time", type: "text" as const, required: false, maxLength: 60 },
         { key: "place", label: "Place", type: "text" as const, required: false, maxLength: 120 },
+        { key: "seoTitle", label: "Search title", type: "text" as const, required: false, maxLength: 70 },
+        { key: "seoDescription", label: "Search description", type: "text" as const, required: false, maxLength: 160 },
+        { key: "seoImage", label: "Share picture", type: "text" as const, required: false, maxLength: 500 },
       ],
     },
   },
@@ -252,8 +255,28 @@ export async function createContentPage(params: {
   return created;
 }
 
+/** Where an old web address now points, if the page was renamed. */
+export async function getRedirectTarget(slug: string): Promise<string | null> {
+  if (!isDatabaseConfigured()) return null;
+  const [row] = await db.select({ to: pageRedirects.toSlug }).from(pageRedirects).where(eq(pageRedirects.fromSlug, slug)).limit(1);
+  return row?.to ?? null;
+}
+
+/** An editor without publish rights asks for a publisher to check the page. */
+export async function requestPageReview(id: string, actorUserId: string) {
+  const [updated] = await db
+    .update(contentPages)
+    .set({ reviewRequestedAt: new Date(), reviewRequestedByUserId: actorUserId })
+    .where(eq(contentPages.id, id))
+    .returning();
+  if (!updated) throw new Error("Content page not found.");
+  await recordAudit(id, actorUserId, "review_requested", { title: updated.title, slug: updated.slug });
+  return updated;
+}
+
 export async function updateContentPageDraft(params: {
   id: string;
+  slug?: string;
   title: string;
   data: Record<string, unknown>;
   actorUserId: string;
@@ -279,12 +302,32 @@ export async function updateContentPageDraft(params: {
     throw new ContentValidationFailure(errors);
   }
 
+  const newSlug = params.slug?.trim();
+  const renamed = Boolean(newSlug) && newSlug !== existing.page.slug;
+  if (renamed) {
+    if (!isValidContentSlug(newSlug!)) {
+      throw new ContentValidationFailure([{ field: "slug", message: "The web address needs 3-80 lowercase letters, numbers or hyphens." }]);
+    }
+    const [taken] = await db.select({ id: contentPages.id }).from(contentPages).where(eq(contentPages.slug, newSlug!)).limit(1);
+    if (taken) throw new ContentValidationFailure([{ field: "slug", message: "That web address is already used by another page." }]);
+  }
+
   const [updated] = await db
     .update(contentPages)
-    .set({ templateId, title: params.title.trim(), data: params.data, updatedAt: new Date() })
+    .set({ templateId, ...(renamed ? { slug: newSlug! } : {}), title: params.title.trim(), data: params.data, updatedAt: new Date() })
     .where(eq(contentPages.id, params.id))
     .returning();
   if (!updated) throw new Error("Content page not found.");
+
+  if (renamed) {
+    // Old links keep working: the old address, and any earlier ones, now lead to the new one.
+    await db.delete(pageRedirects).where(eq(pageRedirects.fromSlug, newSlug!));
+    await db.update(pageRedirects).set({ toSlug: newSlug! }).where(eq(pageRedirects.toSlug, existing.page.slug));
+    await db
+      .insert(pageRedirects)
+      .values({ fromSlug: existing.page.slug, toSlug: newSlug! })
+      .onConflictDoUpdate({ target: pageRedirects.fromSlug, set: { toSlug: newSlug! } });
+  }
 
   await recordAudit(updated.id, params.actorUserId, "updated", { title: updated.title, slug: updated.slug, data: updated.data });
   return updated;
@@ -302,6 +345,8 @@ export async function publishContentPage(id: string, actorUserId: string) {
       status: "published",
       publishedAt: new Date(),
       publishedByUserId: actorUserId,
+      reviewRequestedAt: null,
+      reviewRequestedByUserId: null,
       updatedAt: new Date(),
     })
     .where(eq(contentPages.id, id))
@@ -371,6 +416,8 @@ export async function duplicateContentPage(id: string, actorUserId: string) {
 export async function deleteContentPage(id: string, actorUserId: string) {
   const [deleted] = await db.delete(contentPages).where(eq(contentPages.id, id)).returning();
   if (!deleted) throw new Error("Content page not found.");
+  // Old addresses that led to this page lead nowhere now.
+  await db.delete(pageRedirects).where(or(eq(pageRedirects.toSlug, deleted.slug), eq(pageRedirects.fromSlug, deleted.slug)));
   // The page's own history goes with it; the admin audit log keeps what was removed.
   await db.insert(administrativeAuditLogs).values({
     actorUserId,

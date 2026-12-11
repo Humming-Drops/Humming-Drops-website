@@ -34,11 +34,16 @@ export default async function WebsitePage({ searchParams }: { searchParams: Prom
         title="Website"
         description={<p>Drag, drop and edit your website. Nothing changes for visitors until you publish.</p>}
         actions={
-          canPublish ? (
-            <Link href="/admin/design/theme" className={adminButton("secondary")}>
-              Theme: colours, logo, menu
+          <div className="flex flex-wrap gap-2">
+            <Link href="/admin/media" className={adminButton("secondary")}>
+              Pictures
             </Link>
-          ) : null
+            {canPublish && (
+              <Link href="/admin/design/theme" className={adminButton("secondary")}>
+                Theme: colours, logo, menu
+              </Link>
+            )}
+          </div>
         }
       />
 
@@ -104,6 +109,7 @@ export default async function WebsitePage({ searchParams }: { searchParams: Prom
                     {PAGE_KINDS[kindOf(templateSlug, page.data as Record<string, unknown>)].label}
                     <span className="font-mono">/content/{page.slug}</span>
                     <StatusBadge status={page.status} />
+                    {page.reviewRequestedAt && page.status !== "published" && <span className="font-semibold text-amber-700">Review requested</span>}
                     {page.status === "published" && page.publishAt && page.publishAt > now && <span>Scheduled</span>}
                     {page.status === "published" && page.unpublishAt && page.unpublishAt <= now && <span>Ended</span>}
                   </p>
