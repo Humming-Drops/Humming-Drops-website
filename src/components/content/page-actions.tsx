@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { AdminDialog } from "@/components/admin/admin-dialog";
 import { adminButton, adminErrorText } from "@/components/admin/admin-ui";
 
-export function PageActions({ id, title }: { id: string; title: string }) {
+export function PageActions({ id, title, afterDelete }: { id: string; title: string; afterDelete?: string }) {
   const router = useRouter();
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -33,7 +33,7 @@ export function PageActions({ id, title }: { id: string; title: string }) {
         className={adminButton("secondary", "sm")}
         onClick={async () => {
           const json = await call(`/api/admin/content/${id}/duplicate`, "POST");
-          if (json) router.push(`/admin/content/${json.page.id}`);
+          if (json) router.push(`/admin/design/content/${json.page.id}`);
         }}
       >
         Duplicate
@@ -59,7 +59,8 @@ export function PageActions({ id, title }: { id: string; title: string }) {
               onClick={async () => {
                 if (await call(`/api/admin/content/${id}`, "DELETE")) {
                   setConfirming(false);
-                  router.refresh();
+                  if (afterDelete) window.location.assign(afterDelete);
+                  else router.refresh();
                 }
               }}
             >
