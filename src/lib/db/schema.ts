@@ -576,6 +576,18 @@ export const siteSettings = pgTable("site_settings", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/** Follow-up progress and notes for a registration. */
+export const leadFollowUps = pgTable("lead_follow_ups", {
+  subscriptionId: uuid("subscription_id")
+    .primaryKey()
+    .references(() => userSubscriptions.id, { onDelete: "cascade" }),
+  status: text("status").notNull().default("new"),
+  notes: text("notes").notNull().default(""),
+  contactedAt: timestamp("contacted_at", { withTimezone: true }),
+  updatedByUserId: uuid("updated_by_user_id").references(() => users.id, { onDelete: "set null" }),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 /** Old web addresses of pages that were renamed, so existing links keep working. */
 export const pageRedirects = pgTable("page_redirects", {
   fromSlug: text("from_slug").primaryKey(),
