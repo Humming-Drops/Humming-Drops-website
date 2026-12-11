@@ -18,6 +18,8 @@ interface LegalDocumentProps {
   intro?: React.ReactNode;
   sections: LegalSection[];
   supportText?: string;
+  /** Inside a pop-up the dialog supplies the title and there is no page to go back to. */
+  inDialog?: boolean;
 }
 
 const linkClass =
@@ -28,11 +30,38 @@ export const legalInlineLinkClass =
   "font-semibold text-brand-primary underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary";
 
 /** Shared layout for client-supplied legal pages (terms, refund & pause policy). */
-export function LegalDocument({ title, intro, sections, supportText }: LegalDocumentProps) {
+export function LegalDocument({ title, intro, sections, supportText, inDialog = false }: LegalDocumentProps) {
+  if (inDialog) {
+    return (
+      <div className="space-y-6 text-[15px] leading-relaxed">
+        {intro && <p>{intro}</p>}
+        {sections.map((s) => (
+          <section key={s.id}>
+            <h2 className="font-display text-lg text-ink">{s.title}</h2>
+            {s.intro && <p className="mt-2">{s.intro}</p>}
+            {s.points && s.points.length > 0 && (
+              <ul className="mt-2 list-disc space-y-1.5 pl-5">
+                {s.points.map((p, i) => (
+                  <li key={i}>{p}</li>
+                ))}
+              </ul>
+            )}
+            {s.outro && <p className="mt-2">{s.outro}</p>}
+          </section>
+        ))}
+        {supportText && (
+          <p>
+            {supportText} WhatsApp or call {OFFICIAL_CONTACT.phone}, or email {OFFICIAL_CONTACT.email}.
+          </p>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="bg-canvas border-b border-line-subtle">
       <article className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-        <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-content-primary tracking-tight">
+        <h1 className="font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] text-content-primary">
           {title}
         </h1>
         {intro && <p className="mt-5 text-base sm:text-lg text-content-secondary leading-relaxed">{intro}</p>}
@@ -56,7 +85,7 @@ export function LegalDocument({ title, intro, sections, supportText }: LegalDocu
           ))}
         </div>
 
-        <section aria-labelledby="support-heading" className="mt-10 rounded-3xl bg-surface border border-line-subtle p-6 sm:p-7">
+        <section aria-labelledby="support-heading" className="mt-12 rounded-3xl bg-sage p-6 sm:p-8">
           <h2 id="support-heading" className="font-display text-lg font-bold text-content-primary">
             Contact customer support
           </h2>

@@ -1,112 +1,75 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Soup, Brain, HeartPulse } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { PhotoHero } from "@/components/layout/photo-hero";
+import { Cooking } from "@/components/sections/cooking";
+import { Audiences } from "@/components/sections/audiences";
 import { OFFICIAL_CONTACT } from "@/lib/checkout-config";
 
 export const metadata: Metadata = {
-  title: "About Us | Our Vision",
+  title: "About Us",
   description:
-    "Humming Drops is a Bangalore daily health partner: freshly prepared breakfast, MedCity Smiles mental wellness and preventive health checkups, with Berrybeats Cafe and MedCity Health Labs.",
+    "Humming Drops is a Bangalore breakfast subscription, cooked at Berrybeats Cafe, with MedCity Smiles wellbeing and monthly health checks.",
 };
 
-const MISSION = [
-  {
-    Icon: Soup,
-    title: "Physical nutrition",
-    copy: "Freshly prepared breakfast bowls and oats meals, cooked with olive oil, natural ingredients and mild spices, so eating well becomes the easy choice.",
-  },
-  {
-    Icon: Brain,
-    title: "Mental wellness",
-    copy: "Through MedCity Smiles, we make room for mindfulness, meditation and emotional wellbeing in everyday life.",
-  },
-  {
-    Icon: HeartPulse,
-    title: "Preventive health",
-    copy: "A free monthly checkup of blood sugar, cholesterol and blood pressure, with doctors and clinical nutritionists in our community.",
-  },
+const BELIEFS = [
+  { title: "Nourishing the body", copy: "A breakfast cooked fresh each morning, so eating well is the easy choice." },
+  { title: "Uplifting the mind", copy: "Mindfulness, meditation and emotional wellbeing through MedCity Smiles." },
+  { title: "Building community", copy: "Members, doctors and clinical nutritionists looking out for each other." },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="bg-canvas min-h-[calc(100vh-4rem)] border-b border-line-subtle">
-      <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 space-y-12 sm:space-y-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
-          <div className="md:col-span-7 space-y-4">
-            <Badge variant="brand" size="md">
-              About Humming Drops
-            </Badge>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-content-primary tracking-tight leading-tight">
-              Your daily health partner
-            </h1>
-            <p className="text-base sm:text-lg text-content-secondary leading-relaxed">
-              Humming Drops started in Bangalore with a simple belief: looking after your health should not be a
-              struggle. We began with fresh morning nutrition, and today we are building something bigger: a daily
-              partner for your body, your mind and your long-term health.
+    <div>
+      <PhotoHero
+        compact
+        title="Good mornings, made easy"
+        text="We started in Bangalore because looking after yourself shouldn't be a struggle."
+        image="/images/stock/about-meal.jpg"
+        alt="An open breakfast box with upma, cut fruit, sprouts and oats (illustration)"
+      />
+
+      <section aria-labelledby="story-heading" className="mx-auto max-w-[90rem] px-5 py-24 sm:px-8 lg:py-32">
+        <h2 id="story-heading" className="max-w-4xl font-display text-[clamp(2.25rem,4.6vw,4rem)] leading-[1.04] text-ink">
+          We began with breakfast, then added care for your mind and a monthly health check.
+        </h2>
+        <ul className="mt-16 grid gap-x-8 gap-y-10 md:grid-cols-3">
+          {BELIEFS.map((b) => (
+            <li key={b.title} className="settle border-t border-ink/20 pt-6">
+              <h3 className="font-display text-2xl text-ink">{b.title}</h3>
+              <p className="mt-2 max-w-sm leading-relaxed text-body">{b.copy}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Cooking />
+      <Audiences />
+
+      <section aria-labelledby="kitchen-heading" className="bg-sage">
+        <div className="mx-auto grid max-w-[90rem] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:py-28">
+          <div>
+            <h2 id="kitchen-heading" className="max-w-lg font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] text-ink">
+              Our kitchen and partners
+            </h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-body">
+              Every breakfast is cooked at {OFFICIAL_CONTACT.kitchenLocation}. Health checks and the MedCity Smiles
+              community come from our partner, {OFFICIAL_CONTACT.partners.medCityLabs}.
             </p>
-            <p className="font-display text-lg font-bold text-brand-primary">
-              Nourishing the Body. Uplifting the Mind. Building a Happier Community.
-            </p>
-          </div>
-          <div className="md:col-span-5">
-            <div className="relative aspect-[4/5] max-h-[460px] w-full rounded-3xl overflow-hidden bg-mint">
-              <Image
-                src="/images/stock/about-meal.jpg"
-                alt="A wholesome bowl of greens, grains, chickpeas and vegetables (representative photo)"
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 40vw"
-                className="object-cover"
-              />
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link href="/subscribe" className="btn-papaya !min-h-[52px] !px-8">
+                Choose your plan
+              </Link>
+              <Link href="/contact" className="btn-line !min-h-[52px] !px-8">
+                Talk to us
+              </Link>
             </div>
           </div>
-        </div>
-
-        <div className="space-y-6">
-          <div className="max-w-2xl space-y-3">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-content-primary">Why we exist</h2>
-            <p className="text-sm sm:text-base text-content-secondary leading-relaxed">
-              Busy lives make it hard to eat well consistently, to make time for your mind, and to keep an eye on your
-              health before problems appear. Humming Drops brings all three together in one simple monthly plan.
-            </p>
-          </div>
-          <ul className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {MISSION.map(({ Icon, title, copy }) => (
-              <li key={title} className="p-6 rounded-3xl bg-surface border border-line-subtle space-y-3">
-                <span aria-hidden="true" className="w-11 h-11 rounded-2xl bg-brand-subtle text-brand-primary flex items-center justify-center">
-                  <Icon className="w-5 h-5" />
-                </span>
-                <h3 className="font-display text-lg font-bold text-content-primary">{title}</h3>
-                <p className="text-sm text-content-secondary leading-relaxed">{copy}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-forest-800 via-forest-900 to-emerald-950 text-white space-y-4">
-          <h2 className="font-display text-2xl font-bold">Kitchen base &amp; partners</h2>
-          <p className="text-sm sm:text-base text-emerald-50/90 max-w-2xl leading-relaxed">
-            Every breakfast is prepared fresh each morning at our operational base,{" "}
-            <strong className="text-white">{OFFICIAL_CONTACT.kitchenLocation}</strong>. With{" "}
-            <strong className="text-white">{OFFICIAL_CONTACT.partners.medCityLabs}</strong>, every plan includes free
-            monthly health checkups and MedCity Smiles membership for your mental wellbeing.
-          </p>
-          <div className="pt-2 flex flex-col sm:flex-row gap-3">
-            <Button variant="secondary" size="lg" asChild className="bg-white text-forest-900 hover:bg-emerald-50 border-transparent">
-              <Link href="/subscribe">
-                <span>Choose Your Plan</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button variant="outline" size="lg" asChild className="bg-transparent text-white border-white/50 hover:border-white hover:bg-white/10">
-              <Link href="/medcity-smiles">Explore MedCity Smiles</Link>
-            </Button>
+          <div className="settle relative aspect-[5/4] w-full overflow-hidden rounded-3xl">
+            <Image src="/images/stock/olive-oil.jpg" alt="A glass bottle of olive oil beside fresh olives" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import React from "react";
 import { usePathname } from "next/navigation";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { MobileStickyBar } from "@/components/layout/mobile-sticky-bar";
+import { CookieBanner } from "@/components/layout/cookie-banner";
 import { SmoothScrollManager } from "@/components/layout/smooth-scroll-manager";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -12,14 +12,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isDashboard = pathname?.startsWith("/dashboard");
   // The operations console has its own header; public navbar/footer would only add noise.
   const isAdmin = Boolean(pathname?.startsWith("/admin"));
-  const hideMobileStickyBar = Boolean(
-    pathname?.startsWith("/admin") ||
-    pathname?.startsWith("/dashboard") ||
-    pathname?.startsWith("/onboarding") ||
-    pathname?.startsWith("/subscribe") ||
-    pathname?.startsWith("/login") ||
-    pathname?.startsWith("/register")
-  );
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-content-primary transition-brand">
@@ -49,13 +41,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Shared Footer on Public Routes */}
       {!isDashboard && !isAdmin && <Footer />}
 
-      {/* Mobile-Only Sticky Bottom CTA Bar + spacer so it never covers the last content (spacer sits after the footer, not inside main) */}
-      {!hideMobileStickyBar && (
-        <>
-          <div aria-hidden="true" className="h-24 bg-surface md:hidden" />
-          <MobileStickyBar />
-        </>
-      )}
+      {!isAdmin && <CookieBanner />}
     </div>
   );
 }

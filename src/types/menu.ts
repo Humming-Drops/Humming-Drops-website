@@ -50,7 +50,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       "Wholesome, balanced bowls cooked with olive oil, natural ingredients and mild spices, made fresh each morning.",
     image: {
       src: "/images/stock/menu-breakfast-bowl.jpg",
-      alt: "A wholesome breakfast bowl with grains, legumes and vegetables (representative photo)",
+      alt: "A bowl of quinoa upma with green beans, carrots and sprouts (illustration)",
     },
     items: [
       {
@@ -78,7 +78,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       "Hearty oats meals made with natural ingredients: a comforting, fibre-rich way to start the day without the morning rush.",
     image: {
       src: "/images/stock/menu-oats.jpg",
-      alt: "A bowl of oats topped with nuts and berries (representative photo)",
+      alt: "A bowl of oats topped with banana, pomegranate and almonds (illustration)",
     },
     items: [
       {

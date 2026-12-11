@@ -6,25 +6,24 @@
   :root {
     /* Core Typography Variables */
     --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
 
     /* ==========================================================================
        Design Tokens - Radiant & Fresh Morning Wellness Palette
        ========================================================================== */
-    --primary: #15803D;        /* rich vibrant emerald (WCAG AA >= 4.5:1 on cream) */
-    --primary-bright: #22C55E; /* vibrant fresh leaf green */
-    --bg: #FDFCF7;             /* warm morning paper cream canvas */
-    --mint: #F0FDF4;           /* soft fresh dewy mint container */
+    --primary: #144518;        /* logo forest green */
+    --primary-bright: #2E7301; /* logo leaf green */
+    --bg: #F4F3EA;             /* warm tinted canvas */
+    --mint: #EAE9DC;           /* quiet bands */
     --citrus: #F59E0B;         /* warm golden citrus accent */
     --berry: #F43F5E;          /* fresh raspberry pop */
     --sun: #FBBF24;            /* radiant morning sunshine */
     --aqua: #0EA5E9;           /* serene health & MedCity accent */
-    --ink: #132A1C;            /* deep soft forest heading color */
-    --body: #405347;           /* clean high-contrast body text */
+    --ink: #0E2412;            /* headings */
+    --body: #3D4A3F;           /* body text */
     --radius: 20px;            /* consistent soft-corner border radius */
 
     /* Responsive Section Scroll Offsets (~45px viewport top clearance when smart navbar hides) */
-    --navbar-height: 4rem;
+    --navbar-height: 5rem;
     --scroll-offset-anchor: 2.8125rem;                  /* 45px default fallback */
     --scroll-offset-band-14: calc(2.8125rem - 3.5rem);  /* py-14 (56px) -> 45px to heading */
     --scroll-offset-band-16: calc(2.8125rem - 4rem);    /* py-16 (64px) -> 45px to heading */
@@ -36,13 +35,13 @@
     --bg-surface: #ffffff;
     --bg-surface-raised: #ffffff;
     --bg-muted: var(--mint);
-    --bg-subtle: #F6FEF9;
+    --bg-subtle: #F9F9F6;
 
     /* Brand Identity Tokens */
     --primary-brand: var(--primary);
-    --primary-brand-hover: #144518; /* Official Humming Drops Forest Green on hover */
+    --primary-brand-hover: #0C2E10;
     --primary-brand-subtle: var(--mint);
-    --primary-brand-subtle-hover: #DCFCE7;
+    --primary-brand-subtle-hover: #E9EAE3;
     --primary-brand-text: #144518;  /* AAA contrast forest green on subtle mint */
     --primary-brand-contrast: #ffffff;
 
@@ -54,12 +53,12 @@
     /* Text & Typography Tokens */
     --text-primary: var(--ink);
     --text-secondary: var(--body);
-    --text-muted: #5A7063;     /* WCAG AA >= 4.5:1 muted sage */
+    --text-muted: #566257;     /* WCAG AA on the canvas */
     --text-inverse: #ffffff;
 
     /* Borders & Dividers */
-    --border-subtle: #E2ECE4;
-    --border-strong: #C4E0CA;
+    --border-subtle: #DAD9C9;
+    --border-strong: #C2C1AE;
     --border-interactive: var(--primary);
 
     /* Accessibility Focus Rings */
@@ -348,5 +347,43 @@
     transition-property: background-color, border-color, color, fill, stroke, box-shadow;
     transition-timing-function: var(--ease-smooth);
     transition-duration: var(--duration-normal);
+  }
+}
+
+/* Brand type: the serif carries headings at a calmer weight than the old sans. */
+@layer utilities {
+  .font-display {
+    font-weight: 500 !important;
+    letter-spacing: -0.035em !important;
+  }
+}
+
+@layer components {
+  .btn-lime {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-lime px-8 text-[15px] font-semibold text-emerald-950 transition-colors hover:bg-lime-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-950;
+  }
+  .btn-papaya {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-papaya px-6 text-[15px] font-semibold text-white transition-colors hover:bg-papaya-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-papaya focus-visible:ring-offset-2;
+  }
+  .btn-line {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-emerald-800/40 px-6 text-[15px] font-semibold text-emerald-800 transition-colors hover:border-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-2;
+  }
+  .text-link {
+    @apply inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-emerald-800 underline decoration-emerald-800/30 underline-offset-4 hover:decoration-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800;
+  }
+}
+
+/* Quiet scroll motion: content settles into place. Transform only, so text is always readable. */
+@keyframes settle {
+  from { transform: translateY(32px); }
+  to { transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .settle {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
   }
 }

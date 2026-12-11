@@ -5,16 +5,34 @@ import { OFFICIAL_CONTACT } from "@/lib/checkout-config";
 interface LegalPlaceholderProps {
   title: string;
   topics: string[];
+  inDialog?: boolean;
 }
 
 /**
  * Shared shell for legal pages whose wording must come from the client / legal counsel.
  * No legal text is invented here (CLAUDE.md §2).
  */
-export function LegalPlaceholder({ title, topics }: LegalPlaceholderProps) {
+export function LegalPlaceholder({ title, topics, inDialog = false }: LegalPlaceholderProps) {
+  if (inDialog) {
+    return (
+      <div className="space-y-4 text-[15px] leading-relaxed">
+        <p>
+          Our privacy policy is still being written. For any question about your information, email{" "}
+          {OFFICIAL_CONTACT.email} or call {OFFICIAL_CONTACT.phone}.
+        </p>
+        <p>It will cover:</p>
+        <ul className="list-disc space-y-1.5 pl-5">
+          {topics.map((topic) => (
+            <li key={topic}>{topic}</li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 space-y-6">
-      <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-content-primary tracking-tight">{title}</h1>
+      <h1 className="font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] text-content-primary">{title}</h1>
 
       <div role="note" className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 text-sm text-amber-950 space-y-2">
         <p className="font-bold">PLACEHOLDER — CLIENT CONTENT REQUIRED</p>

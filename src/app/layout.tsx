@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Sans, Inter } from "next/font/google";
 import { BrandThemeProvider } from "@/components/theme/brand-provider";
 import { AuthProvider } from "@/lib/auth/client";
 import { AppShell } from "@/components/layout/app-shell";
@@ -11,7 +11,8 @@ const inter = Inter({
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+// Open, modern grotesque for large, light headlines.
+const display = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
@@ -20,7 +21,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FFFEF8",
+  themeColor: "#F4F3EA",
 };
 
 export const metadata: Metadata = {
@@ -59,7 +60,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="humming" className={`${inter.variable} ${plusJakarta.variable}`}>
+    <html lang="en" data-theme="humming" className={`${inter.variable} ${display.variable}`}>
       <body className="min-h-screen bg-canvas text-content-primary antialiased transition-brand">
         <AuthProvider>
           <BrandThemeProvider>

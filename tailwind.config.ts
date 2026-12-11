@@ -9,6 +9,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        emerald: {
+          50: "#f1f6ec",
+          100: "#e1ecd8",
+          200: "#c6d9b8",
+          300: "#9fbf8d",
+          400: "#6c9a5c",
+          500: "#447a37",
+          600: "#2e6325",
+          700: "#1f5420",
+          800: "#144518",
+          900: "#103813",
+          950: "#0a240c",
+        },
+        papaya: { DEFAULT: "#144518", hover: "#0B2E0F", soft: "#E1ECD8" }, // primary action colour
+        lime: { DEFAULT: "#DDF25B", hover: "#CFE644" }, // the one bright accent, on dark only
+        sage: "#DBE5D5",
+        paper: { DEFAULT: "#F4F3EA", deep: "#EAE9DC" },
+        rule: "#DAD9C9",
+
         /* ======================================================================
            Direct Brand Palettes (Preserved & Refined Foundation)
            ====================================================================== */

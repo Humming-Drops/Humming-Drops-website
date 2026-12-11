@@ -1,61 +1,41 @@
-import React from "react";
-import { ClipboardCheck, Soup, Sprout } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
-/** The client's three-step customer journey (2026-12-03). */
-const JOURNEY_STEPS = [
-  {
-    number: "1",
-    Icon: ClipboardCheck,
-    title: "Choose your subscription",
-    copy: "Pick Standard or Premium and register in a few minutes. Our team confirms your plan and delivery details with you.",
-  },
-  {
-    number: "2",
-    Icon: Soup,
-    title: "Receive freshly prepared, nutritious meals",
-    copy: "Your breakfast is prepared fresh each morning at Berrybeats Cafe and delivered to your door, ready to eat.",
-  },
-  {
-    number: "3",
-    Icon: Sprout,
-    title: "Build healthier daily habits",
-    copy: "Eat well every day, look after your mind with MedCity Smiles, and track your vitals with a free monthly checkup.",
-  },
+const STEPS = [
+  { title: "Choose a plan", copy: "Register in a few minutes. We confirm your details on WhatsApp." },
+  { title: "We cook at dawn", copy: "Your breakfast is made fresh at Berrybeats Cafe." },
+  { title: "It reaches you by 7:30", copy: "Ready to eat, Monday to Saturday." },
 ] as const;
 
 export function MorningJourney() {
   return (
-    <section
-      id="journey"
-      aria-labelledby="journey-heading"
-      className="py-16 sm:py-20 lg:py-24 bg-mint border-b border-[#E2ECE4]"
-    >
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-10 sm:mb-12">
-          <h2
-            id="journey-heading"
-            className="font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold text-ink tracking-tight leading-[1.15]"
-          >
-            How it works
+    <section id="journey" aria-labelledby="journey-heading" className="bg-sage">
+      <div className="mx-auto grid max-w-[90rem] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:py-28">
+        <div>
+          <h2 id="journey-heading" className="max-w-lg font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] text-ink">
+            Your morning, sorted
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-body leading-relaxed">Three simple steps to a healthier routine.</p>
+          <ol className="mt-10 max-w-lg">
+            {STEPS.map((step) => (
+              <li key={step.title} className="border-t border-ink/20 py-6">
+                <h3 className="font-display text-2xl text-ink">{step.title}</h3>
+                <p className="mt-1 leading-relaxed text-body">{step.copy}</p>
+              </li>
+            ))}
+          </ol>
+          <Link href="/subscribe" className="btn-papaya mt-4 !px-8">
+            Get started
+          </Link>
         </div>
-
-        <ol className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-8">
-          {JOURNEY_STEPS.map(({ number, Icon, title, copy }) => (
-            <li key={number} className="relative rounded-3xl bg-white border border-[#E2ECE4] p-6 sm:p-7">
-              <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-full bg-[#144518] text-white font-display font-extrabold flex items-center justify-center">
-                  <span className="sr-only">Step </span>
-                  {number}
-                </span>
-                <Icon className="w-6 h-6 text-emerald-700" aria-hidden="true" />
-              </div>
-              <h3 className="mt-5 font-display text-xl font-extrabold text-ink leading-snug">{title}</h3>
-              <p className="mt-2 text-[15px] text-body leading-relaxed">{copy}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="settle relative aspect-[4/5] max-h-[720px] w-full overflow-hidden rounded-3xl">
+          <Image
+            src="/images/stock/about-meal.jpg"
+            alt="An open breakfast box with upma, cut fruit, sprouts and oats (illustration)"
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover"
+          />
+        </div>
       </div>
     </section>
   );

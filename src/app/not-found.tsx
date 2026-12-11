@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Home } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -10,36 +7,19 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="flex-1 flex items-center justify-center py-20">
-      <Container size="narrow" className="text-center space-y-6">
-        <div className="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-brand-subtle text-brand-primary text-2xl font-display font-bold">
-          404
+    <div className="flex flex-1 p-3 sm:p-4">
+      <div className="flex flex-1 flex-col items-center justify-center rounded-3xl bg-sage px-6 py-24 text-center">
+        <h1 className="max-w-[12ch] font-display text-[clamp(3rem,7vw,6rem)] leading-[0.95] text-ink">Page not found</h1>
+        <p className="mt-5 max-w-sm text-lg text-ink">The page may have moved, or the address has a typo.</p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link href="/" className="btn-papaya !min-h-[52px] !px-8">
+            Back to home
+          </Link>
+          <Link href="/plans" className="btn-line !min-h-[52px] !px-8">
+            See plans
+          </Link>
         </div>
-
-        <div className="space-y-2">
-          <h1 className="font-display text-section-h1 font-bold text-content-primary tracking-tight">
-            Page not found
-          </h1>
-          <p className="text-content-secondary text-body-base leading-relaxed">
-            The page you requested could not be located. It may have moved or the address may have been entered incorrectly.
-          </p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-          <Button variant="primary" asChild>
-            <Link href="/">
-              <Home className="w-4 h-4" aria-hidden="true" />
-              <span>Back to Humming Drops</span>
-            </Link>
-          </Button>
-
-          <Button variant="secondary" asChild>
-            <Link href="/medcity-smiles">
-              <span>Explore MedCity Smiles</span>
-            </Link>
-          </Button>
-        </div>
-      </Container>
+      </div>
     </div>
   );
 }
