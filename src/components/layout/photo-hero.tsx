@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Pic } from "@/components/builder/media";
 
 /** The rounded full-width photo with a large headline, shared by the public pages. */
 export function PhotoHero({
@@ -26,7 +26,7 @@ export function PhotoHero({
           compact ? "min-h-[460px] lg:h-[calc(100svh-14rem)] lg:max-h-[640px]" : "min-h-[580px] lg:h-[calc(100svh-7rem)] lg:max-h-[820px]"
         }`}
       >
-        <Image src={image} alt={alt} fill priority sizes="100vw" className={`-z-10 object-cover ${position}`} />
+        <Pic src={image} alt={alt} priority sizes="100vw" className={`-z-10 object-cover ${position}`} />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/40 to-black/0" />
         <div className="flex w-full flex-col gap-8 p-6 sm:p-10 lg:flex-row lg:items-end lg:justify-between lg:p-14">
           <h1

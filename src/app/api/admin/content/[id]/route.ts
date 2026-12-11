@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth/server";
 import { getAppUserById, hasPermission } from "@/lib/auth/server";
 import {
   ContentValidationFailure,
+  deleteContentPage,
   getContentPageById,
   listAuditLogsForPage,
   updateContentPageDraft,
@@ -65,5 +66,32 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     }
     console.error("[ADMIN CONTENT UPDATE ERROR]:", error);
     return apiError("Failed to update content page.", 500);
+  }
+}
+
+export async function DELETE(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { userId } = await auth();
+  if (!userId) return apiError("Unauthorized", 401);
+  if (!(await hasPermission("content:write"))) {
+    return apiError("Forbidden", 403);
+  }
+  const appUser = await getAppUserById(userId);
+  if (!appUser) return apiError("Application account not linked", 404);
+
+  const { id } = await params;
+  if (!isUuid(id)) return apiError("Invalid id.", 400);
+  const existing = await getContentPageById(id);
+  if (!existing) return apiError("Content page not found.", 404);
+  // Deleting a published page changes the live site.
+  if (existing.page.status === "published" && !(await hasPermission("content:publish"))) {
+    return apiError("Publishing rights are required to delete a live page.", 403);
+  }
+
+  try {
+    await deleteContentPage(id, appUser.id);
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("[ADMIN CONTENT DELETE ERROR]:", error);
+    return apiError("Failed to delete the page.", 500);
   }
 }

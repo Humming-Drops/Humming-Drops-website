@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { PricingSection } from "@/components/home/pricing-section";
-import { FAQSection } from "@/components/home/faq-section";
-import { PlanComparison } from "@/components/sections/plan-comparison";
-import { NextSteps } from "@/components/sections/next-steps";
+import { SitePage } from "@/components/builder/site-page";
+
+// Picks up changes from the editor; publishing also refreshes the page at once.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Subscription Plans & Inclusions",
@@ -10,12 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function PlansPage() {
-  return (
-    <>
-      <PricingSection pageTitle />
-      <PlanComparison />
-      <NextSteps />
-      <FAQSection />
-    </>
-  );
+  return <SitePage page="plans" />;
 }

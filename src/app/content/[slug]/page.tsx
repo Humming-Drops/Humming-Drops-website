@@ -25,9 +25,13 @@ export default async function PublicContentPage({
 
   if (!row) notFound();
 
+  const content = <ContentRenderer templateSlug={row.template.slug} data={row.page.data as Record<string, unknown>} />;
+  // Drag and drop pages control their own width.
+  if (row.template.slug === "visual-page") return <div className="w-full overflow-x-clip py-8 lg:py-12">{content}</div>;
+
   return (
     <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-      <ContentRenderer templateSlug={row.template.slug} data={row.page.data as Record<string, unknown>} />
+      {content}
     </div>
   );
 }

@@ -19,6 +19,7 @@
     "db:seed-admin": "node --env-file=.env.local --loader ./tests/loader.mjs --experimental-strip-types scripts/seed-dev-admin.ts"
   },
   "dependencies": {
+    "@puckeditor/core": "^0.24.2",
     "cloudinary": "^2.5.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",

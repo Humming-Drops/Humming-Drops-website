@@ -18,7 +18,7 @@ describe("session identity", () => {
 describe("admin navigation", () => {
   it("lists only sections the role may open", async () => {
     const sections = await visibleAdminSections(async (p) => p === "content:write");
-    expect(sections.map((s) => s.label)).toEqual(["Overview", "Content"]);
+    expect(sections.map((s) => s.label)).toEqual(["Overview", "Website"]);
   });
 });
 
