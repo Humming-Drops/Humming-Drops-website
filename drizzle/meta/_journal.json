@@ -92,6 +92,20 @@
       "when": 1762905600000,
       "tag": "0012_cms_scheduling_site_text",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1762992000000,
+      "tag": "0013_visual_page_template",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1763078400000,
+      "tag": "0014_visual_page_types",
+      "breakpoints": true
     }
   ]
 }

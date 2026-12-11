@@ -1,4 +1,7 @@
+import { Render } from "@puckeditor/core/rsc";
 import { isImageUrl, type ContentBlock } from "@/lib/content-validation";
+import { builderConfig } from "@/components/builder/config";
+import { layoutError, type Layout } from "@/lib/layout";
 
 interface ContentRendererProps {
   templateSlug: string;
@@ -188,6 +191,29 @@ export function ContentRenderer({ templateSlug, data }: ContentRendererProps) {
           )}
         </article>
       );
+
+    case "visual-page": {
+      if (layoutError(data.layout)) return null;
+      const facts =
+        data.kind === "event"
+          ? [["Date", text(data.date)], ["Time", text(data.time)], ["Place", text(data.place)]].filter(([, value]) => value)
+          : [];
+      return (
+        <>
+          <Render config={builderConfig} data={data.layout as Layout} />
+          {facts.length > 0 && (
+            <dl className="mx-auto mt-6 w-full max-w-reading space-y-1 px-5 text-content-primary">
+              {facts.map(([label, value]) => (
+                <div key={label} className="flex gap-2">
+                  <dt className="font-semibold">{label}:</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </>
+      );
+    }
 
     case "page-builder": {
       const blocks = Array.isArray(data.blocks) ? (data.blocks as ContentBlock[]) : [];

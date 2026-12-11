@@ -59,6 +59,25 @@ const DEFAULT_CONTENT_TEMPLATES = [
       ],
     },
   },
+  {
+    id: "00000000-0000-0000-0000-000000000010",
+    slug: "visual-page",
+    name: "Drag and Drop Page",
+    description: "Build a page visually. Create and edit it from Design.",
+    isActive: true,
+    createdAt: new Date("2026-01-01T00:00:00.000Z"),
+    updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+    schema: {
+      fields: [
+        { key: "layout", label: "Page layout", type: "layout" as const, required: true },
+        { key: "kind", label: "Page type", type: "text" as const, required: false, maxLength: 40 },
+        { key: "summary", label: "Summary", type: "text" as const, required: false, maxLength: 200 },
+        { key: "date", label: "Date", type: "text" as const, required: false, maxLength: 60 },
+        { key: "time", label: "Time", type: "text" as const, required: false, maxLength: 60 },
+        { key: "place", label: "Place", type: "text" as const, required: false, maxLength: 120 },
+      ],
+    },
+  },
   ...EXTRA_CONTENT_TEMPLATES.map((template, i) => ({
     ...template,
     id: `00000000-0000-0000-0000-${String(i + 3).padStart(12, "0")}`,
@@ -247,7 +266,14 @@ export async function updateContentPageDraft(params: {
     throw new ContentValidationFailure([{ field: "title", message: "Title is required." }]);
   }
 
-  const schema = await getTemplateSchemaOrThrow(existing.page.templateId);
+  // A page made with an old template becomes a drag and drop page the first time its layout is saved.
+  let templateId = existing.page.templateId;
+  if (params.data.layout) {
+    const [visual] = await db.select({ id: contentTemplates.id }).from(contentTemplates).where(eq(contentTemplates.slug, "visual-page")).limit(1);
+    if (visual) templateId = visual.id;
+  }
+
+  const schema = await getTemplateSchemaOrThrow(templateId);
   const errors = validateContentData(schema, params.data);
   if (errors.length > 0) {
     throw new ContentValidationFailure(errors);
@@ -255,7 +281,7 @@ export async function updateContentPageDraft(params: {
 
   const [updated] = await db
     .update(contentPages)
-    .set({ title: params.title.trim(), data: params.data, updatedAt: new Date() })
+    .set({ templateId, title: params.title.trim(), data: params.data, updatedAt: new Date() })
     .where(eq(contentPages.id, params.id))
     .returning();
   if (!updated) throw new Error("Content page not found.");

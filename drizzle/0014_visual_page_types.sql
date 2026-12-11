@@ -1,0 +1,3 @@
+-- Page types and their details live alongside the layout.
+UPDATE "content_templates" SET "schema" = '{"fields":[{"key":"layout","label":"Page layout","type":"layout","required":true},{"key":"kind","label":"Page type","type":"text","required":false,"maxLength":40},{"key":"summary","label":"Summary","type":"text","required":false,"maxLength":200},{"key":"date","label":"Date","type":"text","required":false,"maxLength":60},{"key":"time","label":"Time","type":"text","required":false,"maxLength":60},{"key":"place","label":"Place","type":"text","required":false,"maxLength":120}]}'::jsonb
+WHERE "slug" = 'visual-page';

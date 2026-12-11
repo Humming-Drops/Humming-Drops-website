@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { listLivePages } from "@/lib/content-storage";
+import { BANNER_KINDS, kindOf } from "@/lib/page-kinds";
 
 export const dynamic = "force-dynamic";
 
@@ -9,8 +10,13 @@ const text = (v: unknown) => (typeof v === "string" ? v : "");
 export async function GET(request: Request) {
   const kind = new URL(request.url).searchParams.get("kind");
   try {
+    const pages = async () =>
+      (await listLivePages(undefined, 100)).map((row) => ({
+        ...row,
+        type: kindOf(row.templateSlug, row.page.data as Record<string, unknown>),
+      }));
     if (kind === "banner") {
-      const [row] = await listLivePages(["delivery-notice", "announcement-banner"], 1);
+      const row = (await pages()).find((p) => BANNER_KINDS.includes(p.type));
       if (!row) return NextResponse.json({ banner: null });
       const data = row.page.data as Record<string, unknown>;
       return NextResponse.json({
@@ -18,7 +24,7 @@ export async function GET(request: Request) {
       });
     }
     if (kind === "sessions") {
-      const rows = await listLivePages(["event"], 6);
+      const rows = (await pages()).filter((p) => p.type === "event").slice(0, 6);
       return NextResponse.json({
         sessions: rows.map(({ page }) => {
           const data = page.data as Record<string, unknown>;
