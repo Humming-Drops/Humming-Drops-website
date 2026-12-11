@@ -71,7 +71,7 @@ export default function NewContentPage() {
 
   const selectedTemplate = templates?.find((t) => t.id === templateId) ?? null;
   const sample = selectedTemplate ? SAMPLE_CONTENT[selectedTemplate.slug] : undefined;
-  const hasContent = Object.values(data).some((v) => typeof v === "string" && v.trim() !== "");
+  const hasContent = Object.values(data).some((v) => (typeof v === "string" ? v.trim() !== "" : Array.isArray(v) && v.length > 0));
   // Before anything is typed, preview the sample so staff can see what the template looks like.
   const previewData = hasContent ? data : (sample ?? {});
 

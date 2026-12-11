@@ -1,6 +1,8 @@
 "use client";
 
-import type { ContentFieldDefinition } from "@/lib/content-validation";
+import type { ContentBlock, ContentFieldDefinition } from "@/lib/content-validation";
+import { ImageInput } from "@/components/content/image-input";
+import { BlocksEditor } from "@/components/content/blocks-editor";
 import { adminErrorText, adminHelpText, adminInput, adminLabel } from "@/components/admin/admin-ui";
 
 interface ContentFieldEditorProps {
@@ -34,7 +36,20 @@ export function ContentFieldEditor({ fields, data, onChange, fieldErrors }: Cont
               {field.required && <span className="text-red-600"> *</span>}
             </label>
 
-            {field.type === "richtext" ? (
+            {field.type === "blocks" ? (
+              <BlocksEditor
+                id={fieldId}
+                value={Array.isArray(value) ? (value as ContentBlock[]) : []}
+                onChange={(blocks) => onChange(field.key, blocks)}
+              />
+            ) : field.type === "image_url" ? (
+              <ImageInput
+                id={fieldId}
+                value={typeof value === "string" ? value : ""}
+                onChange={(url) => onChange(field.key, url)}
+                describedBy={a11y["aria-describedby"]}
+              />
+            ) : field.type === "richtext" ? (
               <textarea
                 id={fieldId}
                 {...a11y}
@@ -73,7 +88,7 @@ export function ContentFieldEditor({ fields, data, onChange, fieldErrors }: Cont
                 value={typeof value === "string" ? value : ""}
                 onChange={(e) => onChange(field.key, e.target.value)}
                 maxLength={field.maxLength}
-                placeholder={field.type === "url" || field.type === "image_url" ? "https://" : undefined}
+                placeholder={field.type === "url" ? "https://" : undefined}
                 className={adminInput}
               />
             )}

@@ -114,7 +114,16 @@ export const EXTRA_CONTENT_TEMPLATES = [
 ];
 
 /** Placeholder text for the preview. Square brackets mark facts staff must fill in. */
-export const SAMPLE_CONTENT: Record<string, Record<string, string>> = {
+export const SAMPLE_CONTENT: Record<string, Record<string, unknown>> = {
+  "page-builder": {
+    heading: "[Page heading]",
+    blocks: [
+      { type: "text", text: "Start with a short introduction." },
+      { type: "heading", text: "A section heading" },
+      { type: "text", text: "Add, remove and reorder blocks to build the page." },
+      { type: "quote", text: "Small, positive choices, every day." },
+    ],
+  },
   "announcement-banner": {
     headline: "[Your announcement]",
     body: "Tell subscribers what is changing and when, in one or two short sentences.",

@@ -1,3 +1,5 @@
+import { isImageUrl, type ContentBlock } from "@/lib/content-validation";
+
 interface ContentRendererProps {
   templateSlug: string;
   data: Record<string, unknown>;
@@ -27,8 +29,8 @@ function Button({ data }: { data: Record<string, unknown> }) {
 }
 
 function Picture({ data }: { data: Record<string, unknown> }) {
-  const src = safeUrl(data.imageUrl);
-  if (!src) return null;
+  const src = text(data.imageUrl);
+  if (!isImageUrl(src)) return null;
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={src} alt={text(data.heading) || "Page image"} className="w-full rounded-3xl" />;
 }
@@ -50,7 +52,7 @@ export function ContentRenderer({ templateSlug, data }: ContentRendererProps) {
 
     case "simple-page":
       return (
-        <article className="mx-auto max-w-reading space-y-6">
+        <article className="mx-auto w-full max-w-reading space-y-6">
           <h1 className={title}>{text(data.heading)}</h1>
           <Picture data={data} />
           <p className={para}>{text(data.body)}</p>
@@ -112,7 +114,7 @@ export function ContentRenderer({ templateSlug, data }: ContentRendererProps) {
 
     case "event":
       return (
-        <article className="mx-auto max-w-reading space-y-6">
+        <article className="mx-auto w-full max-w-reading space-y-6">
           <h1 className={title}>{text(data.heading)}</h1>
           <dl className="rounded-3xl bg-sage px-8 py-4">
             {[
@@ -136,7 +138,7 @@ export function ContentRenderer({ templateSlug, data }: ContentRendererProps) {
 
     case "weekly-menu":
       return (
-        <article className="mx-auto max-w-reading space-y-6">
+        <article className="mx-auto w-full max-w-reading space-y-6">
           <h1 className={title}>{text(data.heading)}</h1>
           {text(data.intro) && <p className={para}>{text(data.intro)}</p>}
           <dl>
@@ -152,7 +154,7 @@ export function ContentRenderer({ templateSlug, data }: ContentRendererProps) {
 
     case "faq":
       return (
-        <article className="mx-auto max-w-reading space-y-6">
+        <article className="mx-auto w-full max-w-reading space-y-6">
           <h1 className={title}>{text(data.heading)}</h1>
           {text(data.intro) && <p className={para}>{text(data.intro)}</p>}
           <div>
@@ -186,6 +188,43 @@ export function ContentRenderer({ templateSlug, data }: ContentRendererProps) {
           )}
         </article>
       );
+
+    case "page-builder": {
+      const blocks = Array.isArray(data.blocks) ? (data.blocks as ContentBlock[]) : [];
+      return (
+        <article className="mx-auto w-full max-w-reading space-y-6">
+          <h1 className={title}>{text(data.heading)}</h1>
+          {blocks.map((block, i) => {
+            const value = text(block.text);
+            const url = text(block.url);
+            switch (block.type) {
+              case "heading":
+                return <h2 key={i} className="font-display text-2xl text-ink">{value}</h2>;
+              case "text":
+                return <p key={i} className={para}>{value}</p>;
+              case "image":
+                // eslint-disable-next-line @next/next/no-img-element
+                return isImageUrl(url) ? <img key={i} src={url} alt={value} className="w-full rounded-3xl" /> : null;
+              case "button":
+                return safeUrl(url) && value ? (
+                  <p key={i}><a href={safeUrl(url)} className="btn-papaya">{value}</a></p>
+                ) : null;
+              case "quote":
+                return <blockquote key={i} className="rounded-3xl bg-sage p-8 font-display text-2xl leading-snug text-ink">{value}</blockquote>;
+              case "question":
+                return value ? (
+                  <details key={i} className="border-t border-ink/20">
+                    <summary className="cursor-pointer py-4 text-lg font-semibold text-ink">{value}</summary>
+                    <p className="whitespace-pre-wrap pb-5 leading-relaxed text-body">{text(block.extra)}</p>
+                  </details>
+                ) : null;
+              default:
+                return null;
+            }
+          })}
+        </article>
+      );
+    }
 
     default:
       return (
