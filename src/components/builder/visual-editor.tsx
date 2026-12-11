@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Puck, type Data } from "@puckeditor/core";
+import { Puck, createUsePuck, type Data } from "@puckeditor/core";
 // The default stylesheet fetches a font from another website; this one is self-contained.
 import "@puckeditor/core/no-external.css";
 import { builderConfig } from "@/components/builder/config";
@@ -18,6 +18,46 @@ const VIEWPORTS = [
 type Result = { error?: string };
 
 /** Full-screen drag-and-drop editor. The caller decides where drafts and published pages are stored. */
+const usePuck = createUsePuck();
+
+/** Undo and redo for the page being edited. Ctrl+Z and Ctrl+Y (Cmd on Mac) work too. */
+function UndoRedo() {
+  const history = usePuck((state) => state.history);
+  const canUndo = history.hasPast;
+  const canRedo = history.hasFuture;
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      // Inside a text box the browser undoes typing; leave that alone.
+      if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+      const key = e.key.toLowerCase();
+      if (key === "z" && !e.shiftKey) {
+        e.preventDefault();
+        if (history.hasPast) history.back();
+      } else if (key === "y" || (key === "z" && e.shiftKey)) {
+        e.preventDefault();
+        if (history.hasFuture) history.forward();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [history]);
+
+  return (
+    <div className="flex items-center gap-2 border-b border-line-subtle bg-white px-4 py-1.5" role="toolbar" aria-label="Undo and redo">
+      <button type="button" onClick={history.back} disabled={!canUndo} title="Undo (Ctrl+Z)" className={adminButton("secondary", "sm")}>
+        ↶ Undo
+      </button>
+      <button type="button" onClick={history.forward} disabled={!canRedo} title="Redo (Ctrl+Y)" className={adminButton("secondary", "sm")}>
+        ↷ Redo
+      </button>
+      <span className="text-xs text-content-secondary">Steps are remembered while this page is open.</span>
+    </div>
+  );
+}
+
 export function VisualEditor({
   title,
   initial,
@@ -170,7 +210,7 @@ export function VisualEditor({
             data.current = next;
           }}
           overrides={{
-            header: () => <></>,
+            header: () => <UndoRedo />,
             // The preview is a separate document: give it the site's fonts and colour theme.
             iframe: ({ children, document: frame }) => {
               if (frame) {
