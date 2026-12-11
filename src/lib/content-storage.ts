@@ -8,6 +8,7 @@ import {
   type ContentTemplateSchema,
   type ContentValidationError,
 } from "@/lib/content-validation";
+import { EXTRA_CONTENT_TEMPLATES } from "@/lib/content-templates";
 
 const DEFAULT_CONTENT_TEMPLATES = [
   {
@@ -43,6 +44,13 @@ const DEFAULT_CONTENT_TEMPLATES = [
       ],
     },
   },
+  ...EXTRA_CONTENT_TEMPLATES.map((template, i) => ({
+    ...template,
+    id: `00000000-0000-0000-0000-${String(i + 3).padStart(12, "0")}`,
+    isActive: true,
+    createdAt: new Date("2026-01-01T00:00:00.000Z"),
+    updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+  })),
 ];
 
 export class ContentValidationFailure extends Error {
