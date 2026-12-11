@@ -18,6 +18,9 @@ import { PhotoHero } from "@/components/layout/photo-hero";
 import { ImageInput } from "@/components/content/image-input";
 import { Pic, safeHref } from "@/components/builder/media";
 import { BLOCK_DEFAULTS } from "@/components/builder/defaults";
+import { ColourInput } from "@/components/builder/colour-field";
+import { Styled } from "@/components/builder/styled";
+import { SHOW_CHOICES, SPACE_CHOICES, STYLE_DEFAULTS } from "@/lib/block-style";
 import type { LayoutBlockType } from "@/lib/layout";
 
 /* Settings shown in the editor's right-hand panel. */
@@ -54,8 +57,28 @@ const titleCopy = (label: string) => list(label, { title: line("Title"), copy: l
 
 type Props = Record<string, any>;
 
+const colourField = (label: string): Field => ({
+  type: "custom",
+  label,
+  render: ({ value, onChange, id }) => <ColourInput id={id} label={label} value={typeof value === "string" ? value : ""} onChange={onChange} />,
+});
+
+/** Colour, spacing and visibility, offered on every block. */
+const STYLE_FIELDS: Record<string, Field> = {
+  bg: colourField("Background colour"),
+  textColor: colourField("Text colour"),
+  padTop: choice("Extra space above", [...SPACE_CHOICES].map(([v, l]) => [v, l] as [string, string])),
+  padBottom: choice("Extra space below", [...SPACE_CHOICES].map(([v, l]) => [v, l] as [string, string])),
+  showOn: choice("Show on", [...SHOW_CHOICES].map(([v, l]) => [v, l] as [string, string])),
+};
+
 function block(type: LayoutBlockType, label: string, fields: Record<string, Field>, render: (p: Props) => React.ReactElement) {
-  return { label, fields, defaultProps: BLOCK_DEFAULTS[type], render };
+  return {
+    label,
+    fields: { ...fields, ...STYLE_FIELDS },
+    defaultProps: { ...STYLE_DEFAULTS, ...BLOCK_DEFAULTS[type] },
+    render: (p: Props) => <Styled p={p}>{render(p)}</Styled>,
+  };
 }
 
 const align = choice("Alignment", [["left", "Left"], ["center", "Centre"]]);
@@ -171,9 +194,9 @@ const components: Record<LayoutBlockType, ReturnType<typeof block>> = {
       </div>
     )
   ),
-  Text: block("Text", "Text", { text: long("Text"), align }, (p) => (
+  Text: block("Text", "Text", { text: long("Text"), size: choice("Text size", [["small", "Small"], ["normal", "Normal"], ["large", "Large"]]), align }, (p) => (
     <div className={column(p)}>
-      <p className="whitespace-pre-wrap text-lg leading-relaxed text-body">{p.text}</p>
+      <p className={`whitespace-pre-wrap leading-relaxed text-body ${p.size === "small" ? "text-base" : p.size === "large" ? "text-2xl" : "text-lg"}`}>{p.text}</p>
     </div>
   )),
   Picture: block("Picture", "Picture", { ...imageFields, width: choice("Width", [["narrow", "Narrow"], ["wide", "Wide"]]) }, (p) => (

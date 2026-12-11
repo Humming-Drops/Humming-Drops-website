@@ -387,3 +387,8 @@
     }
   }
 }
+
+/* A block with a chosen text colour: its text follows that colour, except on buttons, which keep their own. */
+.hd-coloured :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, dt, dd, figcaption, label, th, td, summary, span, small, strong, em, footer, div):not(:is(.btn-papaya, .btn-line, .btn-lime, .btn-papaya *, .btn-line *, .btn-lime *)) {
+  color: inherit !important;
+}
