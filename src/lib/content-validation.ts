@@ -12,7 +12,21 @@ export type ContentFieldType =
   | "url"
   | "image_url"
   | "number"
-  | "boolean";
+  | "boolean"
+  | "blocks";
+
+export const BLOCK_TYPES = ["heading", "text", "image", "button", "quote", "question"] as const;
+export type BlockType = (typeof BLOCK_TYPES)[number];
+
+/** One piece of a Page Builder page. `url` is for images and buttons, `extra` is a question's answer. */
+export interface ContentBlock {
+  type: BlockType;
+  text?: string;
+  url?: string;
+  extra?: string;
+}
+
+const MAX_BLOCKS = 30;
 
 export interface ContentFieldDefinition {
   key: string;
@@ -33,6 +47,27 @@ export interface ContentValidationError {
 }
 
 const URL_PATTERN = /^https?:\/\/[^\s]+$/i;
+/** Images may also be ones uploaded to this site. */
+const UPLOAD_PATTERN = /^\/api\/local-storage\/content\/[\w-]+$/;
+
+export const isLinkUrl = (value: string) => URL_PATTERN.test(value);
+export const isImageUrl = (value: string) => URL_PATTERN.test(value) || UPLOAD_PATTERN.test(value);
+
+function blockError(block: unknown): string | null {
+  if (!block || typeof block !== "object") return "is not a valid block";
+  const { type, text, url, extra } = block as Record<string, unknown>;
+  if (!BLOCK_TYPES.includes(type as BlockType)) return "has an unknown type";
+  for (const value of [text, url, extra]) {
+    if (value !== undefined && (typeof value !== "string" || value.length > 3000)) return "has text that is too long";
+  }
+  const t = typeof text === "string" ? text.trim() : "";
+  const u = typeof url === "string" ? url.trim() : "";
+  if (type === "image") return isImageUrl(u) ? null : "needs a picture";
+  if (!t) return "is empty";
+  if (type === "button" && !isLinkUrl(u)) return "needs a link starting with https://";
+  if (type === "question" && !(typeof extra === "string" && extra.trim())) return "needs an answer";
+  return null;
+}
 
 export function isContentTemplateSchema(value: unknown): value is ContentTemplateSchema {
   if (!value || typeof value !== "object") return false;
@@ -64,7 +99,11 @@ export function validateContentData(
 
   for (const field of schema.fields) {
     const value = data[field.key];
-    const isEmpty = value === undefined || value === null || (typeof value === "string" && value.trim() === "");
+    const isEmpty =
+      value === undefined ||
+      value === null ||
+      (typeof value === "string" && value.trim() === "") ||
+      (Array.isArray(value) && value.length === 0);
 
     if (field.required && isEmpty) {
       errors.push({ field: field.key, message: `${field.label} is required.` });
@@ -85,9 +124,20 @@ export function validateContentData(
           });
         }
         break;
+      case "blocks": {
+        if (!Array.isArray(value) || value.length > MAX_BLOCKS) {
+          errors.push({ field: field.key, message: `Use up to ${MAX_BLOCKS} blocks.` });
+          break;
+        }
+        const index = value.findIndex((b) => blockError(b));
+        if (index !== -1) {
+          errors.push({ field: field.key, message: `Block ${index + 1} ${blockError(value[index])}.` });
+        }
+        break;
+      }
       case "url":
       case "image_url":
-        if (typeof value !== "string" || !URL_PATTERN.test(value)) {
+        if (typeof value !== "string" || !(field.type === "image_url" ? isImageUrl(value) : isLinkUrl(value))) {
           errors.push({ field: field.key, message: `${field.label} must be a valid http(s) URL.` });
         }
         break;

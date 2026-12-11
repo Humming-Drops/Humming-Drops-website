@@ -465,6 +465,9 @@ export const contentPages = pgTable(
     title: text("title").notNull(),
     status: contentStatusEnum("status").notNull().default("draft"),
     publishedAt: timestamp("published_at", { withTimezone: true }),
+    // Optional window during which a published page is visible.
+    publishAt: timestamp("publish_at", { withTimezone: true }),
+    unpublishAt: timestamp("unpublish_at", { withTimezone: true }),
     publishedByUserId: uuid("published_by_user_id").references(() => users.id, { onDelete: "set null" }),
     createdByUserId: uuid("created_by_user_id").references(() => users.id, { onDelete: "set null" }),
     data: jsonb("data").notNull().default(sql`'{}'::jsonb`),
@@ -561,6 +564,14 @@ export const passwordResetTokens = pgTable("password_reset_tokens", {
   usedAt: timestamp("used_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (table) => [index("password_reset_tokens_user_idx").on(table.userId)]);
+
+/** Editable website text. One row per area, e.g. "home". */
+export const siteSettings = pgTable("site_settings", {
+  key: text("key").primaryKey(),
+  value: jsonb("value").notNull(),
+  updatedByUserId: uuid("updated_by_user_id").references(() => users.id, { onDelete: "set null" }),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
 
 export const contentAuditLogs = pgTable("content_audit_logs", {
   id: uuid("id").primaryKey().defaultRandom(),
