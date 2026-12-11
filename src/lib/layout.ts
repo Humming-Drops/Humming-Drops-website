@@ -48,6 +48,16 @@ export const LAYOUT_BLOCK_TYPES = [
   "Button",
   "Quote",
   "Spacer",
+  "ButtonRow",
+  "ContactButtons",
+  "Divider",
+  "TextColumns",
+  "Gallery",
+  "Video",
+  "Checklist",
+  "Callout",
+  "Numbers",
+  "Table",
 ] as const;
 export type LayoutBlockType = (typeof LAYOUT_BLOCK_TYPES)[number];
 

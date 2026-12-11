@@ -30,3 +30,21 @@ describe("Visual editor layouts", () => {
     assert.equal(safeHref("https://wa.me/918618902810"), "https://wa.me/918618902810");
   });
 });
+
+describe("Buttons and extra blocks", () => {
+  it("embeds only YouTube and Vimeo videos", async () => {
+    const { videoEmbedUrl } = await import("../../src/components/sections/elements");
+    assert.equal(videoEmbedUrl("https://www.youtube.com/watch?v=dQw4w9WgXcQ"), "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ");
+    assert.equal(videoEmbedUrl("https://youtu.be/dQw4w9WgXcQ"), "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ");
+    assert.equal(videoEmbedUrl("https://vimeo.com/123456789"), "https://player.vimeo.com/video/123456789?dnt=1");
+    for (const bad of ["http://youtu.be/dQw4w9WgXcQ", "https://evil.example/watch?v=dQw4w9WgXcQ", "javascript:alert(1)", "https://vimeo.com.evil.example/123456789", "", "nonsense"]) {
+      assert.equal(videoEmbedUrl(bad), null, bad);
+    }
+  });
+
+  it("every block starts with usable content", async () => {
+    const { BLOCK_DEFAULTS } = await import("../../src/components/builder/defaults");
+    for (const type of LAYOUT_BLOCK_TYPES) assert.ok(BLOCK_DEFAULTS[type], type);
+    assert.equal(layoutError({ root: { props: {} }, content: LAYOUT_BLOCK_TYPES.map((type) => ({ type, props: { id: type, ...BLOCK_DEFAULTS[type] } })) }), null);
+  });
+});

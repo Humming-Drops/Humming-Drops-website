@@ -13,6 +13,7 @@ import { PlanComparison } from "@/components/sections/plan-comparison";
 import { NextSteps } from "@/components/sections/next-steps";
 import { UpcomingSessions } from "@/components/sections/upcoming-sessions";
 import * as s from "@/components/sections/page-sections";
+import * as el from "@/components/sections/elements";
 import { PhotoHero } from "@/components/layout/photo-hero";
 import { ImageInput } from "@/components/content/image-input";
 import { Pic, safeHref } from "@/components/builder/media";
@@ -58,6 +59,9 @@ function block(type: LayoutBlockType, label: string, fields: Record<string, Fiel
 }
 
 const align = choice("Alignment", [["left", "Left"], ["center", "Centre"]]);
+const align3 = choice("Alignment", [["left", "Left"], ["center", "Centre"], ["right", "Right"]]);
+const buttonStyle = (label = "Style") =>
+  choice(label, [["solid", "Orange"], ["green", "Green"], ["outline", "Outline"], ["link", "Link only"]]);
 const column = (p: Props) => `mx-auto w-full max-w-3xl px-5 py-4 sm:px-8 ${p.align === "center" ? "text-center" : ""}`;
 
 const components: Record<LayoutBlockType, ReturnType<typeof block>> = {
@@ -179,18 +183,100 @@ const components: Record<LayoutBlockType, ReturnType<typeof block>> = {
       </div>
     </div>
   )),
-  Button: block("Button", "Button", { label: line("Text"), link: line("Link"), style: choice("Style", [["solid", "Solid"], ["outline", "Outline"]]), align }, (p) => (
+  Button: block(
+    "Button",
+    "Button",
+    { label: line("Text"), link: line("Link (page, web address, tel: or mailto:)"), style: buttonStyle(), size: choice("Size", [["normal", "Normal"], ["large", "Large"]]), align: align3 },
+    (p) => (
+      <div className={`mx-auto flex w-full max-w-3xl px-5 py-4 sm:px-8 ${p.align === "center" ? "justify-center" : p.align === "right" ? "justify-end" : ""}`}>
+        <el.LinkButton label={p.label} link={p.link} style={p.style} size={p.size} />
+      </div>
+    )
+  ),
+  Quote: block("Quote", "Quote", { text: long("Quote"), who: line("Who said it (optional)") }, (p) => (
     <div className={column(p)}>
-      <Link href={safeHref(p.link)} className={p.style === "outline" ? "btn-line" : "btn-papaya"}>
-        {p.label}
-      </Link>
+      <blockquote className="rounded-3xl bg-sage p-8 font-display text-2xl leading-snug text-ink">
+        {p.text}
+        {p.who && <footer className="mt-3 font-sans text-base text-body">{p.who}</footer>}
+      </blockquote>
     </div>
   )),
-  Quote: block("Quote", "Quote", { text: long("Quote") }, (p) => (
-    <div className={column(p)}>
-      <blockquote className="rounded-3xl bg-sage p-8 font-display text-2xl leading-snug text-ink">{p.text}</blockquote>
-    </div>
-  )),
+  ButtonRow: block(
+    "ButtonRow",
+    "Row of buttons",
+    {
+      buttons: list("Buttons (up to 3)", { label: line("Text"), link: line("Link"), style: buttonStyle() }, "label", { label: "Button", link: "/", style: "solid" }),
+      align: align3,
+    },
+    (p) => <el.ButtonRow {...p} />
+  ),
+  ContactButtons: block(
+    "ContactButtons",
+    "WhatsApp, call and email buttons",
+    {
+      whatsapp: choice("WhatsApp button", [["yes", "Show"], ["no", "Hide"]]),
+      call: choice("Call button", [["yes", "Show"], ["no", "Hide"]]),
+      email: choice("Email button", [["yes", "Show"], ["no", "Hide"]]),
+      message: long("Message written for WhatsApp"),
+      align: align3,
+    },
+    (p) => <el.ContactButtons {...p} />
+  ),
+  Divider: block("Divider", "Dividing line", { width: choice("Width", [["narrow", "Narrow"], ["wide", "Wide"]]) }, (p) => <el.Divider {...p} />),
+  TextColumns: block(
+    "TextColumns",
+    "Text in columns",
+    { heading: line("Heading (optional)"), columns: titleCopy("Columns (2 or 3)") },
+    (p) => <el.TextColumns {...p} />
+  ),
+  Gallery: block(
+    "Gallery",
+    "Photo gallery",
+    {
+      columns: choice("Columns", [["2", "Two"], ["3", "Three"]]),
+      pictures: list("Pictures", { image: picture(), imageAlt: alt }, "imageAlt", { image: "/images/stock/hero-breakfast.jpg", imageAlt: "" }),
+    },
+    (p) => <el.Gallery {...p} />
+  ),
+  Video: block(
+    "Video",
+    "Video (YouTube or Vimeo)",
+    { url: line("YouTube or Vimeo link"), title: line("Video title (for screen readers)"), caption: line("Caption (optional)") },
+    (p) => <el.Video {...p} />
+  ),
+  Checklist: block(
+    "Checklist",
+    "Tick list",
+    { heading: line("Heading (optional)"), items: list("Points", { text: line("Text") }, "text", { text: "New point" }) },
+    (p) => <el.Checklist {...p} />
+  ),
+  Callout: block(
+    "Callout",
+    "Note box",
+    { tone: choice("Colour", [["green", "Green"], ["warm", "Warm"]]), title: line("Title (optional)"), text: long("Text") },
+    (p) => <el.Callout {...p} />
+  ),
+  Numbers: block(
+    "Numbers",
+    "Big numbers",
+    {
+      heading: line("Heading (optional)"),
+      items: list("Numbers (up to 4)", { value: line("Number"), label: line("What it counts") }, "value", { value: "[Number]", label: "[What it counts]" }),
+    },
+    (p) => <el.Numbers {...p} />
+  ),
+  Table: block(
+    "Table",
+    "Table",
+    {
+      heading: line("Heading (optional)"),
+      headA: line("First column title"),
+      headB: line("Second column title"),
+      headC: line("Third column title (leave empty for two columns)"),
+      rows: list("Rows", { a: line("First column"), b: line("Second column"), c: line("Third column") }, "a", { a: "", b: "", c: "" }),
+    },
+    (p) => <el.Table {...p} />
+  ),
   Spacer: block("Spacer", "Empty space", { size: choice("Height", [["small", "Small"], ["medium", "Medium"], ["large", "Large"]]) }, (p) => (
     <div aria-hidden="true" className={p.size === "small" ? "h-6" : p.size === "large" ? "h-32" : "h-16"} />
   )),
@@ -200,7 +286,11 @@ export const builderConfig: Config = {
   // The page itself has no settings; everything is edited block by block.
   root: { fields: {} },
   categories: {
-    basics: { title: "Basics", components: ["Heading", "Text", "Picture", "Button", "Quote", "Spacer"] },
+    basics: { title: "Basics", components: ["Heading", "Text", "Picture", "Button", "Quote", "Spacer", "Divider", "Callout", "Checklist"] },
+    elements: {
+      title: "Buttons and extras",
+      components: ["ButtonRow", "ContactButtons", "TextColumns", "Gallery", "Video", "Numbers", "Table"],
+    },
     headers: { title: "Headers", components: ["Hero", "PageHero", "WellbeingHero"] },
     sections: {
       title: "Sections",
