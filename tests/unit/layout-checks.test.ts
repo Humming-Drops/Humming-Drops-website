@@ -32,3 +32,17 @@ describe("Layout checks: labels that are not buttons", () => {
     assert.deepEqual(layoutWarnings(page(["Numbers", { items: [{ value: "5", label: "things" }] }])), []);
   });
 });
+
+describe("Block colours", () => {
+  it("warns about unreadable colour pairs and accepts readable ones", () => {
+    assert.equal(layoutWarnings(page(["Text", { text: "Hi", bg: "#ffffff", textColor: "#f0f0f0" }])).length, 1);
+    assert.equal(layoutWarnings(page(["Text", { text: "Hi", bg: "dark", textColor: "white" }])).length, 0);
+    assert.equal(layoutWarnings(page(["Text", { text: "Hi" }])).length, 0);
+  });
+  it("refuses colour values that are not colours", async () => {
+    const { layoutError } = await import("../../src/lib/layout");
+    assert.ok(layoutError(page(["Text", { text: "x", bg: "red; background:url(//evil)" }])));
+    assert.ok(layoutError(page(["Text", { text: "x", textColor: "#12345" }])));
+    assert.equal(layoutError(page(["Text", { text: "x", bg: "#12abEF", textColor: "dark" }])), null);
+  });
+});

@@ -1,3 +1,4 @@
+import { colourHex, contrastRatio } from "@/lib/block-style";
 import type { Layout } from "@/lib/layout";
 
 export interface LayoutWarning {
@@ -35,6 +36,11 @@ export function layoutWarnings(layout: Layout): LayoutWarning[] {
       }
     };
     walk(block.props);
+    // Chosen colours must stay readable together. Unset colours use the site's normal text and page colours.
+    if (block.props.bg || block.props.textColor) {
+      const ratio = contrastRatio(colourHex(block.props.textColor) ?? "#4a5a52", colourHex(block.props.bg) ?? "#f4f3ea");
+      if (ratio < 4.5) add(`The text and background colours are hard to read together (contrast ${ratio.toFixed(1)}:1, aim for 4.5:1).`);
+    }
     if (block.type === "Video" && !text(block.props.url)) add("The video has no link yet.");
     if (block.type === "Video" && text(block.props.url) && !text(block.props.title)) add("The video has no title for screen readers.");
     if ((block.type === "Heading" || block.type === "Text") && !text(block.props.text)) add("This block is empty.");
