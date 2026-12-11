@@ -16,8 +16,22 @@ const PLANS: Record<PlanTier, { summary: string; lines: string[] }> = {
   },
 };
 
-/** `pageTitle` renders the heading as the page's h1 (used on /plans). */
-export function PricingSection({ pageTitle = false }: { pageTitle?: boolean }) {
+export const pricingDefaults = {
+  heading: "Two simple monthly plans",
+  text: "Both include the same breakfast, delivered by 7:30 AM, Monday to Saturday.",
+};
+
+/** `pageTitle` renders the heading as the page's h1 (used on /plans). Prices come from the plan list, not the editor. */
+export function PricingSection({
+  pageTitle = false,
+  heading = pricingDefaults.heading,
+  text = pricingDefaults.text,
+}: {
+  pageTitle?: boolean;
+  heading?: string;
+  text?: string;
+}) {
+  // Named so the local `Heading` element below stays readable.
   const Heading = pageTitle ? "h1" : "h2";
   const PlanHeading = pageTitle ? "h2" : "h3";
 
@@ -26,10 +40,10 @@ export function PricingSection({ pageTitle = false }: { pageTitle?: boolean }) {
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <div className="text-center">
           <Heading id="pricing-heading" className="font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] text-ink">
-            Two simple monthly plans
+            {heading}
           </Heading>
           <p className="mx-auto mt-4 max-w-md leading-relaxed text-body">
-            Both include the same breakfast, delivered by 7:30 AM, Monday to Saturday.
+            {text}
           </p>
         </div>
 
