@@ -1,56 +1,82 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { OFFICIAL_CONTACT } from "@/lib/checkout-config";
-import { NextSteps } from "@/components/sections/next-steps";
 import { FAQSection } from "@/components/home/faq-section";
+import { MessageForm } from "./message-form";
 
 export const metadata: Metadata = {
   title: "Contact Us & Bangalore Kitchen",
-  description: "Get in touch with Humming Drops and MedCity Smiles in Bangalore. Doorstep breakfast delivery support.",
+  description: "Message, call or email Humming Drops and MedCity Smiles in Bangalore.",
 };
 
 const CHANNELS = [
-  { label: "WhatsApp", value: OFFICIAL_CONTACT.phoneDisplay, href: "https://wa.me/918618902810", external: true },
-  { label: "Call", value: OFFICIAL_CONTACT.phoneDisplay, href: `tel:${OFFICIAL_CONTACT.phoneTel}`, external: false },
-  { label: "Email", value: OFFICIAL_CONTACT.email, href: `mailto:${OFFICIAL_CONTACT.email}`, external: false },
-  { label: "Kitchen", value: OFFICIAL_CONTACT.kitchenLocation, href: "https://maps.google.com/?q=Berrybeats+Cafe+Bangalore", external: true },
+  { label: "Call or WhatsApp", value: OFFICIAL_CONTACT.phoneDisplay, href: `tel:${OFFICIAL_CONTACT.phoneTel}` },
+  { label: "Email", value: OFFICIAL_CONTACT.email, href: `mailto:${OFFICIAL_CONTACT.email}` },
 ];
 
 export default function ContactPage() {
   return (
     <>
-    <div className="grid gap-3 p-3 sm:gap-4 sm:p-4 lg:grid-cols-2">
-      <div className="flex flex-col justify-between gap-10 rounded-3xl bg-sage p-8 sm:p-12 lg:min-h-[calc(100svh-10rem)]">
-        <h1 className="max-w-[8ch] font-display text-[clamp(3.25rem,8vw,7rem)] leading-[0.92] text-ink">Say hello</h1>
-        <div>
-          <p className="max-w-sm text-lg leading-relaxed text-ink">
-            Questions about the menu, your delivery area or an allergy? WhatsApp is quickest.
-          </p>
-          <Link href="/subscribe" className="btn-papaya mt-6 !min-h-[52px] !px-8">
-            Start your subscription
-          </Link>
+      <section aria-labelledby="contact-heading" className="py-14 lg:py-20">
+        <div className="mx-auto grid max-w-[80rem] gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+          <div className="lg:pt-6">
+            <h1 id="contact-heading" className="font-display text-[clamp(3.25rem,7vw,6rem)] leading-[0.92] text-ink">
+              Talk to us
+            </h1>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-body">
+              Ask about the menu, your delivery area, an allergy or the MedCity Smiles community. WhatsApp is quickest.
+            </p>
+            <ul className="mt-12">
+              {CHANNELS.map((channel) => (
+                <li key={channel.label} className="border-t border-ink/20">
+                  <a
+                    href={channel.href}
+                    className="group block py-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800"
+                  >
+                    <span className="text-content-muted">{channel.label}</span>
+                    <span className="mt-1 block font-display text-[clamp(1.5rem,2.8vw,2.25rem)] text-ink underline-offset-8 [overflow-wrap:anywhere] group-hover:underline">
+                      {channel.value}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <MessageForm />
         </div>
-      </div>
+      </section>
 
-      <ul className="flex flex-col justify-center rounded-3xl bg-white px-8 py-6 sm:px-12">
-        {CHANNELS.map((channel) => (
-          <li key={channel.label} className="border-b border-rule last:border-b-0">
+      <section aria-labelledby="kitchen-heading" className="px-3 pb-3 sm:px-4 sm:pb-4">
+        <div className="grid overflow-hidden rounded-3xl bg-sage lg:grid-cols-2">
+          <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-16">
+            <h2 id="kitchen-heading" className="font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-[0.98] text-ink">
+              Our kitchen
+            </h2>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-ink">
+              Your breakfast is cooked each morning at Berrybeats Cafe in Bangalore, then delivered to your door.
+            </p>
             <a
-              href={channel.href}
-              {...(channel.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="group block py-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800"
+              href="https://maps.google.com/?q=Berrybeats+Cafe+Bangalore"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-papaya mt-8 self-start"
             >
-              <span className="text-content-muted">{channel.label}</span>
-              <span className="mt-1 block font-display text-[clamp(1.5rem,3vw,2.5rem)] text-ink underline-offset-8 [overflow-wrap:anywhere] group-hover:underline">
-                {channel.value}
-              </span>
+              Open in Google Maps
             </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-    <NextSteps />
-    <FAQSection />
+          </div>
+          <div className="relative min-h-[320px]">
+            <Image
+              src="/images/stock/olive-oil.jpg"
+              alt="Olive oil, olives, tomatoes and herbs on a kitchen table (illustration)"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      <FAQSection />
     </>
   );
 }
