@@ -5,6 +5,7 @@ import { EmptyTableState, StatusBadge } from "@/components/admin/status-badge";
 import { adminButton, adminInput, adminLabel, adminTable } from "@/components/admin/admin-ui";
 import { telLink, whatsappLink } from "@/lib/whatsapp";
 import { DIETARY_TYPE_LABELS, type DietaryType } from "@/types/subscription";
+import { FOLLOW_UP_STATUSES, MAX_FOLLOW_UP_NOTES } from "@/lib/lead-follow-up-status";
 
 export interface LeadRow {
   id: string;
@@ -21,6 +22,75 @@ export interface LeadRow {
   dietNotes: string;
   dietaryType: string;
   allergies: string[];
+  followStatus: string;
+  followNotes: string;
+  contactedAt: string | null;
+}
+
+const followLabel = (value: string) => FOLLOW_UP_STATUSES.find((s) => s.value === value)?.label ?? value;
+
+function FollowUpForm({ row, onSaved }: { row: LeadRow; onSaved: (patch: Partial<LeadRow>) => void }) {
+  const [status, setStatus] = useState(row.followStatus);
+  const [notes, setNotes] = useState(row.followNotes);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const save = async (nextStatus = status) => {
+    setBusy(true);
+    setNote(null);
+    const res = await fetch(`/api/admin/leads/${row.id}/follow-up`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: nextStatus, notes }),
+    }).catch(() => null);
+    const json = res ? await res.json().catch(() => ({})) : {};
+    setBusy(false);
+    if (!res?.ok) return setNote({ ok: false, text: json.error || "Could not save." });
+    setStatus(nextStatus);
+    onSaved({ followStatus: json.followUp.status, followNotes: json.followUp.notes, contactedAt: json.followUp.contactedAt });
+    setNote({ ok: true, text: "Saved." });
+  };
+
+  return (
+    <div className="space-y-2 sm:col-span-3">
+      <p className="text-xs font-semibold text-content-secondary">Follow-up</p>
+      <div className="flex flex-wrap items-end gap-3">
+        <div className="space-y-1">
+          <label htmlFor={`fu-status-${row.id}`} className={adminLabel}>
+            Progress
+          </label>
+          <select id={`fu-status-${row.id}`} value={status} onChange={(e) => setStatus(e.target.value)} className={adminInput}>
+            {FOLLOW_UP_STATUSES.map((s) => (
+              <option key={s.value} value={s.value}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        {status === "new" && (
+          <button type="button" disabled={busy} onClick={() => save("contacted")} className={adminButton("secondary", "sm")}>
+            Mark as contacted
+          </button>
+        )}
+      </div>
+      <div className="space-y-1">
+        <label htmlFor={`fu-notes-${row.id}`} className={adminLabel}>
+          Notes (private to staff)
+        </label>
+        <textarea id={`fu-notes-${row.id}`} rows={3} maxLength={MAX_FOLLOW_UP_NOTES} value={notes} onChange={(e) => setNotes(e.target.value)} className={adminInput} />
+      </div>
+      <div className="flex items-center gap-3">
+        <button type="button" disabled={busy} onClick={() => save()} className={adminButton("primary", "sm")}>
+          Save follow-up
+        </button>
+        {note && (
+          <p role={note.ok ? "status" : "alert"} className={`text-xs ${note.ok ? "text-content-secondary" : "font-semibold text-red-700"}`}>
+            {note.text}
+          </p>
+        )}
+      </div>
+    </div>
+  );
 }
 
 const PAGE_SIZE = 25;
@@ -33,7 +103,9 @@ const STATUS_FILTERS = [
   { value: "cancelled", label: "Cancelled" },
 ];
 
-export function LeadsClient({ rows }: { rows: LeadRow[] }) {
+export function LeadsClient({ rows: initialRows }: { rows: LeadRow[] }) {
+  const [rows, setRows] = useState(initialRows);
+  const [followFilter, setFollowFilter] = useState("all");
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("pending_confirmation");
   const [visible, setVisible] = useState(PAGE_SIZE);
@@ -48,18 +120,20 @@ export function LeadsClient({ rows }: { rows: LeadRow[] }) {
     const q = query.trim().toLowerCase();
     return sorted.filter((r) => {
       if (statusFilter !== "all" && r.status !== statusFilter) return false;
+      if (followFilter !== "all" && r.followStatus !== followFilter) return false;
       if (!q) return true;
       return [r.reference, r.fullName, r.phone, r.email, r.area].some((v) => (v ?? "").toLowerCase().includes(q));
     });
-  }, [sorted, query, statusFilter]);
+  }, [sorted, query, statusFilter, followFilter]);
 
   const pendingCount = rows.filter((r) => r.status === "pending_confirmation").length;
+  const notContacted = rows.filter((r) => r.status === "pending_confirmation" && r.followStatus === "new").length;
   const shown = filtered.slice(0, visible);
 
   return (
     <div className="space-y-4">
       <p className="text-sm text-content-secondary">
-        <strong className="text-content-primary">{pendingCount}</strong> waiting for a follow-up · {rows.length} total
+        <strong className="text-content-primary">{pendingCount}</strong> waiting for a follow-up ({notContacted} not contacted yet) · {rows.length} total
       </p>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -99,6 +173,27 @@ export function LeadsClient({ rows }: { rows: LeadRow[] }) {
             ))}
           </select>
         </div>
+        <div className="space-y-1.5 sm:w-56">
+          <label htmlFor="leads-follow" className={adminLabel}>
+            Follow-up
+          </label>
+          <select
+            id="leads-follow"
+            value={followFilter}
+            onChange={(e) => {
+              setFollowFilter(e.target.value);
+              setVisible(PAGE_SIZE);
+            }}
+            className={adminInput}
+          >
+            <option value="all">All</option>
+            {FOLLOW_UP_STATUSES.map((s) => (
+              <option key={s.value} value={s.value}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div tabIndex={0} role="region" aria-label="Leads table (scrollable)" className={adminTable.shell}>
@@ -109,6 +204,7 @@ export function LeadsClient({ rows }: { rows: LeadRow[] }) {
               <th className={adminTable.th}>Contact</th>
               <th className={adminTable.th}>Plan</th>
               <th className={adminTable.th}>Status</th>
+              <th className={adminTable.th}>Follow-up</th>
               <th className={adminTable.th}>Received</th>
               <th className={adminTable.th}>
                 <span className="sr-only">Details</span>
@@ -162,6 +258,14 @@ export function LeadsClient({ rows }: { rows: LeadRow[] }) {
                     <td className={adminTable.td}>
                       <StatusBadge status={r.status} />
                     </td>
+                    <td className={adminTable.td}>
+                      <div className="text-sm">{followLabel(r.followStatus)}</div>
+                      {r.contactedAt && (
+                        <div className="text-xs text-content-secondary">
+                          {new Date(r.contactedAt).toLocaleDateString("en-IN", { dateStyle: "medium", timeZone: "Asia/Kolkata" })}
+                        </div>
+                      )}
+                    </td>
                     <td className={`${adminTable.td} text-content-secondary`}>
                       {new Date(r.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })}
                     </td>
@@ -180,7 +284,7 @@ export function LeadsClient({ rows }: { rows: LeadRow[] }) {
                   </tr>
                   {isOpen && (
                     <tr id={`lead-detail-${r.id}`} className="border-b border-line-subtle bg-muted/20">
-                      <td colSpan={6} className="px-4 py-4">
+                      <td colSpan={7} className="px-4 py-4">
                         <dl className="grid gap-3 whitespace-normal text-sm sm:grid-cols-3">
                           <div className="sm:col-span-2">
                             <dt className="text-xs font-semibold text-content-secondary">Delivery address</dt>
@@ -202,6 +306,7 @@ export function LeadsClient({ rows }: { rows: LeadRow[] }) {
                             <dt className="text-xs font-semibold text-content-secondary">Delivery notes</dt>
                             <dd>{r.deliveryNotes || "—"}</dd>
                           </div>
+                          <FollowUpForm row={r} onSaved={(patch) => setRows((all) => all.map((x) => (x.id === r.id ? { ...x, ...patch } : x)))} />
                         </dl>
                       </td>
                     </tr>

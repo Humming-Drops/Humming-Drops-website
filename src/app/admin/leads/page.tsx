@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { leadRepository } from "@/lib/lead-storage";
+import { listFollowUps } from "@/lib/lead-follow-ups";
 import { hasPermission } from "@/lib/auth/server";
 import { AdminPageHeader } from "@/components/admin/admin-ui";
 import { LeadsClient, type LeadRow } from "./leads-client";
@@ -15,6 +16,7 @@ export default async function AdminLeadsPage() {
   }
 
   const leads = await leadRepository.getAllLeads();
+  const followUps = await listFollowUps();
 
   // Only what the follow-up team needs; never IP address / user agent.
   const rows: LeadRow[] = leads.map((lead) => ({
@@ -40,6 +42,9 @@ export default async function AdminLeadsPage() {
     dietaryType: lead.dietaryPreferences?.dietaryType ?? "",
     allergies: lead.dietaryPreferences?.allergies ?? [],
     dietNotes: lead.dietaryPreferences?.notes ?? "",
+    followStatus: followUps.get(lead.id)?.status ?? "new",
+    followNotes: followUps.get(lead.id)?.notes ?? "",
+    contactedAt: followUps.get(lead.id)?.contactedAt?.toISOString() ?? null,
   }));
 
   return (
