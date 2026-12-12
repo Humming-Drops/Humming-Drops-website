@@ -43,7 +43,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     return apiError("Invalid request body", 400);
   }
 
-  const { title, data } = body as { title?: string; data?: Record<string, unknown> };
+  const { title, data, slug } = body as { title?: string; data?: Record<string, unknown>; slug?: unknown };
+  if (slug !== undefined && typeof slug !== "string") return apiError("slug must be text.", 400);
   if (typeof title !== "string" || !title.trim() || title.length > 150 || title.includes("\u0000")) {
     return apiError("title must be 1 to 150 characters of text.", 400);
   }
@@ -55,7 +56,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   }
 
   try {
-    const page = await updateContentPageDraft({ id, title, data: data ?? {}, actorUserId: appUser.id });
+    const page = await updateContentPageDraft({ id, slug: slug as string | undefined, title, data: data ?? {}, actorUserId: appUser.id });
     return NextResponse.json({ success: true, page });
   } catch (error) {
     if (error instanceof ContentValidationFailure) {

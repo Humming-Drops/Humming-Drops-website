@@ -28,14 +28,18 @@ export default async function DesignContentPage({ params }: { params: Promise<{ 
   return (
     <ContentPageEditor
       id={id}
-      slug={row.page.slug}
       templateSlug={row.template.slug}
       live={live}
       canPublish={canPublish}
+      reviewRequestedAt={row.page.reviewRequestedAt?.toISOString() ?? null}
       publishAt={row.page.publishAt?.toISOString() ?? null}
       unpublishAt={row.page.unpublishAt?.toISOString() ?? null}
       details={{
         title: row.page.title,
+        slug: row.page.slug,
+        seoTitle: str(data.seoTitle).slice(0, 70),
+        seoDescription: str(data.seoDescription).slice(0, 160),
+        seoImage: str(data.seoImage),
         kind: kindOf(row.template.slug, data),
         summary: str(data.summary).slice(0, 200),
         date: str(data.date),

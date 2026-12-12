@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MediaPicker } from "@/components/content/media-picker";
 import { adminErrorText, adminHelpText, adminInput, adminButton } from "@/components/admin/admin-ui";
 
 /** Upload a picture, or paste a link to one. */
@@ -16,6 +17,7 @@ export function ImageInput({
   describedBy?: string;
 }) {
   const [busy, setBusy] = useState(false);
+  const [library, setLibrary] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const upload = async (file: File | undefined) => {
@@ -61,12 +63,23 @@ export function ImageInput({
           />
         </label>
         <span className={adminHelpText}>or drop it here. JPG, PNG or WebP, up to 5 MB.</span>
+        <button type="button" aria-expanded={library} onClick={() => setLibrary((v) => !v)} className={adminButton("ghost", "sm")}>
+          Choose from library
+        </button>
         {value && (
           <button type="button" onClick={() => onChange("")} className={adminButton("ghost", "sm")}>
             Remove
           </button>
         )}
       </div>
+      {library && (
+        <MediaPicker
+          onPick={(url) => {
+            onChange(url);
+            setLibrary(false);
+          }}
+        />
+      )}
       <input
         id={id}
         type="text"

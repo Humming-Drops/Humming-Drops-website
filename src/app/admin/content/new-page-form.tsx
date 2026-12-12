@@ -1,9 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { adminButton, adminErrorText, adminInput, adminLabel } from "@/components/admin/admin-ui";
 import { PAGE_KINDS, starterLayout, type PageKind } from "@/lib/page-kinds";
+import type { Layout } from "@/lib/layout";
+
+interface Saved {
+  id: string;
+  name: string;
+  layout: Layout;
+}
 
 const slugify = (value: string) =>
   value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70).replace(/-+$/, "");
@@ -12,6 +19,14 @@ export function NewPageForm() {
   const router = useRouter();
   const [title, setTitle] = useState("");
   const [kind, setKind] = useState<PageKind>("page");
+  const [saved, setSaved] = useState<Saved[]>([]);
+  const [start, setStart] = useState("");
+  useEffect(() => {
+    fetch("/api/admin/layouts")
+      .then((r) => (r.ok ? r.json() : { templates: [] }))
+      .then((j) => setSaved(j.templates ?? []))
+      .catch(() => undefined);
+  }, []);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -35,7 +50,7 @@ export function NewPageForm() {
             templateId: template.id,
             slug: n === 1 ? base : `${base}-${n}`,
             title: name,
-            data: { kind, layout: starterLayout(kind, name) },
+            data: { kind, layout: saved.find((s) => s.id === start)?.layout ?? starterLayout(kind, name) },
           }),
         });
         const json = await res.json().catch(() => ({}));
@@ -67,6 +82,19 @@ export function NewPageForm() {
           ))}
         </select>
       </label>
+      {saved.length > 0 && (
+        <label className={`${adminLabel} block`}>
+          Start from
+          <select value={start} onChange={(e) => setStart(e.target.value)} className={`${adminInput} mt-1.5`}>
+            <option value="">A fresh {PAGE_KINDS[kind].label.toLowerCase()}</option>
+            {saved.map((s) => (
+              <option key={s.id} value={s.id}>
+                Saved template: {s.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <button type="submit" disabled={busy} className={adminButton("primary")}>
         {busy ? "Creating…" : "Create and design"}
       </button>

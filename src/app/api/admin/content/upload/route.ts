@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { apiError } from "@/lib/api-response";
 import { requireStaff } from "@/lib/content-api";
 import { detectImageType } from "@/lib/image-type";
+import { recordUpload } from "@/lib/media-storage";
 import { isCloudinaryConfigured, uploadFile } from "@/lib/storage";
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -31,6 +32,7 @@ export async function POST(request: Request) {
     // The local file name carries the type so it can be served correctly.
     const name = isCloudinaryConfigured() ? randomUUID() : `${randomUUID()}-${type}`;
     const { url } = await uploadFile(buffer, { folder: "content", filename: name });
+    await recordUpload(url, file.size, staff.user.id, file.name).catch((error) => console.error("[MEDIA RECORD ERROR]:", error));
     return NextResponse.json({ success: true, url }, { status: 201 });
   } catch (error) {
     console.error("[ADMIN CONTENT UPLOAD ERROR]:", error);

@@ -468,6 +468,9 @@ export const contentPages = pgTable(
     // Optional window during which a published page is visible.
     publishAt: timestamp("publish_at", { withTimezone: true }),
     unpublishAt: timestamp("unpublish_at", { withTimezone: true }),
+    // Set when an editor without publish rights asks for the page to be checked and published.
+    reviewRequestedAt: timestamp("review_requested_at", { withTimezone: true }),
+    reviewRequestedByUserId: uuid("review_requested_by_user_id").references(() => users.id, { onDelete: "set null" }),
     publishedByUserId: uuid("published_by_user_id").references(() => users.id, { onDelete: "set null" }),
     createdByUserId: uuid("created_by_user_id").references(() => users.id, { onDelete: "set null" }),
     data: jsonb("data").notNull().default(sql`'{}'::jsonb`),
@@ -571,6 +574,44 @@ export const siteSettings = pgTable("site_settings", {
   value: jsonb("value").notNull(),
   updatedByUserId: uuid("updated_by_user_id").references(() => users.id, { onDelete: "set null" }),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Follow-up progress and notes for a registration. */
+export const leadFollowUps = pgTable("lead_follow_ups", {
+  subscriptionId: uuid("subscription_id")
+    .primaryKey()
+    .references(() => userSubscriptions.id, { onDelete: "cascade" }),
+  status: text("status").notNull().default("new"),
+  notes: text("notes").notNull().default(""),
+  contactedAt: timestamp("contacted_at", { withTimezone: true }),
+  updatedByUserId: uuid("updated_by_user_id").references(() => users.id, { onDelete: "set null" }),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Old web addresses of pages that were renamed, so existing links keep working. */
+export const pageRedirects = pgTable("page_redirects", {
+  fromSlug: text("from_slug").primaryKey(),
+  toSlug: text("to_slug").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Pictures uploaded from the editor, listed in the picture library. */
+export const mediaFiles = pgTable("media_files", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  url: text("url").notNull().unique(),
+  fileName: text("file_name"),
+  sizeBytes: integer("size_bytes").notNull(),
+  uploadedByUserId: uuid("uploaded_by_user_id").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Page layouts saved to start new pages from. */
+export const savedLayouts = pgTable("saved_layouts", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  name: text("name").notNull(),
+  layout: jsonb("layout").notNull(),
+  createdByUserId: uuid("created_by_user_id").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
 export const contentAuditLogs = pgTable("content_audit_logs", {

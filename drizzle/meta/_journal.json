@@ -106,6 +106,20 @@
       "when": 1763078400000,
       "tag": "0014_visual_page_types",
       "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1763164800000,
+      "tag": "0015_page_tools",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1763251200000,
+      "tag": "0016_lead_follow_ups",
+      "breakpoints": true
     }
   ]
 }

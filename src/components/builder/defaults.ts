@@ -44,7 +44,7 @@ export const BLOCK_DEFAULTS: Record<LayoutBlockType, Record<string, unknown>> = 
   SplitPanel: s.kitchenDefaults,
   Sessions: {},
   Heading: { text: "A new heading", size: "large", align: "left" },
-  Text: { text: "Write something here.", align: "left" },
+  Text: { text: "Write something here.", size: "normal", align: "left" },
   Picture: { image: "/images/stock/hero-breakfast.jpg", imageAlt: "", width: "wide" },
   Button: { label: "Button", link: "/subscribe", style: "solid", size: "normal", align: "left" },
   Quote: { text: "Small, positive choices, every day.", who: "" },

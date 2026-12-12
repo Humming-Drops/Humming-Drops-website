@@ -48,3 +48,14 @@ describe("Buttons and extra blocks", () => {
     assert.equal(layoutError({ root: { props: {} }, content: LAYOUT_BLOCK_TYPES.map((type) => ({ type, props: { id: type, ...BLOCK_DEFAULTS[type] } })) }), null);
   });
 });
+
+describe("Block styling", () => {
+  it("turns saved colours into safe CSS only", async () => {
+    const { colourCss, contrastRatio } = await import("../../src/lib/block-style");
+    assert.equal(colourCss("#12abEF"), "#12abEF");
+    assert.equal(colourCss("white"), "#ffffff");
+    assert.match(colourCss("primary") ?? "", /^rgb\(var\(--c-primary, \d+ \d+ \d+\)\)$/);
+    for (const bad of ["red", "url(x)", "#12", "javascript:1", "expression(1)", 5, null]) assert.equal(colourCss(bad), undefined);
+    assert.equal(Math.round(contrastRatio("#000000", "#ffffff")), 21);
+  });
+});

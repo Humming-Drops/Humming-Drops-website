@@ -1,3 +1,5 @@
+import { isColourValue } from "@/lib/block-style";
+
 /** Page layouts made in the visual editor. This file is safe to import on the server and the client. */
 export interface LayoutBlock {
   type: string;
@@ -75,6 +77,9 @@ export function layoutError(value: unknown): string | null {
     if (!block || !known.has(block.type) || typeof block.props !== "object" || typeof block.props?.id !== "string") {
       return "The page contains a block that is not recognised.";
     }
+  }
+  for (const block of layout.content) {
+    if (!isColourValue(block.props.bg) || !isColourValue(block.props.textColor)) return "A colour in the page is not valid.";
   }
   return JSON.stringify(layout).length > MAX_BYTES ? "The page is too large to save." : null;
 }

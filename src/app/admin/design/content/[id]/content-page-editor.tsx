@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { VisualEditor } from "@/components/builder/visual-editor";
 import { HistoryList, type HistoryEntry } from "@/components/builder/history-list";
 import { PageActions } from "@/components/content/page-actions";
+import { ImageInput } from "@/components/content/image-input";
 import { SchedulePanel } from "@/components/content/schedule-panel";
 import { adminButton, adminCard, adminErrorText, adminInput, adminLabel } from "@/components/admin/admin-ui";
 import { layoutError, type Layout } from "@/lib/layout";
@@ -11,6 +12,10 @@ import { PAGE_KINDS, toLayout, type PageKind } from "@/lib/page-kinds";
 
 export interface PageDetails {
   title: string;
+  slug: string;
+  seoTitle: string;
+  seoDescription: string;
+  seoImage: string;
   kind: PageKind;
   summary: string;
   date: string;
@@ -28,16 +33,20 @@ interface Log {
 
 export function ContentPageEditor(props: {
   id: string;
-  slug: string;
   templateSlug: string;
   live: boolean;
   canPublish: boolean;
   publishAt: string | null;
   unpublishAt: string | null;
+  reviewRequestedAt: string | null;
   details: PageDetails;
   initial: Layout;
 }) {
-  const { id, slug, canPublish } = props;
+  const { id, canPublish } = props;
+  const [reviewAt, setReviewAt] = useState(props.reviewRequestedAt);
+  const [templateName, setTemplateName] = useState("");
+  const [templateNote, setTemplateNote] = useState<string | null>(null);
+  const currentLayout = useRef<Layout>(props.initial);
   const [live, setLive] = useState(props.live);
   const [details, setDetails] = useState(props.details);
   const [saved, setSaved] = useState(props.details);
@@ -69,11 +78,12 @@ export function ContentPageEditor(props: {
   };
 
   const save = async (layout: Layout, publish: boolean) => {
-    const { title, ...data } = details;
+    const { title, slug: address, ...data } = details;
+    currentLayout.current = layout;
     const res = await fetch(`/api/admin/content/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, data: { ...data, layout } }),
+      body: JSON.stringify({ title, slug: address, data: { ...data, layout } }),
     }).catch(() => null);
     if (!res?.ok) return failure(res);
     setSaved(details);
@@ -94,7 +104,26 @@ export function ContentPageEditor(props: {
     void loadHistory();
   };
 
-  const field = (key: Exclude<keyof PageDetails, "kind">, label: string, max: number) => (
+  const askReview = async () => {
+    setError(null);
+    const res = await fetch(`/api/admin/content/${id}/review`, { method: "POST" }).catch(() => null);
+    if (!res?.ok) return setError((await failure(res)).error);
+    setReviewAt(new Date().toISOString());
+  };
+
+  const saveTemplate = async () => {
+    setTemplateNote(null);
+    const res = await fetch("/api/admin/layouts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: templateName, layout: currentLayout.current }),
+    }).catch(() => null);
+    if (!res?.ok) return setTemplateNote((await failure(res)).error);
+    setTemplateName("");
+    setTemplateNote("Saved. Choose it when you create a new page.");
+  };
+
+  const field = (key: Exclude<keyof PageDetails, "kind" | "seoImage">, label: string, max: number) => (
     <label className={`${adminLabel} block`}>
       {label}
       <input maxLength={max} value={details[key]} onChange={(e) => setDetails({ ...details, [key]: e.target.value })} className={`${adminInput} mt-1.5`} />
@@ -106,7 +135,9 @@ export function ContentPageEditor(props: {
       title={`${saved.title} (${live ? "Published" : "Draft"})`}
       initial={props.initial}
       backHref="/admin/content"
-      viewHref={live ? `/content/${slug}` : undefined}
+      viewHref={live ? `/content/${saved.slug}` : undefined}
+      previewHref={`/preview/content/${id}`}
+      draftKey={`page:${id}`}
       canPublish={canPublish}
       // A live page has no separate draft: saving it changes what visitors see.
       canSaveDraft={!live}
@@ -137,9 +168,63 @@ export function ContentPageEditor(props: {
                 <p className="text-xs text-content-secondary">Date, time and place appear below your page content once published.</p>
               </>
             )}
+            <label className={`${adminLabel} block`}>
+              Web address (/content/…)
+              <input
+                maxLength={80}
+                value={details.slug}
+                onChange={(e) => setDetails({ ...details, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })}
+                className={`${adminInput} mt-1.5 font-mono`}
+              />
+            </label>
             <p className="text-xs text-content-secondary">
-              Web address: /content/{slug}. Press {live ? "Publish" : "Save draft or Publish"} to keep changes here.
+              Changing the address keeps the old link working. Press {live ? "Publish" : "Save draft or Publish"} to keep changes here.
             </p>
+          </div>
+
+          <div className={`${adminCard} space-y-3 p-4`}>
+            <h3 className="!text-base font-semibold text-content-primary">Search and sharing</h3>
+            {field("seoTitle", "Title in search results (up to 70 letters)", 70)}
+            <label className={`${adminLabel} block`}>
+              Description in search results (up to 160 letters)
+              <textarea
+                maxLength={160}
+                rows={3}
+                value={details.seoDescription}
+                onChange={(e) => setDetails({ ...details, seoDescription: e.target.value })}
+                className={`${adminInput} mt-1.5`}
+              />
+            </label>
+            <div>
+              <p className={adminLabel}>Picture shown when the page is shared</p>
+              <div className="mt-1.5">
+                <ImageInput id="seo-image" value={details.seoImage} onChange={(url) => setDetails({ ...details, seoImage: url })} />
+              </div>
+            </div>
+          </div>
+
+          {!canPublish && (
+            <div className={`${adminCard} space-y-2 p-4`}>
+              <h3 className="!text-base font-semibold text-content-primary">Ready to go live?</h3>
+              <p className="text-xs text-content-secondary">You can&apos;t publish, but you can ask someone who can to check this page.</p>
+              <button type="button" onClick={askReview} disabled={Boolean(reviewAt)} className={adminButton("secondary", "sm")}>
+                {reviewAt ? "Review requested" : "Ask for review"}
+              </button>
+            </div>
+          )}
+
+          <div className={`${adminCard} space-y-2 p-4`}>
+            <h3 className="!text-base font-semibold text-content-primary">Save as template</h3>
+            <p className="text-xs text-content-secondary">Keep this layout to start new pages from. Save your page first so the template matches it.</p>
+            <input aria-label="Template name" maxLength={60} value={templateName} onChange={(e) => setTemplateName(e.target.value)} placeholder="Template name" className={adminInput} />
+            <button type="button" onClick={saveTemplate} disabled={templateName.trim().length < 2} className={adminButton("secondary", "sm")}>
+              Save template
+            </button>
+            {templateNote && (
+              <p role="status" className="text-xs text-content-secondary">
+                {templateNote}
+              </p>
+            )}
           </div>
 
           {canPublish && (

@@ -7,7 +7,7 @@ import { PolicyLink } from "@/components/layout/policy-link";
 import { CookieSettingsButton } from "@/components/layout/cookie-banner";
 
 const linkClass =
-  "inline-flex min-h-[32px] items-center rounded underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white";
+  "inline-flex min-h-[44px] items-center rounded px-1 md:min-h-[32px] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white";
 
 /** One slim line: copyright, contact, policies. */
 export function Footer() {
