@@ -8,6 +8,7 @@ import { cookingDefaults } from "@/components/sections/cooking";
 import { audiencesDefaults } from "@/components/sections/audiences";
 import { vitalsDefaults } from "@/components/sections/vitals";
 import * as s from "@/components/sections/page-sections";
+import * as el from "@/components/sections/elements";
 import type { LayoutBlockType } from "@/lib/layout";
 
 export const pageHeroDefaults = {
@@ -45,7 +46,17 @@ export const BLOCK_DEFAULTS: Record<LayoutBlockType, Record<string, unknown>> = 
   Heading: { text: "A new heading", size: "large", align: "left" },
   Text: { text: "Write something here.", align: "left" },
   Picture: { image: "/images/stock/hero-breakfast.jpg", imageAlt: "", width: "wide" },
-  Button: { label: "Button", link: "/subscribe", style: "solid", align: "left" },
-  Quote: { text: "Small, positive choices, every day." },
+  Button: { label: "Button", link: "/subscribe", style: "solid", size: "normal", align: "left" },
+  Quote: { text: "Small, positive choices, every day.", who: "" },
   Spacer: { size: "medium" },
+  ButtonRow: el.buttonRowDefaults,
+  ContactButtons: el.contactButtonsDefaults,
+  Divider: el.dividerDefaults,
+  TextColumns: el.textColumnsDefaults,
+  Gallery: el.galleryDefaults,
+  Video: el.videoDefaults,
+  Checklist: el.checklistDefaults,
+  Callout: el.calloutDefaults,
+  Numbers: el.numbersDefaults,
+  Table: el.tableDefaults,
 };
