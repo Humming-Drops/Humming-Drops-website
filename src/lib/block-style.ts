@@ -63,4 +63,14 @@ export const SHOW_CHOICES = [
   ["phone", "Phones only"],
 ] as const;
 
-export const STYLE_DEFAULTS = { bg: "", textColor: "", padTop: "none", padBottom: "none", showOn: "all" };
+export const CORNER_CHOICES = [["square", "Square"], ["soft", "Soft"], ["round", "Very round"]] as const;
+export const CORNER_REM: Record<string, number> = { square: 0, soft: 1, round: 2 };
+export const BORDER_CHOICES = [["none", "None"], ["thin", "Thin line"], ["thick", "Thick line"]] as const;
+export const BORDER_PX: Record<string, number> = { none: 0, thin: 1, thick: 3 };
+export const SHADOW_CHOICES = [["none", "None"], ["soft", "Soft"], ["strong", "Strong"]] as const;
+export const SHADOW_CSS: Record<string, string> = {
+  soft: "0 6px 20px rgba(0, 0, 0, 0.10)",
+  strong: "0 14px 40px rgba(0, 0, 0, 0.22)",
+};
+
+export const STYLE_DEFAULTS = { bg: "", textColor: "", padTop: "none", padBottom: "none", showOn: "all", corners: "square", border: "none", borderColor: "", shadow: "none" };
