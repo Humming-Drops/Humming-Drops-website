@@ -79,7 +79,7 @@ export function layoutError(value: unknown): string | null {
     }
   }
   for (const block of layout.content) {
-    if (!isColourValue(block.props.bg) || !isColourValue(block.props.textColor)) return "A colour in the page is not valid.";
+    if (!isColourValue(block.props.bg) || !isColourValue(block.props.textColor) || !isColourValue(block.props.borderColor)) return "A colour in the page is not valid.";
   }
   return JSON.stringify(layout).length > MAX_BYTES ? "The page is too large to save." : null;
 }

@@ -103,6 +103,9 @@ const STATUS_FILTERS = [
   { value: "cancelled", label: "Cancelled" },
 ];
 
+/** On a phone each lead becomes a stacked card instead of a wide table row. */
+const cell = `${adminTable.td} max-md:block max-md:border-0 max-md:px-0 max-md:py-1`;
+
 export function LeadsClient({ rows: initialRows }: { rows: LeadRow[] }) {
   const [rows, setRows] = useState(initialRows);
   const [followFilter, setFollowFilter] = useState("all");
@@ -197,8 +200,8 @@ export function LeadsClient({ rows: initialRows }: { rows: LeadRow[] }) {
       </div>
 
       <div tabIndex={0} role="region" aria-label="Leads table (scrollable)" className={adminTable.shell}>
-        <table className={adminTable.table}>
-          <thead className={adminTable.head}>
+        <table className={`${adminTable.table} max-md:block max-md:min-w-0`}>
+          <thead className={`${adminTable.head} max-md:sr-only`}>
             <tr>
               <th className={adminTable.th}>Customer</th>
               <th className={adminTable.th}>Contact</th>
@@ -211,19 +214,19 @@ export function LeadsClient({ rows: initialRows }: { rows: LeadRow[] }) {
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="max-md:block">
             {shown.map((r) => {
               const wa = whatsappLink(r.phone);
               const tel = telLink(r.phone);
               const isOpen = openId === r.id;
               return (
                 <Fragment key={r.id}>
-                  <tr className={adminTable.row}>
-                    <td className={adminTable.td}>
+                  <tr className={`${adminTable.row} max-md:mb-3 max-md:block max-md:rounded-xl max-md:border max-md:border-line-subtle max-md:p-3`}>
+                    <td className={cell}>
                       <div className="font-medium text-content-primary">{r.fullName || "—"}</div>
                       <div className="font-mono text-xs text-content-secondary">{r.reference}</div>
                     </td>
-                    <td className={adminTable.td}>
+                    <td className={cell}>
                       <div className="flex flex-wrap items-center gap-2">
                         {wa && (
                           <a
@@ -254,11 +257,11 @@ export function LeadsClient({ rows: initialRows }: { rows: LeadRow[] }) {
                         ) : null}
                       </div>
                     </td>
-                    <td className={adminTable.td}>{r.planName}</td>
-                    <td className={adminTable.td}>
+                    <td className={cell}>{r.planName}</td>
+                    <td className={cell}>
                       <StatusBadge status={r.status} />
                     </td>
-                    <td className={adminTable.td}>
+                    <td className={cell}>
                       <div className="text-sm">{followLabel(r.followStatus)}</div>
                       {r.contactedAt && (
                         <div className="text-xs text-content-secondary">
@@ -266,10 +269,10 @@ export function LeadsClient({ rows: initialRows }: { rows: LeadRow[] }) {
                         </div>
                       )}
                     </td>
-                    <td className={`${adminTable.td} text-content-secondary`}>
+                    <td className={`${cell} text-content-secondary`}>
                       {new Date(r.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })}
                     </td>
-                    <td className="sticky right-0 bg-surface px-4 py-2 text-right shadow-[-8px_0_12px_-10px_rgba(0,0,0,0.25)]">
+                    <td className="bg-surface px-4 py-2 text-right shadow-[-8px_0_12px_-10px_rgba(0,0,0,0.25)] md:sticky md:right-0 max-md:block max-md:px-0 max-md:text-left max-md:shadow-none">
                       <button
                         type="button"
                         aria-expanded={isOpen}
@@ -283,8 +286,8 @@ export function LeadsClient({ rows: initialRows }: { rows: LeadRow[] }) {
                     </td>
                   </tr>
                   {isOpen && (
-                    <tr id={`lead-detail-${r.id}`} className="border-b border-line-subtle bg-muted/20">
-                      <td colSpan={7} className="px-4 py-4">
+                    <tr id={`lead-detail-${r.id}`} className="border-b border-line-subtle bg-muted/20 max-md:mb-3 max-md:block max-md:rounded-xl">
+                      <td colSpan={7} className="px-4 py-4 max-md:block max-md:px-3">
                         <dl className="grid gap-3 whitespace-normal text-sm sm:grid-cols-3">
                           <div className="sm:col-span-2">
                             <dt className="text-xs font-semibold text-content-secondary">Delivery address</dt>

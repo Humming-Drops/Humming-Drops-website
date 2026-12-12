@@ -20,7 +20,7 @@ import { Pic, safeHref } from "@/components/builder/media";
 import { BLOCK_DEFAULTS } from "@/components/builder/defaults";
 import { ColourInput } from "@/components/builder/colour-field";
 import { Styled } from "@/components/builder/styled";
-import { SHOW_CHOICES, SPACE_CHOICES, STYLE_DEFAULTS } from "@/lib/block-style";
+import { BORDER_CHOICES, CORNER_CHOICES, SHADOW_CHOICES, SHOW_CHOICES, SPACE_CHOICES, STYLE_DEFAULTS } from "@/lib/block-style";
 import type { LayoutBlockType } from "@/lib/layout";
 
 /* Settings shown in the editor's right-hand panel. */
@@ -69,6 +69,10 @@ const STYLE_FIELDS: Record<string, Field> = {
   textColor: colourField("Text colour"),
   padTop: choice("Extra space above", [...SPACE_CHOICES].map(([v, l]) => [v, l] as [string, string])),
   padBottom: choice("Extra space below", [...SPACE_CHOICES].map(([v, l]) => [v, l] as [string, string])),
+  corners: choice("Corners", [...CORNER_CHOICES].map(([v, l]) => [v, l] as [string, string])),
+  border: choice("Outline", [...BORDER_CHOICES].map(([v, l]) => [v, l] as [string, string])),
+  borderColor: colourField("Outline colour"),
+  shadow: choice("Shadow", [...SHADOW_CHOICES].map(([v, l]) => [v, l] as [string, string])),
   showOn: choice("Show on", [...SHOW_CHOICES].map(([v, l]) => [v, l] as [string, string])),
 };
 

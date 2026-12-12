@@ -59,3 +59,19 @@ describe("Block styling", () => {
     assert.equal(Math.round(contrastRatio("#000000", "#ffffff")), 21);
   });
 });
+
+describe("Block looks", () => {
+  it("keeps corner, outline and shadow choices to known values", async () => {
+    const { CORNER_REM, BORDER_PX, SHADOW_CSS } = await import("../../src/lib/block-style");
+    assert.deepEqual(Object.keys(CORNER_REM), ["square", "soft", "round"]);
+    assert.equal(BORDER_PX.none, 0);
+    assert.equal(SHADOW_CSS.none, undefined);
+    assert.ok(SHADOW_CSS.soft && SHADOW_CSS.strong);
+  });
+  it("rejects a bad outline colour", async () => {
+    const { layoutError } = await import("../../src/lib/layout");
+    const page = (props: Record<string, unknown>) => ({ root: { props: {} }, content: [{ type: "Text", props: { id: "t", text: "x", ...props } }] });
+    assert.ok(layoutError(page({ borderColor: "red; x" }) as never));
+    assert.equal(layoutError(page({ borderColor: "#aabbcc" }) as never), null);
+  });
+});
